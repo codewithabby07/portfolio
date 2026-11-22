@@ -273,29 +273,29 @@ export function TemplateOrderModal({
                       />
                     </label>
                     <p className="mt-1.5 text-[11px] text-neutral-400">
-                      💡 Tip: You can also attach pictures directly in the WhatsApp chat when it opens.
+                      Tip: You can also attach pictures directly in the WhatsApp chat when it opens.
                     </p>
                   </div>
                 )}
               </div>
 
               {/* Price Breakdown */}
-              <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-2.5 border border-white/5">
+              <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-2.5 border border-white/[0.08]">
                 <div>
-                  <span className="text-xs text-neutral-400 block">Total Price with Customization</span>
-                  <span className="text-lg font-bold text-white">
+                  <span className="text-xs text-neutral-400 block">Total price with customization</span>
+                  <span className="text-lg font-bold tabular-nums text-white">
                     {template.currency}{template.price}
-                    <span className="ml-2 text-xs text-neutral-500 line-through">
+                    <span className="ml-2 text-xs text-neutral-500 tabular-nums line-through">
                       {template.currency}{template.originalPrice}
                     </span>
                   </span>
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20 block">
-                    Save 80% • Instant UPI
+                    80% off • Direct UPI
                   </span>
                   <span className="text-[10px] text-neutral-400 mt-0.5 block">
-                    {template.ordersCount.toLocaleString()}+ happy customers
+                    {template.ordersCount.toLocaleString()}+ customized
                   </span>
                 </div>
               </div>
@@ -303,37 +303,37 @@ export function TemplateOrderModal({
               {/* Submit CTA */}
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 rounded-full bg-[#E44C1F] px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white hover:bg-[#ff5d2e] shadow-[0_0_25px_rgba(228,76,31,0.35)] transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Order on WhatsApp • {template.currency}{template.price}</span>
               </button>
 
               <p className="text-center text-[11px] text-neutral-400 leading-relaxed pb-1">
-                WhatsApp will open with all your entered details prefilled. Send message in chat to confirm!
+                WhatsApp will open with your entered details prefilled. Send message in chat to confirm.
               </p>
             </form>
           </div>
         ) : (
           /* Confirmation State */
           <div className="py-6 text-center space-y-4 animate-fadeIn">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-              <CheckCircle2 className="h-7 w-7" />
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              <CheckCircle2 className="h-6 w-6" />
             </div>
 
             <h3 className="font-display text-2xl font-bold text-white">
-              WhatsApp Opened!
+              Order brief prepared
             </h3>
 
             <p className="text-xs sm:text-sm text-neutral-300 max-w-sm mx-auto leading-relaxed">
-              We've prefilled your order for <strong>{template.name}</strong> with all your customization details. Press <span className="text-[#E44C1F] font-semibold">"Send"</span> in WhatsApp to deliver your brief to Abby.
+              We've prefilled your order for <strong>{template.name}</strong> with all your customization details. Press <span className="text-[#E44C1F] font-medium">"Send"</span> in WhatsApp to deliver your brief to Abby.
             </p>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left text-xs text-neutral-400 space-y-1.5 max-w-sm mx-auto">
+            <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-left text-xs text-neutral-400 space-y-1.5 max-w-sm mx-auto">
               <p>• <strong>Template:</strong> {template.name}</p>
               <p>• <strong>Total Price:</strong> {template.currency}{template.price}</p>
               <p className="text-emerald-400 pt-1">
-                ℹ️ Note: No payment was deducted. Abby will review your customization and send the UPI payment QR code directly on WhatsApp.
+                Note: No payment was deducted. Abby will review your customization and send the UPI payment QR code directly on WhatsApp.
               </p>
             </div>
 

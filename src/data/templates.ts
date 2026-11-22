@@ -47,9 +47,9 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1840,
     rating: 4.9,
     reviewsCount: 342,
-    tagline: "Viral iOS lockscreen buzz intro, Spotify-style 'Year Wrapped' stats, interactive candle blow-out, and heartfelt letter.",
+    tagline: "iOS lockscreen notification intro, Spotify-style 'Year Wrapped' stats, interactive candle blow-out, and personal letter.",
     description:
-      "A cinematic, ultra-engaging birthday experience designed to make someone feel truly special. Features a realistic phone lockscreen notification intro, a personalized 'Year in Review Wrapped' stats card series, an interactive birthday cake where they hold to wish and tap flames to blow out the candles, and an unopened gift box with your customized memories and photos.",
+      "A cinematic birthday experience designed to celebrate someone special. Features a realistic phone lockscreen notification intro, a personalized 'Year in Review Wrapped' stats card series, an interactive birthday cake where they hold to wish and tap flames to blow out the candles, and an unopened gift box with your customized memories and photos.",
     features: [
       "Realistic iOS Lockscreen Notification Buzz Intro",
       "Spotify-Style 'Your Year, Wrapped' Personalized Stats Cards",
@@ -60,7 +60,7 @@ export const templates: WebsiteTemplate[] = [
       "Instant Shareable Private Link for WhatsApp & Instagram",
     ],
     previewImage: "/images/templates/birthday-wish.png",
-    badge: "Bestseller • 1.8k+ Sold",
+    badge: "1.8k+ ordered",
     demoUrl: "https://blissful-fermi-sigma.vercel.app/birthday-wish-template/index.html",
     demoNotice: "Preview Mode — Test the live interactive cake, wrapped stats, and animations. When you order, all names, stats, photos, and letters are personalized for your birthday star.",
     editableFields: [
@@ -90,9 +90,9 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1420,
     rating: 4.9,
     reviewsCount: 289,
-    tagline: "Delightful interactive teddy bear apology microsite with cute animations.",
+    tagline: "Interactive teddy bear apology microsite with playful animations.",
     description:
-      "When a simple text isn't enough to melt their anger, send The Sorry Bear! Features an adorable animated sad bear, interactive apology prompts that playfully dodge rejection, customizable heartfelt letters, soft emotional audio, and a warm reconciliation finale.",
+      "When a simple message isn't enough, send an interactive card that brings a smile. Features an animated bear, playful interactive prompts that playfully dodge rejection, customizable letter, soft background audio, and a warm reconciliation finale.",
     features: [
       "Cute Animated Sad Bear with Playful Interactive Reactions",
       "Interactive 'Please Forgive Me' Buttons & Whimsical Effects",
@@ -103,7 +103,7 @@ export const templates: WebsiteTemplate[] = [
       "Guaranteed to Bring a Smile on Mobile & Desktop",
     ],
     previewImage: "/images/templates/the-sorry-bear.png",
-    badge: "Viral Hit • 1.4k+ Sold",
+    badge: "1.4k+ ordered",
     demoUrl: "https://the-sorry-bear-apology-website-temp.vercel.app",
     demoNotice: "Preview Mode — Watch the cute bear animations and playful interactions. Customized with your names and personal apologies upon order.",
     editableFields: [
@@ -143,7 +143,7 @@ export const templates: WebsiteTemplate[] = [
       "Smooth 60fps Experience on all Mobile Browsers",
     ],
     previewImage: "/images/templates/birthday-premiere.png",
-    badge: "Trending • 950+ Sold",
+    badge: "950+ ordered",
     demoUrl: "https://birthday-premiere-website-template.vercel.app",
     demoNotice: "Preview Mode — Experience the movie-style premiere experience. When you order, your custom ticket details, names, photos, and letters are fully personalized.",
     editableFields: [
@@ -152,7 +152,7 @@ export const templates: WebsiteTemplate[] = [
       { key: "showTitle", label: "Show Title", placeholder: "e.g. Saal Ka Sabse Bada Show", defaultValue: "Saal Ka Sabse Bada Show" },
       { key: "awardTitle", label: "Award Given", placeholder: "e.g. Best Human of the Year", defaultValue: "Best Human of the Year" },
       { key: "premiereDate", label: "Premiere Date & Time", placeholder: "e.g. 18 November • Prime Time", defaultValue: "18 November • Prime Time" },
-      { key: "scriptMessage", label: "Director's Cut Personal Letter", placeholder: "Write an epic birthday wish letter...", defaultValue: "Roll camera, action! Today we celebrate the absolute main character of our lives. Here's to another blockbuster year full of happiness and wild adventures!", type: "textarea" },
+      { key: "scriptMessage", label: "Director's Cut Personal Letter", placeholder: "Write an epic birthday wish letter...", defaultValue: "Roll camera, action. Today we celebrate the absolute main character of our lives. Here's to another blockbuster year full of happiness and wild adventures.", type: "textarea" },
     ],
     customizationFields: {
       senderName: true,
@@ -185,14 +185,14 @@ export const templates: WebsiteTemplate[] = [
       "Super Lightweight & Instant Mobile WhatsApp Sharing",
     ],
     previewImage: "/images/templates/cute-birthday.png",
-    badge: "Popular • 800+ Sold",
+    badge: "800+ ordered",
     demoUrl: "https://cute-birthday-website-template-cuti.vercel.app",
     demoNotice: "Preview Mode — Test the dreamy animations, sound, and surprise reveal. When you order, your photos, messages, and names are placed seamlessly.",
     editableFields: [
       { key: "birthdayPersonName", label: "Birthday Person's Name", placeholder: "e.g. Aastha", defaultValue: "Aastha", required: true },
       { key: "senderName", label: "Your Name (Sender)", placeholder: "e.g. Abby", defaultValue: "Abby", required: true },
       { key: "birthdayDate", label: "Celebration Date", placeholder: "e.g. 24 October", defaultValue: "24 October" },
-      { key: "loveLetter", label: "Special Birthday Letter", placeholder: "Write your custom sweet birthday message...", defaultValue: "Happy Birthday, Beautiful! Today is all about celebrating the most amazing soul in my world. May every wish you make today come true tenfold!", type: "textarea" },
+      { key: "loveLetter", label: "Special Birthday Letter", placeholder: "Write your custom sweet birthday message...", defaultValue: "Happy Birthday. Today is all about celebrating the most amazing soul in my world. May every wish you make today come true tenfold.", type: "textarea" },
       { key: "wishesCard1", label: "Wish Card 1", placeholder: "Default: Always keep smiling", defaultValue: "Always keep smiling that pure, heartwarming smile" },
       { key: "wishesCard2", label: "Wish Card 2", placeholder: "Default: May all your dreams come true", defaultValue: "May all your biggest dreams turn real this year" },
       { key: "wishesCard3", label: "Wish Card 3", placeholder: "Default: Endless happiness", defaultValue: "Endless happiness, good food, and unforgettable memories" },
@@ -228,7 +228,7 @@ export const templates: WebsiteTemplate[] = [
       "Private Shareable Link Created Just for Your Person",
     ],
     previewImage: "/images/templates/cute-website-v2.png",
-    badge: "Aesthetic • 1.1k+ Sold",
+    badge: "1.1k+ ordered",
     demoUrl: "https://cute-website-v2-love-website-templa.vercel.app",
     demoNotice: "Preview Mode — Try unlocking secret.exe using the hint. When customized, you choose the passcode, names, and love note.",
     editableFields: [
@@ -271,7 +271,7 @@ export const templates: WebsiteTemplate[] = [
       "Sub-second mobile load time on all iOS & Android devices",
     ],
     previewImage: "/templates/cute-apology/cover-v1.webp",
-    badge: "All-Time Bestseller • 2.1k+ Sold",
+    badge: "2.1k+ ordered",
     demoUrl: "/templates/cute-apology/index.html",
     demoNotice: "Preview Mode — This demo shows the live animations and music. When you order, we customize all names, photos, and messages for you.",
     editableFields: [

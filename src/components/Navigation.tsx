@@ -78,22 +78,22 @@ export function Navigation() {
             to="/"
             className="group flex items-center gap-3 transition-opacity hover:opacity-90"
           >
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform group-hover:scale-105">
+            <div className="relative flex h-8 w-8 shrink-0 items-center justify-center">
               <img
                 src="/favicon.svg"
                 alt="CodeWithAbby Logo"
-                className="h-8 w-8 rounded-full shadow-[0_0_15px_rgba(228,76,31,0.5)]"
+                className="h-7 w-7 rounded-md"
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-base font-extrabold tracking-[0.12em] uppercase text-white">
+              <span className="font-display text-base font-bold tracking-[0.08em] uppercase text-white">
                 {site.brand}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main Navigation">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive =
                 pathname === link.href ||
@@ -103,9 +103,9 @@ export function Navigation() {
                   key={link.href}
                   to={link.href}
                   className={cn(
-                    "relative py-1 text-xs font-semibold tracking-wider uppercase transition-colors duration-200",
+                    "relative py-1 text-xs font-medium transition-colors duration-150",
                     isActive
-                      ? "text-white font-bold"
+                      ? "text-white"
                       : "text-white/60 hover:text-white"
                   )}
                 >
@@ -119,15 +119,13 @@ export function Navigation() {
           </nav>
 
           {/* Desktop Right CTA & Mobile Toggle */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#E44C1F] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#ff5d2e] hover:shadow-[0_0_20px_rgba(228,76,31,0.5)] active:scale-95 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#E44C1F] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#eb5a2f] cursor-pointer"
             >
-              <span>Start Project</span>
-              <span className="text-white transition-transform group-hover:translate-x-0.5">
-                →
-              </span>
+              <span>Start project</span>
+              <span className="text-white">→</span>
             </Link>
 
             {/* Mobile Hamburger Button */}

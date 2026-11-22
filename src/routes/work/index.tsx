@@ -204,26 +204,26 @@ function WorkIndex() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#E44C1F] py-2.5 px-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#ff5d2e] active:scale-95 shadow-[0_0_15px_rgba(228,76,31,0.25)]"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#E44C1F] py-2.5 px-3 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#eb5a2f]"
                     >
-                      <span>Live Site</span>
+                      <span>Live site</span>
                       <span className="text-sm">↗</span>
                     </a>
 
                     <Link
                       to="/work/$slug"
                       params={{ slug: project.slug }}
-                      className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-white/40 hover:bg-white/10 active:scale-95"
+                      className="inline-flex items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-neutral-200 transition-colors duration-150 hover:border-white/30 hover:text-white"
                       title="View Case Study"
                     >
-                      <span>Case Study</span>
+                      <span>Case study</span>
                       <span className="ml-1">→</span>
                     </Link>
 
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] p-2.5 text-neutral-400 hover:text-white hover:border-white/30 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-neutral-400 hover:text-white hover:border-white/20 transition-colors duration-150 cursor-pointer"
                       title="Quick Preview"
                     >
                       <svg

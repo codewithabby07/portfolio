@@ -47,48 +47,42 @@ function WebsiteDevelopmentPage() {
   );
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#E44C1F] selection:text-white">
+    <div className="min-h-screen bg-[#0c0d0f] text-white font-sans selection:bg-[#E44C1F] selection:text-white">
       <Navigation />
 
-      <main className="relative overflow-hidden pt-28 sm:pt-36 pb-24 lg:pb-32">
-        {/* Background glow */}
-        <div
-          className="pointer-events-none absolute top-20 left-1/4 z-0 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(228,76,31,0.08)_0%,transparent_70%)] blur-3xl"
-          aria-hidden
-        />
-
+      <main className="relative pt-28 sm:pt-36 pb-24 lg:pb-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
           <Reveal className="border-b border-white/[0.08] pb-12">
-            <SectionLabel>Core Studio Discipline</SectionLabel>
+            <SectionLabel>Core studio discipline</SectionLabel>
             <h1 className="font-editorial-serif italic text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.05] mt-2">
               Website{" "}
               <HandwrittenWord variant="swoosh" color="#E44C1F">
-                <span className="text-[#E44C1F]">Development.</span>
+                <span className="text-[#E44C1F]">Development</span>
               </HandwrittenWord>
             </h1>
 
             <p className="mt-4 max-w-3xl text-base sm:text-lg text-neutral-400 leading-relaxed font-sans">
-              We design, engineer, and deploy high-performance custom websites and web applications tailored to your exact business objectives. Direct founder engineering by Syed Abbas Ali with zero agency bloat.
+              We design, engineer, and deploy high-performance custom websites and web applications tailored to your business objectives. Direct engineering by Syed Abbas Ali with zero agency bloat.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E44C1F] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#ff5d2e] shadow-[0_0_25px_rgba(228,76,31,0.35)] transition-all"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-3 text-xs font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Discuss Your Project</span>
+                <span>Discuss your project</span>
               </a>
 
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-6 py-3 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors duration-150"
               >
-                <span>View All {projects.length} Projects</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>View all {projects.length} projects</span>
+                <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
               </Link>
             </div>
           </Reveal>
@@ -97,15 +91,15 @@ function WebsiteDevelopmentPage() {
           <div className="mt-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#E44C1F]">
-                  Selected Work
+                <span className="text-xs font-mono text-[#E44C1F]">
+                  Selected work
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
-                  Client Websites & Web Platforms
+                  Client websites and web platforms
                 </h2>
               </div>
               <span className="text-xs font-mono text-neutral-400">
-                Showing <strong className="text-white">{websiteProjects.length}</strong> Production Websites
+                Showing <strong className="text-white font-medium">{websiteProjects.length}</strong> production websites
               </span>
             </div>
 
@@ -113,18 +107,18 @@ function WebsiteDevelopmentPage() {
               {websiteProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="group rounded-3xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.04]"
+                  className="group rounded-2xl border border-white/[0.08] bg-[#141518] p-6 transition-colors duration-150 hover:border-white/20 hover:bg-[#18191d]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 mb-6">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-neutral-900 mb-6">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40" />
 
                     <div className="absolute top-3 left-3">
-                      <span className="rounded-full bg-black/60 border border-white/15 px-3 py-1 text-[11px] font-mono text-white/80 backdrop-blur-md">
+                      <span className="rounded-md bg-black/70 border border-white/10 px-2.5 py-0.5 text-[11px] font-mono text-neutral-300 backdrop-blur-md">
                         {project.category}
                       </span>
                     </div>
@@ -134,20 +128,20 @@ function WebsiteDevelopmentPage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white text-black px-4 py-1.5 text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-neutral-200 transition-all"
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-white text-black px-3.5 py-1.5 text-xs font-semibold hover:bg-neutral-200 transition-colors duration-150"
                       >
-                        <span>Live Site</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>Live site</span>
+                        <ExternalLink className="h-3 w-3" />
                       </a>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#E44C1F] transition-colors">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#E44C1F] transition-colors duration-150">
                       {project.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-neutral-400 line-clamp-2">
+                    <p className="text-xs sm:text-sm text-neutral-400 line-clamp-2 leading-relaxed">
                       {project.tagline}
                     </p>
 
@@ -155,7 +149,7 @@ function WebsiteDevelopmentPage() {
                       {project.technologies.map((t, idx) => (
                         <span
                           key={idx}
-                          className="rounded-full bg-white/5 border border-white/10 px-2 py-0.5 text-[10px] font-mono text-neutral-400"
+                          className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2 py-0.5 text-[10px] font-mono text-neutral-400"
                         >
                           {t}
                         </span>
@@ -168,28 +162,28 @@ function WebsiteDevelopmentPage() {
           </div>
 
           {/* Consultation CTA */}
-          <div className="mt-20 rounded-3xl border border-white/10 bg-neutral-900/60 p-8 sm:p-12 text-center max-w-4xl mx-auto">
+          <div className="mt-20 rounded-2xl border border-white/[0.08] bg-[#141518] p-8 sm:p-12 text-center max-w-4xl mx-auto">
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Have a Project in Mind?
+              Have a project in mind?
             </h3>
-            <p className="mt-2 text-sm text-neutral-400 max-w-xl mx-auto">
-              Send your brief or schedule a direct consultation with Syed Abbas Ali. We'll review your scope, propose an architecture, and provide a fixed quote.
+            <p className="mt-2 text-sm text-neutral-400 max-w-xl mx-auto leading-relaxed">
+              Send your brief or schedule a direct consultation with Syed Abbas Ali. We review your scope, propose an architecture, and provide a fixed quote.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E44C1F] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#ff5d2e] shadow-[0_0_25px_rgba(228,76,31,0.35)] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>Start Direct Conversation</span>
+                <span>Start conversation</span>
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/10 transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-6 py-2.5 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors duration-150"
               >
-                <span>Submit Detailed Brief</span>
+                <span>Submit project brief</span>
               </Link>
             </div>
           </div>
