@@ -202,6 +202,12 @@ export function TemplateOrderModal({
     };
 
     // 2. Automatically generate the live client personalized website link immediately!
+    const mappedPhotos: Record<string, string> = {};
+    for (let i = 0; i < 14; i++) {
+      const key = `photo${i + 1}`;
+      mappedPhotos[key] = uploadedPhotos[i]?.dataUrl || formData[key] || "";
+    }
+
     const liveLinkPayload = {
       slug: cleanSlug,
       template_id: template.id,
@@ -210,7 +216,9 @@ export function TemplateOrderModal({
       is_active: true,
       custom_data: {
         ...formData,
+        ...mappedPhotos,
         orderId: generatedOrderId,
+        photos: uploadedPhotos,
         photo: uploadedPhotos[0]?.dataUrl || formData.photo || "",
         photo2: uploadedPhotos[1]?.dataUrl || formData.photo2 || "",
         photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || ""
