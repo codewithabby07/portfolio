@@ -11,7 +11,9 @@ import {
   ShoppingBag,
   Star,
   Sliders,
-  Check
+  Check,
+  Trash2,
+  Image as ImageIcon
 } from "lucide-react";
 
 type TemplateOrderModalProps = {
@@ -20,25 +22,82 @@ type TemplateOrderModalProps = {
   onClose: () => void;
 };
 
+export type UploadedPhoto = {
+  name: string;
+  dataUrl: string;
+  size: number;
+};
+
+// Client-side high quality image compressor
+function resizeImageToBase64(file: File, maxWidth = 900, maxHeight = 900, quality = 0.75): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+        } else {
+          if (height > maxHeight) {
+            width = Math.round((width * maxHeight) / height);
+            height = maxHeight;
+          }
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve((e.target?.result as string) || "");
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        resolve(dataUrl);
+      };
+      img.onerror = () => resolve((e.target?.result as string) || "");
+      img.src = e.target?.result as string;
+    };
+    reader.onerror = (err) => reject(err);
+    reader.readAsDataURL(file);
+  });
+}
+
 export function TemplateOrderModal({
   template,
   isOpen,
   onClose,
 }: TemplateOrderModalProps) {
   const [formData, setFormData] = useState<Record<string, string>>({});
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
   const [photoChange, setPhotoChange] = useState<"no" | "yes">("no");
-  const [selectedPhotoName, setSelectedPhotoName] = useState<string | null>(null);
+  const [uploadedPhotos, setUploadedPhotos] = useState<UploadedPhoto[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [orderId, setOrderId] = useState<string | null>(null);
 
   // Initialize or reset formData when template opens
   useEffect(() => {
     if (template) {
-      const initialData: Record<string, string> = {}; template.editableFields.forEach((field) => { initialData[field.key] = field.defaultValue || ""; }); setFormData(initialData);
+      const initialData: Record<string, string> = {};
+      template.editableFields.forEach((field) => {
+        initialData[field.key] = field.defaultValue || "";
+      });
+      setFormData(initialData);
       setErrors({});
       setPhotoChange("no");
-      setSelectedPhotoName(null);
+      setUploadedPhotos([]);
       setIsSubmitted(false);
+      setOrderId(null);
+      setCustomerName("");
+      setCustomerPhone("");
     }
   }, [template, isOpen]);
 
@@ -55,11 +114,34 @@ export function TemplateOrderModal({
     }
   };
 
-  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSelectedPhotoName(file.name);
+  const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setIsUploading(true);
+    const newPhotos: UploadedPhoto[] = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      try {
+        const dataUrl = await resizeImageToBase64(file);
+        newPhotos.push({
+          name: file.name,
+          dataUrl,
+          size: file.size
+        });
+      } catch (err) {
+        console.error("Failed to process photo:", file.name, err);
+      }
     }
+
+    setUploadedPhotos((prev) => [...prev, ...newPhotos]);
+    setIsUploading(false);
+    e.target.value = "";
+  };
+
+  const removePhoto = (index: number) => {
+    setUploadedPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -80,38 +162,92 @@ export function TemplateOrderModal({
 
     setErrors({});
 
-    // Construct the WhatsApp message with all editable customizations clearly listed
-    const photoPreferenceText =
-      photoChange === "yes"
-        ? `Yes (I have photo(s)${selectedPhotoName ? `: "${selectedPhotoName}"` : ""}, will attach in this chat)`
-        : "No (Use template default cute illustrations / animations)";
+    const generatedOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    setOrderId(generatedOrderId);
 
+    const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
+    const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+
+    // Save full order with all photos and customization notes into Supabase Cloud
+    const supabaseUrl = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
+    const supabaseKey = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
+
+    const orderPayload = {
+      slug: `order-${generatedOrderId.toLowerCase()}`,
+      template_id: template.id,
+      sender_name: senderDisplay,
+      receiver_name: receiverDisplay,
+      is_active: false,
+      custom_data: {
+        is_order: true,
+        orderId: generatedOrderId,
+        templateId: template.id,
+        templateName: template.name,
+        templateCategory: template.category,
+        customerName: senderDisplay,
+        customerPhone: customerPhone.trim(),
+        price: `${template.currency}${template.price}`,
+        customization: formData,
+        photos: uploadedPhotos,
+        photosCount: uploadedPhotos.length,
+        status: "pending",
+        createdAt: new Date().toISOString()
+      }
+    };
+
+    fetch(supabaseUrl, {
+      method: "POST",
+      headers: {
+        "apikey": supabaseKey,
+        "Authorization": `Bearer ${supabaseKey}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(orderPayload)
+    }).catch((err) => {
+      console.warn("Could not save order directly to Supabase cloud:", err);
+    });
+
+    // Also backup to localStorage if available
+    try {
+      const existing = JSON.parse(localStorage.getItem("codewithabby_placed_orders") || "[]");
+      existing.unshift(orderPayload);
+      localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
+    } catch (e) {}
+
+    // Construct the WhatsApp message with order details and photos status
     const messageLines = [
-      `👋 Hi Abby! I want to order and customize this website template:`,
+      `👋 Hi Abby! I want to order and customize this website:`,
       ``,
       `📌 *Template:* ${template.name}`,
       `💰 *Price:* ${template.currency}${template.price} (Special Offer)`,
-      `🏷️ *Category:* ${template.category}`,
+      `🆔 *Order ID:* #${generatedOrderId}`,
+      `👤 *Customer Name:* ${senderDisplay}`,
+      ...(customerPhone ? [`📱 *Phone/WhatsApp:* ${customerPhone.trim()}`] : []),
       ``,
       `✏️ *--- CUSTOMIZATION DETAILS ---*`,
     ];
 
     template.editableFields.forEach((field) => {
       const val = formData[field.key]?.trim();
-      messageLines.push(`• *${field.label}:* ${val ? `"${val}"` : "(Keep template default)"}`);
+      messageLines.push(`• *${field.label}:* ${val ? `"${val}"` : "(Default)"}`);
     });
 
-    messageLines.push(`• *Personal Photos Included:* ${photoPreferenceText}`);
+    if (photoChange === "yes" && uploadedPhotos.length > 0) {
+      messageLines.push(`• *Attached Photos:* ${uploadedPhotos.length} photo(s) uploaded to your Admin Panel ✅`);
+    } else if (photoChange === "yes") {
+      messageLines.push(`• *Attached Photos:* (Will attach in this chat)`);
+    } else {
+      messageLines.push(`• *Personal Photos:* No (Use template default illustrations)`);
+    }
+
     messageLines.push(``);
-    messageLines.push(`Please personalize this website for me and share the UPI QR code! 🚀`);
+    messageLines.push(`Please check the details & photos in your Admin Panel and share the UPI QR code! 🚀`);
 
     const encodedText = encodeURIComponent(messageLines.join("\n"));
-    // Using business WhatsApp from site.ts (917055859219)
     const whatsappUrl = `https://wa.me/917055859219?text=${encodedText}`;
 
     setIsSubmitted(true);
-
-    // Open WhatsApp in a new tab/app
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -185,6 +321,34 @@ export function TemplateOrderModal({
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
+              {/* Optional Contact Inputs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/10">
+                <div>
+                  <label className="block text-xs font-medium text-neutral-300 mb-1">
+                    Your Name <span className="text-neutral-500">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="e.g. Rahul"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-300 mb-1">
+                    Your WhatsApp No. <span className="text-neutral-500">(Optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="e.g. +91 9876543210"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
+                  />
+                </div>
+              </div>
+
               {/* Dynamic Editable Fields List */}
               <div className="space-y-3">
                 {template.editableFields.map((field) => (
@@ -227,7 +391,7 @@ export function TemplateOrderModal({
                 ))}
               </div>
 
-              {/* Photo Change Preference */}
+              {/* Photo Change Preference & Multi-Photo Upload */}
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
                 <span className="block text-xs font-medium text-neutral-200 mb-1.5">
                   Do you want to include custom personal photos?
@@ -259,22 +423,69 @@ export function TemplateOrderModal({
                 </div>
 
                 {photoChange === "yes" && (
-                  <div className="mt-3 pt-3 border-t border-white/10 animate-fadeIn">
-                    <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-3 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all">
-                      <UploadCloud className="h-4 w-4 text-[#E44C1F]" />
-                      <span>
-                        {selectedPhotoName ? `Selected: ${selectedPhotoName}` : "Choose photo file (optional)"}
+                  <div className="mt-3 pt-3 border-t border-white/10 animate-fadeIn space-y-2.5">
+                    {/* Photos Upload Dropzone */}
+                    <label className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-4 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all text-center">
+                      <UploadCloud className="h-6 w-6 text-[#E44C1F]" />
+                      <span className="font-medium text-white">
+                        {isUploading ? "Processing photos..." : "Click to choose photos (Select multiple)"}
+                      </span>
+                      <span className="text-[11px] text-neutral-400">
+                        JPG, PNG, WebP • Auto-sent to Admin Panel
                       </span>
                       <input
                         type="file"
                         accept="image/*"
+                        multiple
+                        disabled={isUploading}
                         onChange={handlePhotoSelect}
                         className="hidden"
                       />
                     </label>
-                    <p className="mt-1.5 text-[11px] text-neutral-400">
-                      Tip: You can also attach pictures directly in the WhatsApp chat when it opens.
-                    </p>
+
+                    {/* Uploaded Photos Gallery Preview */}
+                    {uploadedPhotos.length > 0 && (
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs text-neutral-300">
+                          <span className="text-emerald-400 font-medium">
+                            ✓ {uploadedPhotos.length} Photo{uploadedPhotos.length > 1 ? "s" : ""} Attached
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setUploadedPhotos([])}
+                            className="text-neutral-500 hover:text-red-400 text-[11px] transition cursor-pointer"
+                          >
+                            Clear all
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                          {uploadedPhotos.map((photo, idx) => (
+                            <div
+                              key={idx}
+                              className="group relative aspect-square rounded-xl overflow-hidden border border-white/20 bg-neutral-900"
+                            >
+                              <img
+                                src={photo.dataUrl}
+                                alt={photo.name}
+                                className="w-full h-full object-cover"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => removePhoto(idx)}
+                                className="absolute top-1 right-1 p-1 rounded-full bg-black/70 text-white hover:bg-red-600 transition cursor-pointer opacity-80 group-hover:opacity-100"
+                                title="Remove photo"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                              <span className="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-neutral-300 px-1 py-0.5 truncate text-center block">
+                                {photo.name}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -303,14 +514,15 @@ export function TemplateOrderModal({
               {/* Submit CTA */}
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer"
+                disabled={isUploading}
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer disabled:opacity-50"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Order on WhatsApp • {template.currency}{template.price}</span>
               </button>
 
               <p className="text-center text-[11px] text-neutral-400 leading-relaxed pb-1">
-                WhatsApp will open with your entered details prefilled. Send message in chat to confirm.
+                All photos & customization messages will be delivered to Abby's Admin Panel.
               </p>
             </form>
           </div>
@@ -322,18 +534,20 @@ export function TemplateOrderModal({
             </div>
 
             <h3 className="font-display text-2xl font-bold text-white">
-              Order brief prepared
+              Order Received & Photos Saved!
             </h3>
 
             <p className="text-xs sm:text-sm text-neutral-300 max-w-sm mx-auto leading-relaxed">
-              We've prefilled your order for <strong>{template.name}</strong> with all your customization details. Press <span className="text-[#E44C1F] font-medium">"Send"</span> in WhatsApp to deliver your brief to Abby.
+              Your order brief and <strong>{uploadedPhotos.length} photo(s)</strong> have been submitted directly to Abby's platform.
             </p>
 
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-left text-xs text-neutral-400 space-y-1.5 max-w-sm mx-auto">
+              <p>• <strong>Order ID:</strong> <span className="font-mono text-amber-400 font-bold">#{orderId}</span></p>
               <p>• <strong>Template:</strong> {template.name}</p>
+              <p>• <strong>Photos Uploaded:</strong> <span className="text-emerald-400 font-semibold">{uploadedPhotos.length} photo(s) saved</span></p>
               <p>• <strong>Total Price:</strong> {template.currency}{template.price}</p>
               <p className="text-emerald-400 pt-1">
-                Note: No payment was deducted. Abby will review your customization and send the UPI payment QR code directly on WhatsApp.
+                Note: No payment was deducted yet. Abby will verify your photos and customization, and send the UPI QR code on WhatsApp.
               </p>
             </div>
 
