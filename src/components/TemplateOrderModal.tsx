@@ -168,10 +168,15 @@ export function TemplateOrderModal({
     const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
     const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
 
-    // Save full order with all photos and customization notes into Supabase Cloud
+    // Auto-generate clean unique slug for the client's live website
+    const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+    const cleanSlug = `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
+
+    // Supabase credentials for instant cloud sync
     const supabaseUrl = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
     const supabaseKey = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
 
+    // 1. Order payload with full customization details and photos
     const orderPayload = {
       slug: `order-${generatedOrderId.toLowerCase()}`,
       template_id: template.id,
@@ -181,6 +186,7 @@ export function TemplateOrderModal({
       custom_data: {
         is_order: true,
         orderId: generatedOrderId,
+        generatedSlug: cleanSlug,
         templateId: template.id,
         templateName: template.name,
         templateCategory: template.category,
@@ -190,22 +196,51 @@ export function TemplateOrderModal({
         customization: formData,
         photos: uploadedPhotos,
         photosCount: uploadedPhotos.length,
-        status: "pending",
+        status: "ready", // Automatically generated!
         createdAt: new Date().toISOString()
       }
     };
 
-    fetch(supabaseUrl, {
-      method: "POST",
-      headers: {
-        "apikey": supabaseKey,
-        "Authorization": `Bearer ${supabaseKey}`,
-        "Content-Type": "application/json",
-        "Prefer": "return=minimal"
-      },
-      body: JSON.stringify(orderPayload)
-    }).catch((err) => {
-      console.warn("Could not save order directly to Supabase cloud:", err);
+    // 2. Automatically generate the live client personalized website link immediately!
+    const liveLinkPayload = {
+      slug: cleanSlug,
+      template_id: template.id,
+      sender_name: senderDisplay,
+      receiver_name: receiverDisplay,
+      is_active: true,
+      custom_data: {
+        ...formData,
+        orderId: generatedOrderId,
+        photo: uploadedPhotos[0]?.dataUrl || formData.photo || "",
+        photo2: uploadedPhotos[1]?.dataUrl || formData.photo2 || "",
+        photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || ""
+      }
+    };
+
+    // Post both order & auto-generated live link in parallel to Supabase Cloud
+    Promise.all([
+      fetch(supabaseUrl, {
+        method: "POST",
+        headers: {
+          "apikey": supabaseKey,
+          "Authorization": `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(orderPayload)
+      }),
+      fetch(supabaseUrl, {
+        method: "POST",
+        headers: {
+          "apikey": supabaseKey,
+          "Authorization": `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(liveLinkPayload)
+      })
+    ]).catch((err) => {
+      console.warn("Could not save to Supabase cloud:", err);
     });
 
     // Also backup to localStorage if available
@@ -215,34 +250,20 @@ export function TemplateOrderModal({
       localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
     } catch (e) {}
 
-    // Construct the WhatsApp message with order details and photos status
+    // Construct the crisp, clean WhatsApp message without messy long letters
     const messageLines = [
-      `👋 Hi Abby! I want to order and customize this website:`,
+      `👋 Hi Abby! Maine website par ek naya order place kiya hai:`,
       ``,
       `📌 *Template:* ${template.name}`,
-      `💰 *Price:* ${template.currency}${template.price} (Special Offer)`,
       `🆔 *Order ID:* #${generatedOrderId}`,
-      `👤 *Customer Name:* ${senderDisplay}`,
-      ...(customerPhone ? [`📱 *Phone/WhatsApp:* ${customerPhone.trim()}`] : []),
+      `👤 *My Name:* ${senderDisplay}`,
+      ...(customerPhone ? [`📱 *WhatsApp:* ${customerPhone.trim()}`] : []),
+      `💰 *Price:* ${template.currency}${template.price}`,
+      ...(uploadedPhotos.length > 0 ? [`📸 *Photos:* ${uploadedPhotos.length} photo(s) website par upload ho gayi hain ✅`] : []),
       ``,
-      `✏️ *--- CUSTOMIZATION DETAILS ---*`,
+      `✅ Meri saari customization details aur photos aapki website ke Admin Panel par bhej di gayi hain.`,
+      `Kripya mera order check karke UPI QR code aur website link share karein! 🚀`
     ];
-
-    template.editableFields.forEach((field) => {
-      const val = formData[field.key]?.trim();
-      messageLines.push(`• *${field.label}:* ${val ? `"${val}"` : "(Default)"}`);
-    });
-
-    if (photoChange === "yes" && uploadedPhotos.length > 0) {
-      messageLines.push(`• *Attached Photos:* ${uploadedPhotos.length} photo(s) uploaded to your Admin Panel ✅`);
-    } else if (photoChange === "yes") {
-      messageLines.push(`• *Attached Photos:* (Will attach in this chat)`);
-    } else {
-      messageLines.push(`• *Personal Photos:* No (Use template default illustrations)`);
-    }
-
-    messageLines.push(``);
-    messageLines.push(`Please check the details & photos in your Admin Panel and share the UPI QR code! 🚀`);
 
     const encodedText = encodeURIComponent(messageLines.join("\n"));
     const whatsappUrl = `https://wa.me/917055859219?text=${encodedText}`;
