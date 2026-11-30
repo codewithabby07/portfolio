@@ -205,27 +205,27 @@ function TemplatesGallery() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     {/* Left: Preview Card */}
                     <div className="lg:col-span-5 relative group">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-black/60 flex items-center justify-center">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-neutral-900">
                         <img
                           src={tpl.previewImage}
                           alt={tpl.name}
-                          className="h-full w-full object-contain"
+                          className="h-full w-full object-cover object-top"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-50" />
 
                         {/* Top Badge */}
-                        <div className="absolute top-3.5 left-3.5 z-10">
+                        <div className="absolute top-3.5 left-3.5">
                           <span className="inline-flex items-center rounded-md bg-black/70 border border-white/15 px-2.5 py-0.5 text-[11px] font-mono text-neutral-300 backdrop-blur-md">
                             <span>{tpl.badge || "Trending"}</span>
                           </span>
                         </div>
 
                         {/* Overlay View Demo on Hover */}
-                        <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/50 backdrop-blur-xs">
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/50 backdrop-blur-xs">
                           <Link
                             to="/templates/preview"
                             search={{ template: tpl.slug }}
-                            className="inline-flex items-center gap-2 rounded-lg bg-white text-neutral-950 px-4 py-2 text-xs font-semibold hover:bg-neutral-100 transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-2 rounded-lg bg-white text-neutral-950 px-4 py-2 text-xs font-semibold"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>Open demo</span>
