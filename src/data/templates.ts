@@ -26,6 +26,7 @@ export type WebsiteTemplate = {
   ordersCount: number;
   rating: number;
   reviewsCount: number;
+  maxPhotos: number;
   editableFields: TemplateEditableField[];
   customizationFields: {
     senderName: boolean;
@@ -47,6 +48,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1680,
     rating: 4.9,
     reviewsCount: 318,
+    maxPhotos: 14,
     tagline: "Cinematic curtain reveal, floating memory cards, interactive 3D sketchbook album, and iMessage finale.",
     description:
       "An unforgettable multi-section birthday experience. Starts with a glowing age reveal behind velvet curtains with celebration music, flows into floating interactive memory cards with your custom captions, features a real 3D page-flipping sketchbook album loaded with your photos, and finishes with an animated iMessage chat finale.",
@@ -97,6 +99,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1840,
     rating: 4.9,
     reviewsCount: 342,
+    maxPhotos: 1,
     tagline: "iOS lockscreen notification intro, Spotify-style 'Year Wrapped' stats, interactive candle blow-out, and personal letter.",
     description:
       "A cinematic birthday experience designed to celebrate someone special. Features a realistic phone lockscreen notification intro, a personalized 'Year in Review Wrapped' stats card series, an interactive birthday cake where they hold to wish and tap flames to blow out the candles, and an unopened gift box with your customized memories and photos.",
@@ -140,6 +143,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1420,
     rating: 4.9,
     reviewsCount: 289,
+    maxPhotos: 1,
     tagline: "Interactive teddy bear apology microsite with playful animations.",
     description:
       "When a simple message isn't enough, send an interactive card that brings a smile. Features an animated bear, playful interactive prompts that playfully dodge rejection, customizable letter, soft background audio, and a warm reconciliation finale.",
@@ -180,6 +184,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 960,
     rating: 4.8,
     reviewsCount: 195,
+    maxPhotos: 1,
     tagline: "The viral cinema premiere ticket & movie countdown celebration experience.",
     description:
       "A blockbuster celebration format that turns their birthday into a grand movie premiere. Features an authentic customizable cinema ticket, movie-style opening credits countdown, personalized highlight reels and photo frames, celebration soundtracks, and a heartfelt director's cut personal note.",
@@ -222,6 +227,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 820,
     rating: 4.9,
     reviewsCount: 168,
+    maxPhotos: 3,
     tagline: "Dreamy celebration microsite with confetti, cake-cutting ceremony, and photo carousel.",
     description:
       "A heartwarming, pastel-toned birthday celebration website loaded with charm. Features a playful landing reveal, custom emotional birthday letter, interactive cake-cutting ceremony, sweet background melodies, and polaroid photo cards to make their birthday unforgettable.",
@@ -265,6 +271,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 1150,
     rating: 4.9,
     reviewsCount: 231,
+    maxPhotos: 1,
     tagline: "Retro secret.exe password-locked love note with sweet interactive surprises.",
     description:
       "A nostalgic, retro computer aesthetic love website that feels like opening a classified love vault. The recipient enters a secret passcode or hint to unlock a charming digital love letter filled with animations, floating hearts, memories, and soft music.",
@@ -308,6 +315,7 @@ export const templates: WebsiteTemplate[] = [
     ordersCount: 2150,
     rating: 5.0,
     reviewsCount: 480,
+    maxPhotos: 1,
     tagline: "The viral interactive cute apology website with sweet animations, romantic music, and heartfelt letters.",
     description:
       "A heartwarming and delightfully interactive digital letter to melt hearts and say sorry with cuteness. Includes custom names, romantic audio that autoplays softly, interactive questions with playful animations, and your own personalized message.",

@@ -114,15 +114,23 @@ export function TemplateOrderModal({
     }
   };
 
+  const maxPhotos = template.maxPhotos || 1;
+
   const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    const availableSlots = maxPhotos - uploadedPhotos.length;
+    if (availableSlots <= 0) {
+      e.target.value = "";
+      return;
+    }
+
     setIsUploading(true);
     const newPhotos: UploadedPhoto[] = [];
+    const filesToProcess = Array.from(files).slice(0, availableSlots);
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
+    for (const file of filesToProcess) {
       try {
         const dataUrl = await resizeImageToBase64(file);
         newPhotos.push({
@@ -135,7 +143,7 @@ export function TemplateOrderModal({
       }
     }
 
-    setUploadedPhotos((prev) => [...prev, ...newPhotos]);
+    setUploadedPhotos((prev) => [...prev, ...newPhotos].slice(0, maxPhotos));
     setIsUploading(false);
     e.target.value = "";
   };
@@ -420,104 +428,135 @@ export function TemplateOrderModal({
                 ))}
               </div>
 
-              {/* Photo Change Preference & Multi-Photo Upload */}
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
-                <span className="block text-xs font-medium text-neutral-200 mb-1.5">
-                  Do you want to include custom personal photos?
-                </span>
-                <div className="flex flex-wrap items-center gap-3">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-neutral-300">
-                    <input
-                      type="radio"
-                      name="photoChange"
-                      value="no"
-                      checked={photoChange === "no"}
-                      onChange={() => setPhotoChange("no")}
-                      className="accent-[#E44C1F]"
-                    />
-                    <span>No (Use cute animated illustrations)</span>
-                  </label>
-
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-neutral-300">
-                    <input
-                      type="radio"
-                      name="photoChange"
-                      value="yes"
-                      checked={photoChange === "yes"}
-                      onChange={() => setPhotoChange("yes")}
-                      className="accent-[#E44C1F]"
-                    />
-                    <span className="text-[#E44C1F] font-semibold">Yes, add our photos</span>
-                  </label>
-                </div>
-
-                {photoChange === "yes" && (
-                  <div className="mt-3 pt-3 border-t border-white/10 animate-fadeIn space-y-2.5">
-                    {/* Photos Upload Dropzone */}
-                    <label className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-4 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all text-center">
-                      <UploadCloud className="h-6 w-6 text-[#E44C1F]" />
-                      <span className="font-medium text-white">
-                        {isUploading ? "Processing photos..." : "Click to choose photos (Select multiple)"}
-                      </span>
-                      <span className="text-[11px] text-neutral-400">
-                        JPG, PNG, WebP • Auto-sent to Admin Panel
-                      </span>
+              {/* Photo Change Preference & Exact Photo Upload Limit */}
+              {template.customizationFields?.photoChange && (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                    <span className="block text-xs font-medium text-neutral-200">
+                      Do you want to include custom personal photos?
+                    </span>
+                    <span className="text-[11px] font-mono text-[#EE95BB] bg-[#EE95BB]/10 border border-[#EE95BB]/20 px-2 py-0.5 rounded-md">
+                      {maxPhotos === 1 ? "1 Photo Supported" : `Max ${maxPhotos} Photos Supported`}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="flex items-center gap-2 cursor-pointer text-xs text-neutral-300">
                       <input
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        disabled={isUploading}
-                        onChange={handlePhotoSelect}
-                        className="hidden"
+                        type="radio"
+                        name="photoChange"
+                        value="no"
+                        checked={photoChange === "no"}
+                        onChange={() => setPhotoChange("no")}
+                        className="accent-[#E44C1F]"
                       />
+                      <span>No (Use cute animated illustrations)</span>
                     </label>
 
-                    {/* Uploaded Photos Gallery Preview */}
-                    {uploadedPhotos.length > 0 && (
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs text-neutral-300">
-                          <span className="text-emerald-400 font-medium">
-                            ✓ {uploadedPhotos.length} Photo{uploadedPhotos.length > 1 ? "s" : ""} Attached
+                    <label className="flex items-center gap-2 cursor-pointer text-xs text-neutral-300">
+                      <input
+                        type="radio"
+                        name="photoChange"
+                        value="yes"
+                        checked={photoChange === "yes"}
+                        onChange={() => setPhotoChange("yes")}
+                        className="accent-[#E44C1F]"
+                      />
+                      <span className="text-[#E44C1F] font-semibold">
+                        {maxPhotos === 1 ? "Yes, add 1 personal photo" : `Yes, add photos (Up to ${maxPhotos})`}
+                      </span>
+                    </label>
+                  </div>
+
+                  {photoChange === "yes" && (
+                    <div className="mt-3 pt-3 border-t border-white/10 animate-fadeIn space-y-2.5">
+                      {/* Photos Upload Dropzone */}
+                      {uploadedPhotos.length < maxPhotos ? (
+                        <label className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/20 bg-white/[0.03] p-4 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all text-center">
+                          <UploadCloud className="h-6 w-6 text-[#E44C1F]" />
+                          <span className="font-medium text-white">
+                            {isUploading
+                              ? "Processing photo..."
+                              : maxPhotos === 1
+                              ? "Click to choose 1 photo"
+                              : `Click to choose photos (${uploadedPhotos.length}/${maxPhotos} selected)`}
+                          </span>
+                          <span className="text-[11px] text-neutral-400">
+                            JPG, PNG, WebP • {maxPhotos === 1 ? "Select 1 personal photo" : `Select up to ${maxPhotos - uploadedPhotos.length} more photo${maxPhotos - uploadedPhotos.length > 1 ? "s" : ""}`}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple={maxPhotos > 1}
+                            disabled={isUploading}
+                            onChange={handlePhotoSelect}
+                            className="hidden"
+                          />
+                        </label>
+                      ) : (
+                        <div className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-400">
+                          <span className="flex items-center gap-1.5 font-medium">
+                            <Check className="h-4 w-4" /> All {maxPhotos} photo{maxPhotos > 1 ? "s" : ""} added ({maxPhotos}/{maxPhotos})
                           </span>
                           <button
                             type="button"
                             onClick={() => setUploadedPhotos([])}
-                            className="text-neutral-500 hover:text-red-400 text-[11px] transition cursor-pointer"
+                            className="text-[11px] text-neutral-400 hover:text-white underline cursor-pointer"
                           >
-                            Clear all
+                            Change all
                           </button>
                         </div>
+                      )}
 
-                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                          {uploadedPhotos.map((photo, idx) => (
-                            <div
-                              key={idx}
-                              className="group relative aspect-square rounded-xl overflow-hidden border border-white/20 bg-neutral-900"
+                      {/* Uploaded Photos Gallery Preview */}
+                      {uploadedPhotos.length > 0 && (
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-xs text-neutral-300">
+                            <span className="text-emerald-400 font-medium">
+                              ✓ {uploadedPhotos.length} of {maxPhotos} Photo{uploadedPhotos.length > 1 ? "s" : ""} Attached
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setUploadedPhotos([])}
+                              className="text-neutral-500 hover:text-red-400 text-[11px] transition cursor-pointer"
                             >
-                              <img
-                                src={photo.dataUrl}
-                                alt={photo.name}
-                                className="w-full h-full object-cover"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => removePhoto(idx)}
-                                className="absolute top-1 right-1 p-1 rounded-full bg-black/70 text-white hover:bg-red-600 transition cursor-pointer opacity-80 group-hover:opacity-100"
-                                title="Remove photo"
+                              Clear all
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                            {uploadedPhotos.map((photo, idx) => (
+                              <div
+                                key={idx}
+                                className="group relative aspect-square rounded-xl overflow-hidden border border-white/20 bg-neutral-900"
                               >
-                                <Trash2 className="w-3 h-3" />
-                              </button>
-                              <span className="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-neutral-300 px-1 py-0.5 truncate text-center block">
-                                {photo.name}
-                              </span>
-                            </div>
-                          ))}
+                                <img
+                                  src={photo.dataUrl}
+                                  alt={photo.name}
+                                  className="w-full h-full object-cover"
+                                />
+                                <span className="absolute top-1 left-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-mono text-neutral-300">
+                                  #{idx + 1}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => removePhoto(idx)}
+                                  className="absolute top-1 right-1 p-1 rounded-full bg-black/70 text-white hover:bg-red-600 transition cursor-pointer opacity-80 group-hover:opacity-100"
+                                  title="Remove photo"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                </button>
+                                <span className="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-neutral-300 px-1 py-0.5 truncate text-center block">
+                                  {photo.name}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Price Breakdown */}
               <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-2.5 border border-white/[0.08]">
