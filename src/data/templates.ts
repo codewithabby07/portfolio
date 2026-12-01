@@ -114,7 +114,7 @@ export const templates: WebsiteTemplate[] = [
     ],
     previewImage: "/images/templates/birthday-wish.png",
     badge: "1.8k+ ordered",
-    demoUrl: "https://birthday-wish-template-mu.vercel.app/",
+    demoUrl: "https://blissful-fermi-sigma.vercel.app/p/hrr1hy7f",
     demoNotice: "Preview Mode — Test the live interactive cake, wrapped stats, and animations. When you order, all names, stats, photos, and letters are personalized for your birthday star.",
     editableFields: [
       { key: "birthdayPersonName", label: "Birthday Person Name (Star)", placeholder: "e.g. Kiara", defaultValue: "Kiara", required: true },
@@ -330,7 +330,7 @@ export const templates: WebsiteTemplate[] = [
     ],
     previewImage: "/images/templates/cute-apology.png",
     badge: "2.1k+ ordered",
-    demoUrl: "https://blissful-fermi-sigma.vercel.app/p/hrr1hy7f",
+    demoUrl: "/templates/cute-apology/index.html",
     demoNotice: "Preview Mode — This demo shows the live animations and music. When you order, we customize all names, photos, and messages for you.",
     editableFields: [
       { key: "receiverName", label: "Their Name (Person you're apologizing to)", placeholder: "e.g. Sneha", defaultValue: "Sneha", required: true },
