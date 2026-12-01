@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { type WebsiteTemplate, type TemplateEditableField } from "@/data/templates";
 import { cn } from "@/lib/cn";
 import {
@@ -77,6 +77,7 @@ export function TemplateOrderModal({
   isOpen,
   onClose,
 }: TemplateOrderModalProps) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -288,6 +289,7 @@ export function TemplateOrderModal({
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
+      formRef.current?.scrollTo({ top: 0, behavior: "smooth" });
       return false;
     }
 
@@ -514,7 +516,7 @@ export function TemplateOrderModal({
             </div>
 
             {/* Form */}
-            <form onSubmit={handleOrderViaWhatsApp} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
+            <form ref={formRef} onSubmit={handleOrderViaWhatsApp} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
               {/* Contact Inputs (Phone & Email for delivery) */}
               <div className="space-y-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/10">
                 <div>
@@ -791,6 +793,13 @@ export function TemplateOrderModal({
                   </span>
                 </div>
               </div>
+
+              {Object.keys(errors).length > 0 && (
+                <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300 flex items-center gap-2">
+                  <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+                  <span>{Object.values(errors)[0]}</span>
+                </div>
+              )}
 
               {/* Two Order Options: WhatsApp & Direct UPI */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">

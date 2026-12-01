@@ -114,7 +114,7 @@ export const templates: WebsiteTemplate[] = [
     ],
     previewImage: "/images/templates/birthday-wish.png",
     badge: "1.8k+ ordered",
-    demoUrl: "https://birthday-wish-template-mu.vercel.app/birthday-wish-template/index.html",
+    demoUrl: "https://birthday-wish-template-mu.vercel.app/",
     demoNotice: "Preview Mode — Test the live interactive cake, wrapped stats, and animations. When you order, all names, stats, photos, and letters are personalized for your birthday star.",
     editableFields: [
       { key: "birthdayPersonName", label: "Birthday Person Name (Star)", placeholder: "e.g. Kiara", defaultValue: "Kiara", required: true },
