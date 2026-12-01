@@ -13,7 +13,11 @@ import {
   Sliders,
   Check,
   Trash2,
-  Image as ImageIcon
+  QrCode,
+  ShieldCheck,
+  ArrowLeft,
+  Mail,
+  Phone,
 } from "lucide-react";
 
 type TemplateOrderModalProps = {
@@ -76,12 +80,19 @@ export function TemplateOrderModal({
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
   const [photoChange, setPhotoChange] = useState<"no" | "yes">("no");
   const [uploadedPhotos, setUploadedPhotos] = useState<UploadedPhoto[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [step, setStep] = useState<"form" | "upi_payment" | "submitted">("form");
+  const [paymentMethod, setPaymentMethod] = useState<"whatsapp" | "upi">("whatsapp");
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [generatedSlug, setGeneratedSlug] = useState<string>("");
+  const [utrNumber, setUtrNumber] = useState("");
+  const [paymentScreenshot, setPaymentScreenshot] = useState<UploadedPhoto | null>(null);
+  const [isVerifyingPayment, setIsVerifyingPayment] = useState(false);
+  const [whatsappNotifyUrl, setWhatsappNotifyUrl] = useState<string>("");
 
   // Initialize or reset formData when template opens
   useEffect(() => {
@@ -94,10 +105,17 @@ export function TemplateOrderModal({
       setErrors({});
       setPhotoChange("no");
       setUploadedPhotos([]);
-      setIsSubmitted(false);
+      setStep("form");
+      setPaymentMethod("whatsapp");
       setOrderId(null);
+      setGeneratedSlug("");
       setCustomerName("");
       setCustomerPhone("");
+      setCustomerEmail("");
+      setUtrNumber("");
+      setPaymentScreenshot(null);
+      setIsVerifyingPayment(false);
+      setWhatsappNotifyUrl("");
     }
   }, [template, isOpen]);
 
@@ -152,64 +170,47 @@ export function TemplateOrderModal({
     setUploadedPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const newErrors: Record<string, string> = {};
+  const SUPABASE_URL = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
+  const SUPABASE_KEY = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
 
-    // Validate all required editable fields
-    template.editableFields.forEach((field) => {
-      if (field.required && !formData[field.key]?.trim()) {
-        newErrors[field.key] = `${field.label} is required`;
-      }
-    });
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setErrors({});
-
-    const generatedOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-    setOrderId(generatedOrderId);
-
+  const persistOrderToCloud = (
+    currentOrderId: string,
+    cleanSlug: string,
+    method: "whatsapp" | "upi",
+    paymentStatus: string,
+    extraData?: Record<string, unknown>
+  ) => {
     const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
     const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
 
-    // Auto-generate clean unique slug for the client's live website
-    const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
-    const cleanSlug = `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
-
-    // Supabase credentials for instant cloud sync
-    const supabaseUrl = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
-    const supabaseKey = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
-
-    // 1. Order payload with full customization details and photos
     const orderPayload = {
-      slug: `order-${generatedOrderId.toLowerCase()}`,
+      slug: `order-${currentOrderId.toLowerCase()}`,
       template_id: template.id,
       sender_name: senderDisplay,
       receiver_name: receiverDisplay,
       is_active: false,
       custom_data: {
         is_order: true,
-        orderId: generatedOrderId,
+        orderId: currentOrderId,
         generatedSlug: cleanSlug,
         templateId: template.id,
         templateName: template.name,
         templateCategory: template.category,
         customerName: senderDisplay,
         customerPhone: customerPhone.trim(),
+        customerEmail: customerEmail.trim(),
+        paymentMethod: method,
+        paymentStatus,
         price: `${template.currency}${template.price}`,
         customization: formData,
         photos: uploadedPhotos,
         photosCount: uploadedPhotos.length,
-        status: "ready", // Automatically generated!
-        createdAt: new Date().toISOString()
-      }
+        status: "ready",
+        createdAt: new Date().toISOString(),
+        ...extraData,
+      },
     };
 
-    // 2. Automatically generate the live client personalized website link immediately!
     const mappedPhotos: Record<string, string> = {};
     for (let i = 0; i < 14; i++) {
       const key = `photo${i + 1}`;
@@ -225,71 +226,227 @@ export function TemplateOrderModal({
       custom_data: {
         ...formData,
         ...mappedPhotos,
-        orderId: generatedOrderId,
+        orderId: currentOrderId,
         photos: uploadedPhotos,
         photo: uploadedPhotos[0]?.dataUrl || formData.photo || "",
         photo2: uploadedPhotos[1]?.dataUrl || formData.photo2 || "",
-        photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || ""
-      }
+        photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || "",
+      },
     };
 
-    // Post both order & auto-generated live link in parallel to Supabase Cloud
     Promise.all([
-      fetch(supabaseUrl, {
+      fetch(SUPABASE_URL, {
         method: "POST",
         headers: {
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`,
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
           "Content-Type": "application/json",
-          "Prefer": "return=minimal"
+          Prefer: "return=minimal",
         },
-        body: JSON.stringify(orderPayload)
+        body: JSON.stringify(orderPayload),
       }),
-      fetch(supabaseUrl, {
+      fetch(SUPABASE_URL, {
         method: "POST",
         headers: {
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`,
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
           "Content-Type": "application/json",
-          "Prefer": "return=minimal"
+          Prefer: "return=minimal",
         },
-        body: JSON.stringify(liveLinkPayload)
-      })
+        body: JSON.stringify(liveLinkPayload),
+      }),
     ]).catch((err) => {
       console.warn("Could not save to Supabase cloud:", err);
     });
 
-    // Also backup to localStorage if available
     try {
       const existing = JSON.parse(localStorage.getItem("codewithabby_placed_orders") || "[]");
       existing.unshift(orderPayload);
       localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
-    } catch (e) {}
+    } catch {}
+  };
 
-    // Construct the crisp, clean WhatsApp message without messy long letters
+  const validateFormFields = (requireContactForUpi: boolean) => {
+    const newErrors: Record<string, string> = {};
+
+    template.editableFields.forEach((field) => {
+      if (field.required && !formData[field.key]?.trim()) {
+        newErrors[field.key] = `${field.label} is required`;
+      }
+    });
+
+    if (requireContactForUpi) {
+      const cleanPhone = customerPhone.replace(/\D/g, "");
+      if (cleanPhone.length < 10) {
+        newErrors.customerPhone = "Please enter a valid 10-digit phone / WhatsApp number";
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(customerEmail.trim())) {
+        newErrors.customerEmail = "Please enter a valid email address";
+      }
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return false;
+    }
+
+    setErrors({});
+    return true;
+  };
+
+  const handleOrderViaWhatsApp = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!validateFormFields(false)) return;
+
+    const generatedOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    setOrderId(generatedOrderId);
+
+    const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
+    const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+    const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+    const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
+    setGeneratedSlug(cleanSlug);
+
+    persistOrderToCloud(generatedOrderId, cleanSlug, "whatsapp", "pending_whatsapp");
+
     const messageLines = [
-      `👋 Hi Abby! Maine website par ek naya order place kiya hai:`,
+      `Hello Abby! I have placed a new template order on your website:`,
       ``,
-      `📌 *Template:* ${template.name}`,
-      `🆔 *Order ID:* #${generatedOrderId}`,
-      `👤 *My Name:* ${senderDisplay}`,
-      ...(customerPhone ? [`📱 *WhatsApp:* ${customerPhone.trim()}`] : []),
-      `💰 *Price:* ${template.currency}${template.price}`,
-      ...(uploadedPhotos.length > 0 ? [`📸 *Photos:* ${uploadedPhotos.length} photo(s) website par upload ho gayi hain ✅`] : []),
+      `Template: ${template.name}`,
+      `Order ID: #${generatedOrderId}`,
+      `Name: ${senderDisplay}`,
+      ...(customerPhone.trim() ? [`Phone / WhatsApp: ${customerPhone.trim()}`] : []),
+      ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
+      `Price: ${template.currency}${template.price}`,
+      ...(uploadedPhotos.length > 0
+        ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded on the website`]
+        : []),
       ``,
-      `✅ Meri saari customization details aur photos aapki website ke Admin Panel par bhej di gayi hain.`,
-      `Kripya mera order check karke UPI QR code aur website link share karein! 🚀`
+      `All my customization details and photos have been submitted to your Admin Panel.`,
+      `Please review my order and share my personalized website link!`,
     ];
 
-    const encodedText = encodeURIComponent(messageLines.join("\n"));
-    const whatsappUrl = `https://wa.me/917055859219?text=${encodedText}`;
-
-    setIsSubmitted(true);
+    const whatsappUrl = `https://wa.me/917055859219?text=${encodeURIComponent(messageLines.join("\n"))}`;
+    setPaymentMethod("whatsapp");
+    setWhatsappNotifyUrl(whatsappUrl);
+    setStep("submitted");
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
+  const handleProceedToUpi = () => {
+    if (!validateFormFields(true)) return;
+
+    const generatedOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    setOrderId(generatedOrderId);
+
+    const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+    const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+    const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
+    setGeneratedSlug(cleanSlug);
+
+    persistOrderToCloud(generatedOrderId, cleanSlug, "upi", "awaiting_payment");
+    setPaymentMethod("upi");
+    setStep("upi_payment");
+  };
+
+  const handlePaymentScreenshotSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToBase64(file, 900, 900, 0.75);
+      setPaymentScreenshot({ name: file.name, dataUrl, size: file.size });
+    } catch (err) {
+      console.error("Failed to process screenshot:", err);
+    }
+    e.target.value = "";
+  };
+
+  const handleVerifyUpiPayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanedUtr = utrNumber.trim().replace(/\s+/g, "");
+    if (cleanedUtr.length < 10 || !/^[a-zA-Z0-9]+$/.test(cleanedUtr)) {
+      setErrors({
+        utrNumber: "Please enter a valid UPI Reference / UTR number (minimum 10 characters)",
+      });
+      return;
+    }
+
+    setErrors({});
+    setIsVerifyingPayment(true);
+
+    const currentOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
+    const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+    const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
+    const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${currentOrderId.slice(-4).toLowerCase()}`;
+
+    const paymentVerificationRecord = {
+      slug: `pay-${currentOrderId.toLowerCase()}`,
+      template_id: template.id,
+      sender_name: senderDisplay,
+      receiver_name: receiverDisplay,
+      is_active: false,
+      custom_data: {
+        is_payment_verification: true,
+        orderId: currentOrderId,
+        generatedSlug: cleanSlug,
+        templateName: template.name,
+        amountPaid: `${template.currency}${template.price}`,
+        utrNumber: cleanedUtr,
+        paymentScreenshot: paymentScreenshot?.dataUrl || "",
+        customerPhone: customerPhone.trim(),
+        customerEmail: customerEmail.trim(),
+        paymentStatus: "verification_submitted",
+        submittedAt: new Date().toISOString(),
+      },
+    };
+
+    try {
+      await fetch(SUPABASE_URL, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(paymentVerificationRecord),
+      });
+    } catch (err) {
+      console.warn("Could not submit payment verification to cloud:", err);
+    }
+
+    try {
+      const existing = JSON.parse(localStorage.getItem("codewithabby_placed_orders") || "[]");
+      existing.unshift(paymentVerificationRecord);
+      localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
+    } catch {}
+
+    const notifyLines = [
+      `Hello Abby! I have completed the UPI payment for my template order:`,
+      ``,
+      `Order ID: #${currentOrderId}`,
+      `Template: ${template.name}`,
+      `Amount Paid: ${template.currency}${template.price}`,
+      `UPI Ref / UTR: ${cleanedUtr}`,
+      `Name: ${senderDisplay}`,
+      `Phone: ${customerPhone.trim()}`,
+      `Email: ${customerEmail.trim()}`,
+      ...(uploadedPhotos.length > 0 ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded`] : []),
+      ``,
+      `Please verify my payment and send my personalized website link to my number/email!`,
+    ];
+
+    const notifyUrl = `https://wa.me/917055859219?text=${encodeURIComponent(notifyLines.join("\n"))}`;
+    setWhatsappNotifyUrl(notifyUrl);
+    setIsVerifyingPayment(false);
+    setStep("submitted");
+    window.open(notifyUrl, "_blank", "noopener,noreferrer");
+  };
+
   const handleResetAndClose = () => {
-    setIsSubmitted(false);
+    setStep("form");
     onClose();
   };
 
@@ -320,7 +477,7 @@ export function TemplateOrderModal({
           <X className="h-5 w-5" />
         </button>
 
-        {!isSubmitted ? (
+        {step === "form" ? (
           <div>
             {/* Header info with sales count & rating */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E44C1F]">
@@ -357,9 +514,9 @@ export function TemplateOrderModal({
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
-              {/* Optional Contact Inputs */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/10">
+            <form onSubmit={handleOrderViaWhatsApp} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
+              {/* Contact Inputs (Phone & Email for delivery) */}
+              <div className="space-y-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/10">
                 <div>
                   <label className="block text-xs font-medium text-neutral-300 mb-1">
                     Your Name <span className="text-neutral-500">(Optional)</span>
@@ -372,17 +529,73 @@ export function TemplateOrderModal({
                     className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-neutral-300 mb-1">
-                    Your WhatsApp No. <span className="text-neutral-500">(Optional)</span>
-                  </label>
-                  <input
-                    type="tel"
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="e.g. +91 9876543210"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
-                  />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 mb-1">
+                      <Phone className="h-3 w-3 text-[#E44C1F]" />
+                      <span>Phone / WhatsApp No.</span>
+                      <span className="text-[10px] text-neutral-500">(Required for UPI)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      value={customerPhone}
+                      onChange={(e) => {
+                        setCustomerPhone(e.target.value);
+                        if (errors.customerPhone) {
+                          setErrors((prev) => {
+                            const copy = { ...prev };
+                            delete copy.customerPhone;
+                            return copy;
+                          });
+                        }
+                      }}
+                      placeholder="e.g. +91 9876543210"
+                      className={cn(
+                        "w-full rounded-xl border bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]",
+                        errors.customerPhone ? "border-red-500/60" : "border-white/10"
+                      )}
+                    />
+                    {errors.customerPhone && (
+                      <p className="mt-1 flex items-center gap-1 text-[11px] text-red-400">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span>{errors.customerPhone}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 mb-1">
+                      <Mail className="h-3 w-3 text-[#E44C1F]" />
+                      <span>Email Address</span>
+                      <span className="text-[10px] text-neutral-500">(Required for UPI)</span>
+                    </label>
+                    <input
+                      type="email"
+                      value={customerEmail}
+                      onChange={(e) => {
+                        setCustomerEmail(e.target.value);
+                        if (errors.customerEmail) {
+                          setErrors((prev) => {
+                            const copy = { ...prev };
+                            delete copy.customerEmail;
+                            return copy;
+                          });
+                        }
+                      }}
+                      placeholder="e.g. name@gmail.com"
+                      className={cn(
+                        "w-full rounded-xl border bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]",
+                        errors.customerEmail ? "border-red-500/60" : "border-white/10"
+                      )}
+                    />
+                    {errors.customerEmail && (
+                      <p className="mt-1 flex items-center gap-1 text-[11px] text-red-400">
+                        <AlertCircle className="h-3 w-3 shrink-0" />
+                        <span>{errors.customerEmail}</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -579,19 +792,163 @@ export function TemplateOrderModal({
                 </div>
               </div>
 
-              {/* Submit CTA */}
-              <button
-                type="submit"
-                disabled={isUploading}
-                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer disabled:opacity-50"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Order on WhatsApp • {template.currency}{template.price}</span>
-              </button>
+              {/* Two Order Options: WhatsApp & Direct UPI */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button
+                  type="submit"
+                  disabled={isUploading}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/[0.12] transition-colors duration-150 cursor-pointer disabled:opacity-50"
+                >
+                  <MessageCircle className="h-4 w-4 text-emerald-400" />
+                  <span>Order via WhatsApp • {template.currency}{template.price}</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isUploading}
+                  onClick={handleProceedToUpi}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#E44C1F] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer disabled:opacity-50"
+                >
+                  <QrCode className="h-4 w-4" />
+                  <span>Order via UPI • {template.currency}{template.price}</span>
+                </button>
+              </div>
 
               <p className="text-center text-[11px] text-neutral-400 leading-relaxed pb-1">
-                All photos & customization messages will be delivered to Abby's Admin Panel.
+                Pay via Paytm / GPay / PhonePe QR or place your order directly on WhatsApp.
               </p>
+            </form>
+          </div>
+        ) : step === "upi_payment" ? (
+          /* UPI QR Payment & Verification Step */
+          <div className="space-y-4 animate-fadeIn">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setStep("form")}
+                className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Back to details</span>
+              </button>
+              <span className="text-neutral-600">•</span>
+              <span className="text-xs font-mono text-amber-400">Order #{orderId}</span>
+            </div>
+
+            <div>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                Scan Paytm QR & Verify Payment
+              </h3>
+              <p className="mt-1 text-xs text-neutral-400">
+                Scan with Paytm, Google Pay, PhonePe, or any UPI app to pay{" "}
+                <strong className="text-white">{template.currency}{template.price}</strong>, then enter your UTR / Reference ID below.
+              </p>
+            </div>
+
+            <form onSubmit={handleVerifyUpiPayment} className="space-y-4 max-h-[62vh] overflow-y-auto pr-1">
+              {/* Paytm QR Code Card */}
+              <div className="flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.03] p-4">
+                <div className="bg-white p-2.5 rounded-xl shrink-0 shadow-lg">
+                  <img
+                    src="/images/paytm-qr.jpg"
+                    alt="Paytm UPI QR Code"
+                    className="h-44 w-44 object-contain"
+                  />
+                </div>
+                <div className="space-y-2 text-center sm:text-left">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00BAF2]/15 border border-[#00BAF2]/30 px-2.5 py-0.5 text-[11px] font-semibold text-[#38bdf8]">
+                    <QrCode className="h-3 w-3" />
+                    Paytm / All UPI Apps Accepted
+                  </span>
+                  <p className="text-2xl font-bold text-white tabular-nums">
+                    {template.currency}{template.price}
+                  </p>
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    Template: <strong className="text-neutral-200">{template.name}</strong>
+                  </p>
+                  <div className="rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-[11px] text-neutral-300 space-y-0.5">
+                    <p>Send link to: <strong className="text-white">{customerPhone}</strong></p>
+                    <p>Email: <strong className="text-white">{customerEmail}</strong></p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Payment Verification Inputs */}
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
+                  <ShieldCheck className="h-4 w-4 shrink-0" />
+                  <span>Payment Verification System</span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-neutral-200 mb-1">
+                    UPI Reference / 12-Digit UTR Number <span className="text-[#E44C1F]">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={utrNumber}
+                    onChange={(e) => {
+                      setUtrNumber(e.target.value);
+                      if (errors.utrNumber) {
+                        setErrors((prev) => {
+                          const copy = { ...prev };
+                          delete copy.utrNumber;
+                          return copy;
+                        });
+                      }
+                    }}
+                    placeholder="e.g. 432198765432"
+                    className={cn(
+                      "w-full rounded-xl border bg-white/[0.04] px-3.5 py-2.5 text-xs font-mono text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]",
+                      errors.utrNumber ? "border-red-500/60" : "border-white/10"
+                    )}
+                  />
+                  {errors.utrNumber && (
+                    <p className="mt-1 flex items-center gap-1 text-[11px] text-red-400">
+                      <AlertCircle className="h-3 w-3 shrink-0" />
+                      <span>{errors.utrNumber}</span>
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-neutral-300 mb-1">
+                    Payment Screenshot <span className="text-neutral-500">(Optional)</span>
+                  </label>
+                  {!paymentScreenshot ? (
+                    <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.03] px-4 py-3 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all">
+                      <UploadCloud className="h-4 w-4 text-[#E44C1F]" />
+                      <span>Upload payment screenshot</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePaymentScreenshotSelect}
+                        className="hidden"
+                      />
+                    </label>
+                  ) : (
+                    <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-400">
+                      <span className="truncate max-w-[240px]">✓ {paymentScreenshot.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentScreenshot(null)}
+                        className="text-neutral-400 hover:text-red-400 ml-2 cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isVerifyingPayment}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-500 transition-colors duration-150 cursor-pointer disabled:opacity-50"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                <span>{isVerifyingPayment ? "Verifying Payment..." : "Verify Payment & Notify Abby"}</span>
+              </button>
             </form>
           </div>
         ) : (
@@ -602,24 +959,39 @@ export function TemplateOrderModal({
             </div>
 
             <h3 className="font-display text-2xl font-bold text-white">
-              Order Received & Photos Saved!
+              {paymentMethod === "upi" ? "Payment Verification Submitted!" : "Order Received & Photos Saved!"}
             </h3>
 
             <p className="text-xs sm:text-sm text-neutral-300 max-w-sm mx-auto leading-relaxed">
-              Your order brief and <strong>{uploadedPhotos.length} photo(s)</strong> have been submitted directly to Abby's platform.
+              {paymentMethod === "upi"
+                ? "Your UPI payment details and customization have been saved. Abby has been notified and will send your website link to your phone number and email shortly."
+                : `Your order brief and ${uploadedPhotos.length} photo(s) have been submitted directly to Abby's platform.`}
             </p>
 
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-left text-xs text-neutral-400 space-y-1.5 max-w-sm mx-auto">
               <p>• <strong>Order ID:</strong> <span className="font-mono text-amber-400 font-bold">#{orderId}</span></p>
               <p>• <strong>Template:</strong> {template.name}</p>
+              {paymentMethod === "upi" && utrNumber && (
+                <p>• <strong>UTR / Ref No:</strong> <span className="font-mono text-emerald-400">{utrNumber}</span></p>
+              )}
+              {customerPhone && <p>• <strong>Phone:</strong> {customerPhone}</p>}
+              {customerEmail && <p>• <strong>Email:</strong> {customerEmail}</p>}
               <p>• <strong>Photos Uploaded:</strong> <span className="text-emerald-400 font-semibold">{uploadedPhotos.length} photo(s) saved</span></p>
               <p>• <strong>Total Price:</strong> {template.currency}{template.price}</p>
-              <p className="text-emerald-400 pt-1">
-                Note: No payment was deducted yet. Abby will verify your photos and customization, and send the UPI QR code on WhatsApp.
-              </p>
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">
+              {whatsappNotifyUrl && (
+                <a
+                  href={whatsappNotifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-all"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>{paymentMethod === "upi" ? "Send Payment Confirmation to Abby" : "Open WhatsApp"}</span>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={handleResetAndClose}

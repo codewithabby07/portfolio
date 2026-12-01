@@ -88,9 +88,15 @@ export function SylvaLivingWorldScene({
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry?.isIntersecting ?? true);
-    }, { rootMargin: "400px" });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -130,6 +136,7 @@ export function SylvaLivingWorldScene({
         position: "relative",
         width: "100%",
         height: "100%",
+        overflowAnchor: "none",
         ...style,
       }}
     >
@@ -139,6 +146,7 @@ export function SylvaLivingWorldScene({
           srcDoc={srcDoc}
           sandbox="allow-scripts"
           loading="eager"
+          tabIndex={-1}
           onLoad={() => setReady(true)}
           style={{
             position: "absolute",

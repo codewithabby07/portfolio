@@ -93,7 +93,7 @@ export const templates: WebsiteTemplate[] = [
     slug: "birthday-wish",
     name: "Interactive Birthday Wish Website",
     category: "Birthday & Celebrations",
-    price: 99,
+    price: 149,
     originalPrice: 499,
     currency: "₹",
     ordersCount: 1840,

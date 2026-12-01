@@ -11,6 +11,14 @@ export function IntroCurtain() {
     // Only run on client
     setMounted(true);
 
+    // Skip if already seen in this session
+    try {
+      if (sessionStorage.getItem("cwa_intro_seen") === "1") {
+        setIsDone(true);
+        return;
+      }
+    } catch {}
+
     // If user prefers reduced motion, dismiss immediately
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setIsDone(true);

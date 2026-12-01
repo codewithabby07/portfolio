@@ -41,17 +41,23 @@
 <body>
   <div id="root"></div>
 
-  <!-- CodeWithAbby Template Demo Floating Banner -->
-  <aside style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(20,20,25,0.92);backdrop-filter:blur(12px);border:1px solid rgba(238,149,187,0.4);color:#fff;padding:8px 18px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,0.4);font-family:Montserrat,system-ui,-apple-system,sans-serif;max-width:92vw;">
+  <!-- CodeWithAbby Template Demo Floating Banner (hidden inside preview iframe to avoid overlap) -->
+  <aside id="cwa-demo-banner" style="position:fixed;bottom:48px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(20,20,25,0.92);backdrop-filter:blur(12px);border:1px solid rgba(238,149,187,0.4);color:#fff;padding:8px 18px;border-radius:999px;font-size:12px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,0.4);font-family:Montserrat,system-ui,-apple-system,sans-serif;max-width:92vw;">
     <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
       <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#EE95BB;"></span>
       <strong>CodeWithAbby Preview</strong> (₹99)
     </span>
     <span style="opacity:0.3;">|</span>
-    <a href="/templates" style="color:#EE95BB;text-decoration:none;font-weight:700;white-space:nowrap;">
-      Customize & Order →
+    <a href="https://codewithabby-portfolio.vercel.app/templates/preview?template=cute-apology" target="_top" rel="noopener noreferrer" style="color:#EE95BB;text-decoration:none;font-weight:700;white-space:nowrap;">
+      Customize &amp; Order →
     </a>
   </aside>
+  <script>
+    if (window.self !== window.top) {
+      var banner = document.getElementById("cwa-demo-banner");
+      if (banner) banner.style.display = "none";
+    }
+  </script>
 
   <!-- Standalone Application Bundle -->
   <script src="./bundle.js"></script>
