@@ -41,7 +41,7 @@ export function WhatWeDo() {
       iconColor: "text-rose-400",
       description:
         "Interactive websites for celebrations, apologies, and love letters with background audio, animations, and customized copy.",
-      image: "/templates/cute-apology/cover-v1.webp",
+      image: "/images/templates/cute-apology.png",
       href: "/templates",
       cta: "Explore templates",
       highlight: "₹99 only",

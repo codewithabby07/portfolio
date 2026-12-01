@@ -328,9 +328,9 @@ export const templates: WebsiteTemplate[] = [
       "Instant shareable private link for WhatsApp & Instagram",
       "Sub-second mobile load time on all iOS & Android devices",
     ],
-    previewImage: "/templates/cute-apology/cover-v1.webp",
+    previewImage: "/images/templates/cute-apology.png",
     badge: "2.1k+ ordered",
-    demoUrl: "/templates/cute-apology/index.html",
+    demoUrl: "https://blissful-fermi-sigma.vercel.app/p/hrr1hy7f",
     demoNotice: "Preview Mode — This demo shows the live animations and music. When you order, we customize all names, photos, and messages for you.",
     editableFields: [
       { key: "receiverName", label: "Their Name (Person you're apologizing to)", placeholder: "e.g. Sneha", defaultValue: "Sneha", required: true },
