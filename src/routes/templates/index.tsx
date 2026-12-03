@@ -22,22 +22,27 @@ export const Route = createFileRoute("/templates/")({
   component: TemplatesGallery,
   head: () => ({
     meta: [
-      { title: "Website Templates Gallery (₹99) | CodeWithAbby" },
+      { title: "CodeWithAbby Website Templates — Birthday, Apology & Love Sites (₹99)" },
       {
         name: "description",
         content:
-          "Browse viral aesthetic website templates starting at just ₹99. Interactive cute apology sites, love letters, celebrations, and birthday portals personalized with your names, photos, and music.",
+          "Explore CodeWithAbby website templates starting at ₹99. Interactive Birthday Wish websites, 3D Birthday Scrapbook, Cute Apology websites, and love letters personalized with your names, photos, and music.",
       },
-      { property: "og:title", content: "Website Templates Gallery (₹99) | CodeWithAbby" },
+      {
+        name: "keywords",
+        content:
+          "CodeWithAbby templates, CodeWithAbby website templates, interactive birthday wish website, cute apology website template, 3D birthday scrapbook, personalized birthday website India",
+      },
+      { property: "og:title", content: "CodeWithAbby Website Templates — Birthday, Apology & Love Sites (₹99)" },
       {
         property: "og:description",
         content:
-          "Browse viral aesthetic website templates starting at just ₹99. Personalized with your names, photos, and music within minutes.",
+          "Browse viral aesthetic CodeWithAbby website templates starting at just ₹99. Personalized with your names, photos, and music within minutes.",
       },
-      { property: "og:url", content: `${site.url}/templates` },
-      { property: "og:image", content: `${site.url}/templates/cute-apology/cover-v1.webp` },
+      { property: "og:url", content: "https://codewithabby-portfolio.vercel.app/templates" },
+      { property: "og:image", content: "https://codewithabby-portfolio.vercel.app/images/templates/cute-apology.png" },
     ],
-    links: [{ rel: "canonical", href: `${site.url}/templates` }],
+    links: [{ rel: "canonical", href: "https://codewithabby-portfolio.vercel.app/templates" }],
   }),
 });
 
@@ -81,8 +86,46 @@ function TemplatesGallery() {
       t.slug.includes("cute-website-v2")
   ).length;
 
+  const templatesSchema = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "CodeWithAbby Website Templates",
+      description:
+        "Interactive personalized website templates for birthdays, apologies, and celebrations.",
+      url: "https://codewithabby-portfolio.vercel.app/templates",
+      numberOfItems: templates.length,
+      itemListElement: templates.map((tpl, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          name: tpl.name,
+          description: tpl.tagline,
+          image: `https://codewithabby-portfolio.vercel.app${tpl.previewImage}`,
+          url: `https://codewithabby-portfolio.vercel.app/templates/preview?template=${tpl.slug}`,
+          brand: {
+            "@type": "Brand",
+            name: "CodeWithAbby",
+          },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: tpl.price,
+            availability: "https://schema.org/InStock",
+          },
+        },
+      })),
+    }),
+    []
+  );
+
   return (
     <div className="min-h-screen bg-[#0c0d0f] text-white font-sans selection:bg-[#E44C1F] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(templatesSchema) }}
+      />
       <Navigation />
 
       {/* Customization Order Modal */}
