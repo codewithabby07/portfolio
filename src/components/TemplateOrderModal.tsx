@@ -94,6 +94,17 @@ export function TemplateOrderModal({
   const [paymentScreenshot, setPaymentScreenshot] = useState<UploadedPhoto | null>(null);
   const [isVerifyingPayment, setIsVerifyingPayment] = useState(false);
   const [whatsappNotifyUrl, setWhatsappNotifyUrl] = useState<string>("");
+  const [referralCode, setReferralCode] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{
+    id: string;
+    code: string;
+    discountAmount: number;
+    maxUses: number;
+    usedCount: number;
+    customData: Record<string, unknown>;
+  } | null>(null);
+  const [promoError, setPromoError] = useState("");
+  const [applyingPromo, setApplyingPromo] = useState(false);
 
   // Initialize or reset formData when template opens
   useEffect(() => {
@@ -117,6 +128,10 @@ export function TemplateOrderModal({
       setPaymentScreenshot(null);
       setIsVerifyingPayment(false);
       setWhatsappNotifyUrl("");
+      setReferralCode("");
+      setAppliedPromo(null);
+      setPromoError("");
+      setApplyingPromo(false);
     }
   }, [template, isOpen]);
 
@@ -174,6 +189,50 @@ export function TemplateOrderModal({
   const SUPABASE_URL = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
   const SUPABASE_KEY = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
 
+  const finalPrice = Math.max(1, template.price - (appliedPromo?.discountAmount || 0));
+
+  const handleApplyPromo = async () => {
+    const clean = referralCode.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    if (!clean) {
+      setPromoError("Enter a referral code");
+      return;
+    }
+    setPromoError("");
+    setApplyingPromo(true);
+    try {
+      const resp = await fetch(
+        `${SUPABASE_URL}?slug=eq.promo-${encodeURIComponent(clean.toLowerCase())}&select=id,is_active,custom_data&limit=1`,
+        { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
+      );
+      const rows = resp.ok ? await resp.json() : [];
+      if (!rows || !rows[0] || !rows[0].is_active) {
+        setAppliedPromo(null);
+        setPromoError("Invalid or inactive referral code");
+        return;
+      }
+      const cd = rows[0].custom_data || {};
+      const maxUses = Number(cd.maxUses) || 0;
+      const usedCount = Number(cd.usedCount) || (Array.isArray(cd.usages) ? cd.usages.length : 0);
+      if (maxUses > 0 && usedCount >= maxUses) {
+        setAppliedPromo(null);
+        setPromoError("This referral code has reached its usage limit");
+        return;
+      }
+      setAppliedPromo({
+        id: rows[0].id,
+        code: cd.code || clean,
+        discountAmount: Number(cd.discountAmount) || 20,
+        maxUses,
+        usedCount,
+        customData: cd
+      });
+    } catch {
+      setPromoError("Could not verify code, try again");
+    } finally {
+      setApplyingPromo(false);
+    }
+  };
+
   const persistOrderToCloud = (
     currentOrderId: string,
     cleanSlug: string,
@@ -202,7 +261,8 @@ export function TemplateOrderModal({
         customerEmail: customerEmail.trim(),
         paymentMethod: method,
         paymentStatus,
-        price: `${template.currency}${template.price}`,
+        price: `${template.currency}${finalPrice}`,
+        ...(appliedPromo ? { referralCode: appliedPromo.code, discountAmount: appliedPromo.discountAmount } : {}),
         customization: formData,
         photos: uploadedPhotos,
         photosCount: uploadedPhotos.length,
@@ -234,6 +294,34 @@ export function TemplateOrderModal({
         photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || "",
       },
     };
+
+    if (appliedPromo) {
+      const prevUsages = Array.isArray(appliedPromo.customData.usages) ? appliedPromo.customData.usages : [];
+      const nextCustom = {
+        ...appliedPromo.customData,
+        usedCount: (Number(appliedPromo.customData.usedCount) || prevUsages.length) + 1,
+        usages: [
+          ...prevUsages,
+          {
+            orderId: currentOrderId,
+            customerName: senderDisplay,
+            customerPhone: customerPhone.trim(),
+            templateName: template.name,
+            usedAt: new Date().toISOString()
+          }
+        ]
+      };
+      fetch(`${SUPABASE_URL}?id=eq.${appliedPromo.id}`, {
+        method: "PATCH",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ custom_data: nextCustom })
+      }).catch(() => {});
+    }
 
     Promise.all([
       fetch(SUPABASE_URL, {
@@ -774,12 +862,60 @@ export function TemplateOrderModal({
                 </div>
               )}
 
+              {/* Referral / Promo Code Input */}
+              <div className="rounded-xl bg-white/[0.02] px-3.5 py-2.5 border border-white/[0.08] space-y-1.5">
+                <label className="block text-[11px] font-medium text-neutral-300">
+                  Have a Referral / Promo Code? <span className="text-neutral-500">(Optional)</span>
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={referralCode}
+                    onChange={(e) => {
+                      setReferralCode(e.target.value.toUpperCase());
+                      if (promoError) setPromoError("");
+                    }}
+                    placeholder="e.g. NAUMAN20"
+                    className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-mono uppercase text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
+                  />
+                  {appliedPromo ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedPromo(null);
+                        setReferralCode("");
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={applyingPromo}
+                      onClick={handleApplyPromo}
+                      className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      {applyingPromo ? "..." : "Apply"}
+                    </button>
+                  )}
+                </div>
+                {appliedPromo && (
+                  <p className="text-[11px] text-emerald-400 font-medium">
+                    ✓ Code {appliedPromo.code} applied! You save {template.currency}{appliedPromo.discountAmount}
+                  </p>
+                )}
+                {promoError && (
+                  <p className="text-[11px] text-red-400">{promoError}</p>
+                )}
+              </div>
+
               {/* Price Breakdown */}
               <div className="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-2.5 border border-white/[0.08]">
                 <div>
                   <span className="text-xs text-neutral-400 block">Total price with customization</span>
                   <span className="text-lg font-bold tabular-nums text-white">
-                    {template.currency}{template.price}
+                    {template.currency}{finalPrice}
                     <span className="ml-2 text-xs text-neutral-500 tabular-nums line-through">
                       {template.currency}{template.originalPrice}
                     </span>
@@ -810,7 +946,7 @@ export function TemplateOrderModal({
                   className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/[0.12] transition-colors duration-150 cursor-pointer disabled:opacity-50"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-400" />
-                  <span>Order via WhatsApp • {template.currency}{template.price}</span>
+                  <span>Order via WhatsApp • {template.currency}{finalPrice}</span>
                 </button>
 
                 <button
@@ -820,7 +956,7 @@ export function TemplateOrderModal({
                   className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#E44C1F] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer disabled:opacity-50"
                 >
                   <QrCode className="h-4 w-4" />
-                  <span>Order via UPI • {template.currency}{template.price}</span>
+                  <span>Order via UPI • {template.currency}{finalPrice}</span>
                 </button>
               </div>
 
@@ -851,7 +987,7 @@ export function TemplateOrderModal({
               </h3>
               <p className="mt-1 text-xs text-neutral-400">
                 Scan with Paytm, Google Pay, PhonePe, or any UPI app to pay{" "}
-                <strong className="text-white">{template.currency}{template.price}</strong>, then enter your UTR / Reference ID below.
+                <strong className="text-white">{template.currency}{finalPrice}</strong>, then upload your payment screenshot below.
               </p>
             </div>
 
