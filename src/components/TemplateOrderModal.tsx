@@ -374,12 +374,7 @@ export function TemplateOrderModal({
       newErrors.customerPhone = "Please enter a valid 10-digit phone / WhatsApp number";
     }
 
-    if (requireContactForUpi) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(customerEmail.trim())) {
-        newErrors.customerEmail = "Please enter a valid email address";
-      }
-    }
+    // Email is optional so users never get stuck between Step 1 and UPI Checkout
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -414,7 +409,9 @@ export function TemplateOrderModal({
       `Name: ${senderDisplay}`,
       ...(customerPhone.trim() ? [`Phone / WhatsApp: ${customerPhone.trim()}`] : []),
       ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
-      `Price: ${template.currency}${template.price}`,
+      ...(vipPack ? [`VIP Surprise Pack: Yes (+₹50)`] : []),
+      ...(appliedPromo ? [`Referral Code: ${appliedPromo.code} (-${template.currency}${appliedPromo.discountAmount} OFF)`] : []),
+      `Final Price: ${template.currency}${finalPrice}`,
       ...(uploadedPhotos.length > 0
         ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded on the website`]
         : []),
@@ -488,7 +485,7 @@ export function TemplateOrderModal({
         orderId: currentOrderId,
         generatedSlug: cleanSlug,
         templateName: template.name,
-        amountPaid: `${template.currency}${template.price}`,
+        amountPaid: `${template.currency}${finalPrice}`,
         utrNumber: cleanedUtr,
         paymentScreenshot: paymentScreenshot?.dataUrl || "",
         customerPhone: customerPhone.trim(),
@@ -664,7 +661,7 @@ export function TemplateOrderModal({
                     <label className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 mb-1">
                       <Mail className="h-3 w-3 text-[#E44C1F]" />
                       <span>Email Address</span>
-                      <span className="text-[10px] text-neutral-500">(Required for UPI)</span>
+                      <span className="text-[10px] text-neutral-500">(Optional)</span>
                     </label>
                     <input
                       type="email"
