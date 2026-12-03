@@ -86,7 +86,8 @@ export function TemplateOrderModal({
   const [uploadedPhotos, setUploadedPhotos] = useState<UploadedPhoto[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [step, setStep] = useState<"form" | "upi_payment" | "submitted">("form");
+  const [step, setStep] = useState<"form" | "checkout" | "upi_payment" | "submitted">("form");
+  const [vipPack, setVipPack] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"whatsapp" | "upi">("whatsapp");
   const [orderId, setOrderId] = useState<string | null>(null);
   const [generatedSlug, setGeneratedSlug] = useState<string>("");
@@ -132,6 +133,7 @@ export function TemplateOrderModal({
       setAppliedPromo(null);
       setPromoError("");
       setApplyingPromo(false);
+      setVipPack(false);
     }
   }, [template, isOpen]);
 
@@ -189,7 +191,8 @@ export function TemplateOrderModal({
   const SUPABASE_URL = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
   const SUPABASE_KEY = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
 
-  const finalPrice = Math.max(1, template.price - (appliedPromo?.discountAmount || 0));
+  const vipAddonPrice = vipPack ? 50 : 0;
+  const finalPrice = Math.max(1, template.price + vipAddonPrice - (appliedPromo?.discountAmount || 0));
 
   const handleApplyPromo = async () => {
     const clean = referralCode.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
@@ -262,6 +265,8 @@ export function TemplateOrderModal({
         paymentMethod: method,
         paymentStatus,
         price: `${template.currency}${finalPrice}`,
+        vipPack,
+        vipAddonPrice,
         ...(appliedPromo ? { referralCode: appliedPromo.code, discountAmount: appliedPromo.discountAmount } : {}),
         customization: formData,
         photos: uploadedPhotos,
@@ -862,6 +867,80 @@ export function TemplateOrderModal({
                 </div>
               )}
 
+              <div className="pt-2">
+                <button
+                  type="button"
+                  disabled={isUploading}
+                  onClick={() => {
+                    if (validateFormFields(false)) {
+                      setStep("checkout");
+                    }
+                  }}
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#E44C1F] px-4 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#eb5a2f] transition cursor-pointer disabled:opacity-50"
+                >
+                  <span>Continue to Offers & Checkout →</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        ) : step === "checkout" ? (
+          /* Step 2: Clean Offers, VIP Pack & Checkout */
+          <div className="space-y-4 animate-fadeIn">
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setStep("form")}
+                className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Back to customize</span>
+              </button>
+              <span className="text-[11px] font-semibold text-neutral-400 bg-white/[0.05] px-2.5 py-0.5 rounded-full border border-white/10">
+                Step 2 of 2 • Checkout
+              </span>
+            </div>
+
+            <div>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                Review Offers & Complete Order
+              </h3>
+              <p className="mt-1 text-xs text-neutral-400">
+                Optional VIP upgrades, referral discount & payment method.
+              </p>
+            </div>
+
+            <div className="space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
+              {/* VIP Pack Bundle Upsell (+₹50) */}
+              <div
+                onClick={() => setVipPack((v) => !v)}
+                className={cn(
+                  "cursor-pointer rounded-2xl border p-3.5 transition-all flex items-start justify-between gap-3",
+                  vipPack
+                    ? "border-amber-400/60 bg-amber-500/10"
+                    : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                )}
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-amber-300">💎 VIP Surprise Pack</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+                      +₹50
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-neutral-300 leading-relaxed">
+                    Includes Custom Background Music + Midnight 12 AM Countdown Unlock + Printable Heart QR Card.
+                  </p>
+                </div>
+                <div
+                  className={cn(
+                    "w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5",
+                    vipPack ? "bg-amber-400 border-amber-400 text-black" : "border-white/30"
+                  )}
+                >
+                  {vipPack && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                </div>
+              </div>
+
               {/* Referral / Promo Code Input */}
               <div className="rounded-xl bg-white/[0.02] px-3.5 py-2.5 border border-white/[0.08] space-y-1.5">
                 <label className="block text-[11px] font-medium text-neutral-300">
@@ -941,8 +1020,9 @@ export function TemplateOrderModal({
               {/* Two Order Options: WhatsApp & Direct UPI */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button
-                  type="submit"
+                  type="button"
                   disabled={isUploading}
+                  onClick={() => handleOrderViaWhatsApp()}
                   className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/[0.12] transition-colors duration-150 cursor-pointer disabled:opacity-50"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-400" />
@@ -963,7 +1043,7 @@ export function TemplateOrderModal({
               <p className="text-center text-[11px] text-neutral-400 leading-relaxed pb-1">
                 Pay via Paytm / GPay / PhonePe QR or place your order directly on WhatsApp.
               </p>
-            </form>
+            </div>
           </div>
         ) : step === "upi_payment" ? (
           /* UPI QR Payment & Verification Step */
