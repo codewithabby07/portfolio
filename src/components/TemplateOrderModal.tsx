@@ -276,11 +276,12 @@ export function TemplateOrderModal({
       }
     });
 
+    const cleanPhone = customerPhone.replace(/\D/g, "");
+    if (cleanPhone.length < 10) {
+      newErrors.customerPhone = "Please enter a valid 10-digit phone / WhatsApp number";
+    }
+
     if (requireContactForUpi) {
-      const cleanPhone = customerPhone.replace(/\D/g, "");
-      if (cleanPhone.length < 10) {
-        newErrors.customerPhone = "Please enter a valid 10-digit phone / WhatsApp number";
-      }
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(customerEmail.trim())) {
         newErrors.customerEmail = "Please enter a valid email address";
@@ -367,9 +368,9 @@ export function TemplateOrderModal({
   const handleVerifyUpiPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedUtr = utrNumber.trim().replace(/\s+/g, "");
-    if (cleanedUtr.length < 10 || !/^[a-zA-Z0-9]+$/.test(cleanedUtr)) {
+    if (!paymentScreenshot || !paymentScreenshot.dataUrl) {
       setErrors({
-        utrNumber: "Please enter a valid UPI Reference / UTR number (minimum 10 characters)",
+        paymentScreenshot: "Please upload a screenshot of your UPI payment",
       });
       return;
     }
@@ -537,7 +538,7 @@ export function TemplateOrderModal({
                     <label className="flex items-center gap-1.5 text-xs font-medium text-neutral-300 mb-1">
                       <Phone className="h-3 w-3 text-[#E44C1F]" />
                       <span>Phone / WhatsApp No.</span>
-                      <span className="text-[10px] text-neutral-500">(Required for UPI)</span>
+                      <span className="text-[#E44C1F]">*</span>
                     </label>
                     <input
                       type="tel"
@@ -891,7 +892,7 @@ export function TemplateOrderModal({
 
                 <div>
                   <label className="block text-xs font-medium text-neutral-200 mb-1">
-                    UPI Reference / 12-Digit UTR Number <span className="text-[#E44C1F]">*</span>
+                    UPI Reference / UTR Number <span className="text-neutral-500">(Optional)</span>
                   </label>
                   <input
                     type="text"
@@ -922,7 +923,7 @@ export function TemplateOrderModal({
 
                 <div>
                   <label className="block text-xs font-medium text-neutral-300 mb-1">
-                    Payment Screenshot <span className="text-neutral-500">(Optional)</span>
+                    Payment Screenshot <span className="text-[#E44C1F]">*</span>
                   </label>
                   {!paymentScreenshot ? (
                     <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 bg-white/[0.03] px-4 py-3 text-xs text-neutral-300 cursor-pointer hover:bg-white/[0.06] hover:border-[#E44C1F]/60 transition-all">
@@ -946,6 +947,12 @@ export function TemplateOrderModal({
                         Remove
                       </button>
                     </div>
+                  )}
+                  {errors.paymentScreenshot && (
+                    <p className="mt-1 flex items-center gap-1 text-[11px] text-red-400">
+                      <AlertCircle className="h-3 w-3 shrink-0" />
+                      <span>{errors.paymentScreenshot}</span>
+                    </p>
                   )}
                 </div>
               </div>
