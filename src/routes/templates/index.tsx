@@ -39,10 +39,10 @@ export const Route = createFileRoute("/templates/")({
         content:
           "Browse viral aesthetic CodeWithAbby website templates starting at just ₹99. Personalized with your names, photos, and music within minutes.",
       },
-      { property: "og:url", content: "https://codewithabby-portfolio.vercel.app/templates" },
-      { property: "og:image", content: "https://codewithabby-portfolio.vercel.app/images/templates/cute-apology.png" },
+      { property: "og:url", content: "https://codwithabby.vercel.app/templates" },
+      { property: "og:image", content: "https://codwithabby.vercel.app/images/templates/cute-apology.png" },
     ],
-    links: [{ rel: "canonical", href: "https://codewithabby-portfolio.vercel.app/templates" }],
+    links: [{ rel: "canonical", href: "https://codwithabby.vercel.app/templates" }],
   }),
 });
 
@@ -93,7 +93,7 @@ function TemplatesGallery() {
       name: "CodeWithAbby Website Templates",
       description:
         "Interactive personalized website templates for birthdays, apologies, and celebrations.",
-      url: "https://codewithabby-portfolio.vercel.app/templates",
+      url: "https://codwithabby.vercel.app/templates",
       numberOfItems: templates.length,
       itemListElement: templates.map((tpl, index) => ({
         "@type": "ListItem",
@@ -102,8 +102,8 @@ function TemplatesGallery() {
           "@type": "Product",
           name: tpl.name,
           description: tpl.tagline,
-          image: `https://codewithabby-portfolio.vercel.app${tpl.previewImage}`,
-          url: `https://codewithabby-portfolio.vercel.app/templates/preview?template=${tpl.slug}`,
+          image: `https://codwithabby.vercel.app${tpl.previewImage}`,
+          url: `https://codwithabby.vercel.app/templates/preview?template=${tpl.slug}`,
           brand: {
             "@type": "Brand",
             name: "CodeWithAbby",
