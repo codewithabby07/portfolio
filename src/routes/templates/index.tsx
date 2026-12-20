@@ -150,7 +150,7 @@ function TemplatesGallery() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Hero Header */}
           <Reveal className="border-b border-white/[0.08] pb-10">
-            <SectionLabel>Template catalog</SectionLabel>
+            <SectionLabel>Curated gift sites &amp; digital cards</SectionLabel>
             <h1 className="font-editorial-serif italic text-4xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-white leading-[1.05] mt-2">
               Website{" "}
               <HandwrittenWord variant="swoosh" color="#EE95BB">
@@ -159,22 +159,22 @@ function TemplatesGallery() {
             </h1>
 
             <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 leading-relaxed font-sans">
-              Interactive, animated websites &amp; digital bouquets starting at <strong className="text-white font-medium">₹49</strong>. Test the live demo, customize names and message, and receive your personalized link in minutes.
+              Interactive gift experiences, digital bouquets, and birthday microsites crafted with clean motion and custom music—personalized with your names, notes, and photos.
             </p>
 
             {/* Value Badges */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs text-neutral-300">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-neutral-400">
-                <Music className="h-3.5 w-3.5 text-[#EE95BB]" />
-                <span>Romantic and lo-fi audio included</span>
+            <div className="mt-6 grid grid-cols-1 sm:inline-grid sm:grid-cols-3 gap-2.5 text-xs text-neutral-300">
+              <span className="inline-flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2 text-neutral-300">
+                <Music className="h-3.5 w-3.5 text-[#EE95BB] shrink-0" />
+                <span>Custom soundtrack included</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-neutral-400">
-                <Smartphone className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Fast 60fps mobile performance</span>
+              <span className="inline-flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2 text-neutral-300">
+                <Smartphone className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <span>Smooth mobile &amp; desktop UI</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.04] border border-white/[0.08] px-3 py-1 text-neutral-400">
-                <Zap className="h-3.5 w-3.5 text-amber-400" />
-                <span>Delivered via WhatsApp</span>
+              <span className="inline-flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3.5 py-2 text-neutral-300">
+                <Zap className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                <span>Private link via WhatsApp</span>
               </span>
             </div>
           </Reveal>

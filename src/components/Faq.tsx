@@ -44,25 +44,25 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 bg-[#F7F6F2] text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
+      className="relative scroll-mt-24 bg-black text-white py-16 md:py-24 border-t border-white/10"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="border-b border-neutral-200 pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div className="border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <SectionLabel className="text-neutral-500">
+              <SectionLabel>
                 Questions
               </SectionLabel>
               <h2
                 id="faq-heading"
-                className="font-display mt-2 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950"
+                className="font-display mt-2 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white"
               >
                 Questions{" "}
                 <span className="text-[#E44C1F]">people ask</span>
               </h2>
             </div>
-            <p className="max-w-xs text-sm text-neutral-600">
+            <p className="max-w-xs text-sm text-neutral-400">
               Straightforward answers about our engineering process, pricing approach, and delivery timelines.
             </p>
           </div>
@@ -77,14 +77,14 @@ export function Faq() {
                 <div
                   className={`rounded-2xl border transition-colors duration-200 ${
                     isOpen
-                      ? "border-[#E44C1F]/40 bg-white"
-                      : "border-neutral-200 bg-white/70 hover:border-neutral-300 hover:bg-white"
+                      ? "border-[#E44C1F]/40 bg-[#141519]"
+                      : "border-white/10 bg-[#0e0f12] hover:border-white/20 hover:bg-[#121317]"
                   } p-6`}
                 >
                   <button
                     type="button"
                     onClick={() => toggle(faq.id)}
-                    className="flex w-full items-center justify-between text-left font-display text-lg font-bold text-neutral-950 hover:text-[#E44C1F] transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-between text-left font-display text-lg font-bold text-white hover:text-[#E44C1F] transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.question}</span>
@@ -92,14 +92,14 @@ export function Faq() {
                       className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors duration-200 ${
                         isOpen
                           ? "border-[#E44C1F] bg-[#E44C1F] text-white"
-                          : "border-neutral-300 bg-neutral-50 text-neutral-700"
+                          : "border-white/20 bg-white/[0.04] text-neutral-300"
                       }`}
                     >
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
                   {isOpen ? (
-                    <p className="mt-3 text-sm leading-relaxed text-neutral-600 animate-in fade-in duration-200">
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-400 animate-in fade-in duration-200">
                       {faq.answer}
                     </p>
                   ) : null}

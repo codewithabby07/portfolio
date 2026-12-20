@@ -13,11 +13,11 @@ export const Route = createFileRoute("/templates/preview")({
   component: TemplateDemoPreview,
   head: () => ({
     meta: [
-      { title: "Live Demo Preview — Website Templates (₹99) | CodeWithAbby" },
+      { title: "Live Demo Preview — Website Templates | CodeWithAbby" },
       {
         name: "description",
         content:
-          "Test live working demos of our viral aesthetic website templates. Interactive animations, music, and personalized order for ₹99.",
+          "Test live working demos of our viral aesthetic website templates with interactive animations, music, and instant personalization.",
       },
     ],
   }),

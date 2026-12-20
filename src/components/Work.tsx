@@ -213,7 +213,7 @@ export function Work() {
   return (
     <section
       id="work"
-      className="relative scroll-mt-24 bg-[#F7F6F2] text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
+      className="relative scroll-mt-24 bg-white text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
       aria-labelledby="work-heading"
     >
       <ProjectModal

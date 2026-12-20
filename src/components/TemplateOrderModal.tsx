@@ -106,6 +106,7 @@ export function TemplateOrderModal({
   } | null>(null);
   const [promoError, setPromoError] = useState("");
   const [applyingPromo, setApplyingPromo] = useState(false);
+  const [isSavingOrder, setIsSavingOrder] = useState(false);
 
   // Initialize or reset formData when template opens
   useEffect(() => {
@@ -133,6 +134,7 @@ export function TemplateOrderModal({
       setAppliedPromo(null);
       setPromoError("");
       setApplyingPromo(false);
+      setIsSavingOrder(false);
       setVipPack(false);
     }
   }, [template, isOpen]);
@@ -191,8 +193,50 @@ export function TemplateOrderModal({
   const SUPABASE_URL = "https://jbgygpuoiqgfklqorrns.supabase.co/rest/v1/personalized_links";
   const SUPABASE_KEY = "sb_publishable_bVu5Htub3D0BrWW4f8yvYA_xPUNMgtQ";
 
+  const supabaseHeaders = {
+    apikey: SUPABASE_KEY,
+    Authorization: `Bearer ${SUPABASE_KEY}`,
+    "Content-Type": "application/json",
+    Prefer: "return=representation",
+  };
+
   const vipAddonPrice = vipPack ? 50 : 0;
   const finalPrice = Math.max(1, template.price + vipAddonPrice - (appliedPromo?.discountAmount || 0));
+
+  const buildOrderCustomData = (
+    currentOrderId: string,
+    cleanSlug: string,
+    method: "whatsapp" | "upi",
+    paymentStatus: string,
+    extraData?: Record<string, unknown>
+  ) => {
+    const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
+    return {
+      is_order: true,
+      orderId: currentOrderId,
+      generatedSlug: cleanSlug,
+      templateId: template.id,
+      templateName: template.name,
+      templateCategory: template.category,
+      customerName: senderDisplay,
+      customerPhone: customerPhone.trim(),
+      customerWhatsapp: customerPhone.trim(),
+      customerEmail: customerEmail.trim(),
+      paymentMethod: method,
+      paymentStatus,
+      price: `${template.currency}${finalPrice}`,
+      amountPaid: `${template.currency}${finalPrice}`,
+      vipPack,
+      vipAddonPrice,
+      ...(appliedPromo ? { referralCode: appliedPromo.code, discountAmount: appliedPromo.discountAmount } : {}),
+      customization: formData,
+      photos: uploadedPhotos,
+      photosCount: uploadedPhotos.length,
+      status: "pending",
+      createdAt: new Date().toISOString(),
+      ...extraData,
+    };
+  };
 
   const handleApplyPromo = async () => {
     const clean = referralCode.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
@@ -236,45 +280,32 @@ export function TemplateOrderModal({
     }
   };
 
-  const persistOrderToCloud = (
+  const persistOrderToCloud = async (
     currentOrderId: string,
     cleanSlug: string,
     method: "whatsapp" | "upi",
     paymentStatus: string,
     extraData?: Record<string, unknown>
-  ) => {
+  ): Promise<boolean> => {
     const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
     const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+    const orderSlug = `order-${currentOrderId.toLowerCase()}`;
+
+    const orderCustomData = buildOrderCustomData(
+      currentOrderId,
+      cleanSlug,
+      method,
+      paymentStatus,
+      extraData
+    );
 
     const orderPayload = {
-      slug: `order-${currentOrderId.toLowerCase()}`,
+      slug: orderSlug,
       template_id: template.id,
       sender_name: senderDisplay,
       receiver_name: receiverDisplay,
       is_active: false,
-      custom_data: {
-        is_order: true,
-        orderId: currentOrderId,
-        generatedSlug: cleanSlug,
-        templateId: template.id,
-        templateName: template.name,
-        templateCategory: template.category,
-        customerName: senderDisplay,
-        customerPhone: customerPhone.trim(),
-        customerEmail: customerEmail.trim(),
-        paymentMethod: method,
-        paymentStatus,
-        price: `${template.currency}${finalPrice}`,
-        vipPack,
-        vipAddonPrice,
-        ...(appliedPromo ? { referralCode: appliedPromo.code, discountAmount: appliedPromo.discountAmount } : {}),
-        customization: formData,
-        photos: uploadedPhotos,
-        photosCount: uploadedPhotos.length,
-        status: "ready",
-        createdAt: new Date().toISOString(),
-        ...extraData,
-      },
+      custom_data: orderCustomData,
     };
 
     const mappedPhotos: Record<string, string> = {};
@@ -318,46 +349,56 @@ export function TemplateOrderModal({
       };
       fetch(`${SUPABASE_URL}?id=eq.${appliedPromo.id}`, {
         method: "PATCH",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
+        headers: supabaseHeaders,
         body: JSON.stringify({ custom_data: nextCustom })
       }).catch(() => {});
     }
 
-    Promise.all([
-      fetch(SUPABASE_URL, {
+    let orderSaved = false;
+    try {
+      const orderResp = await fetch(SUPABASE_URL, {
         method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
+        headers: supabaseHeaders,
         body: JSON.stringify(orderPayload),
-      }),
-      fetch(SUPABASE_URL, {
+      });
+
+      if (orderResp.ok) {
+        orderSaved = true;
+      } else if (orderResp.status === 409) {
+        // Order row already exists (e.g. user went back and updated) -> PATCH it
+        const patchResp = await fetch(`${SUPABASE_URL}?slug=eq.${encodeURIComponent(orderSlug)}`, {
+          method: "PATCH",
+          headers: supabaseHeaders,
+          body: JSON.stringify({
+            sender_name: senderDisplay,
+            receiver_name: receiverDisplay,
+            custom_data: orderCustomData,
+          }),
+        });
+        orderSaved = patchResp.ok;
+      }
+    } catch (err) {
+      console.warn("Could not save order to Supabase cloud:", err);
+    }
+
+    // Also keep live link preview ready in Supabase (don't overwrite if already created)
+    try {
+      await fetch(SUPABASE_URL, {
         method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
+        headers: supabaseHeaders,
         body: JSON.stringify(liveLinkPayload),
-      }),
-    ]).catch((err) => {
-      console.warn("Could not save to Supabase cloud:", err);
-    });
+      });
+    } catch (err) {
+      console.warn("Could not save live preview link to Supabase cloud:", err);
+    }
 
     try {
       const existing = JSON.parse(localStorage.getItem("codewithabby_placed_orders") || "[]");
       existing.unshift(orderPayload);
       localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
     } catch {}
+
+    return orderSaved;
   };
 
   const validateFormFields = (requireContactForUpi: boolean) => {
@@ -386,9 +427,9 @@ export function TemplateOrderModal({
     return true;
   };
 
-  const handleOrderViaWhatsApp = (e?: React.FormEvent) => {
+  const handleOrderViaWhatsApp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!validateFormFields(false)) return;
+    if (!validateFormFields(false) || isSavingOrder) return;
 
     const generatedOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
     setOrderId(generatedOrderId);
@@ -399,7 +440,9 @@ export function TemplateOrderModal({
     const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
     setGeneratedSlug(cleanSlug);
 
-    persistOrderToCloud(generatedOrderId, cleanSlug, "whatsapp", "pending_whatsapp");
+    setIsSavingOrder(true);
+    await persistOrderToCloud(generatedOrderId, cleanSlug, "whatsapp", "pending_whatsapp");
+    setIsSavingOrder(false);
 
     const messageLines = [
       `Hello Abby! I have placed a new template order on your website:`,
@@ -416,7 +459,7 @@ export function TemplateOrderModal({
         ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded on the website`]
         : []),
       ``,
-      `All my customization details and photos have been submitted to your Admin Panel.`,
+      `All my customization details have been submitted to your Admin Panel.`,
       `Please review my order and share my personalized website link!`,
     ];
 
@@ -427,8 +470,8 @@ export function TemplateOrderModal({
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
-  const handleProceedToUpi = () => {
-    if (!validateFormFields(true)) return;
+  const handleProceedToUpi = async () => {
+    if (!validateFormFields(true) || isSavingOrder) return;
 
     const generatedOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
     setOrderId(generatedOrderId);
@@ -438,7 +481,9 @@ export function TemplateOrderModal({
     const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${generatedOrderId.slice(-4).toLowerCase()}`;
     setGeneratedSlug(cleanSlug);
 
-    persistOrderToCloud(generatedOrderId, cleanSlug, "upi", "awaiting_payment");
+    setIsSavingOrder(true);
+    await persistOrderToCloud(generatedOrderId, cleanSlug, "upi", "awaiting_payment");
+    setIsSavingOrder(false);
     setPaymentMethod("upi");
     setStep("upi_payment");
   };
@@ -447,10 +492,18 @@ export function TemplateOrderModal({
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const dataUrl = await resizeImageToBase64(file, 900, 900, 0.75);
+      const dataUrl = await resizeImageToBase64(file, 720, 1280, 0.65);
       setPaymentScreenshot({ name: file.name, dataUrl, size: file.size });
+      if (errors.paymentScreenshot) {
+        setErrors((prev) => {
+          const copy = { ...prev };
+          delete copy.paymentScreenshot;
+          return copy;
+        });
+      }
     } catch (err) {
       console.error("Failed to process screenshot:", err);
+      setErrors({ paymentScreenshot: "Could not read image file. Please select a PNG/JPG screenshot." });
     }
     e.target.value = "";
   };
@@ -469,50 +522,89 @@ export function TemplateOrderModal({
     setIsVerifyingPayment(true);
 
     const currentOrderId = orderId || "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    const orderSlug = `order-${currentOrderId.toLowerCase()}`;
     const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
     const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
     const cleanRec = (receiverDisplay || "surprise").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10);
     const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${currentOrderId.slice(-4).toLowerCase()}`;
+    const submittedAt = new Date().toISOString();
 
-    const paymentVerificationRecord = {
-      slug: `pay-${currentOrderId.toLowerCase()}`,
-      template_id: template.id,
-      sender_name: senderDisplay,
-      receiver_name: receiverDisplay,
-      is_active: false,
-      custom_data: {
-        is_payment_verification: true,
-        orderId: currentOrderId,
-        generatedSlug: cleanSlug,
-        templateName: template.name,
-        amountPaid: `${template.currency}${finalPrice}`,
-        utrNumber: cleanedUtr,
-        paymentScreenshot: paymentScreenshot?.dataUrl || "",
-        customerPhone: customerPhone.trim(),
-        customerEmail: customerEmail.trim(),
-        paymentStatus: "verification_submitted",
-        submittedAt: new Date().toISOString(),
-      },
+    const paymentDetails = {
+      is_payment_verification: true,
+      amountPaid: `${template.currency}${finalPrice}`,
+      utrNumber: cleanedUtr || "Screenshot Uploaded",
+      paymentScreenshot: paymentScreenshot.dataUrl,
+      paymentScreenshotName: paymentScreenshot.name,
+      paymentStatus: "verification_submitted",
+      submittedAt,
     };
 
+    const fullOrderCustomData = buildOrderCustomData(
+      currentOrderId,
+      cleanSlug,
+      "upi",
+      "verification_submitted",
+      paymentDetails
+    );
+
+    let syncedToCloud = false;
     try {
-      await fetch(SUPABASE_URL, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify(paymentVerificationRecord),
+      // 1. Update the existing order-ord-... record in Supabase with paymentScreenshot + verification flags
+      const patchResp = await fetch(`${SUPABASE_URL}?slug=eq.${encodeURIComponent(orderSlug)}`, {
+        method: "PATCH",
+        headers: supabaseHeaders,
+        body: JSON.stringify({
+          sender_name: senderDisplay,
+          receiver_name: receiverDisplay,
+          custom_data: fullOrderCustomData,
+        }),
       });
+
+      if (patchResp.ok) {
+        const patchedRows = await patchResp.json();
+        if (Array.isArray(patchedRows) && patchedRows.length > 0) {
+          syncedToCloud = true;
+        }
+      }
+
+      // 2. If the order record did not exist yet (e.g., transient network failure earlier), insert it now with screenshot included
+      if (!syncedToCloud) {
+        const postOrderResp = await fetch(SUPABASE_URL, {
+          method: "POST",
+          headers: supabaseHeaders,
+          body: JSON.stringify({
+            slug: orderSlug,
+            template_id: template.id,
+            sender_name: senderDisplay,
+            receiver_name: receiverDisplay,
+            is_active: false,
+            custom_data: fullOrderCustomData,
+          }),
+        });
+        syncedToCloud = postOrderResp.ok;
+      }
     } catch (err) {
       console.warn("Could not submit payment verification to cloud:", err);
     }
 
+    if (!syncedToCloud) {
+      setIsVerifyingPayment(false);
+      setErrors({
+        paymentScreenshot: "Network error saving your payment screenshot. Please try clicking Verify again.",
+      });
+      return;
+    }
+
     try {
       const existing = JSON.parse(localStorage.getItem("codewithabby_placed_orders") || "[]");
-      existing.unshift(paymentVerificationRecord);
+      existing.unshift({
+        slug: orderSlug,
+        template_id: template.id,
+        sender_name: senderDisplay,
+        receiver_name: receiverDisplay,
+        is_active: false,
+        custom_data: fullOrderCustomData,
+      });
       localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
     } catch {}
 
@@ -521,14 +613,14 @@ export function TemplateOrderModal({
       ``,
       `Order ID: #${currentOrderId}`,
       `Template: ${template.name}`,
-      `Amount Paid: ${template.currency}${template.price}`,
-      `UPI Ref / UTR: ${cleanedUtr}`,
+      `Amount Paid: ${template.currency}${finalPrice}`,
+      ...(cleanedUtr ? [`UPI Ref / UTR: ${cleanedUtr}`] : [`Payment Proof: Screenshot uploaded to Admin Panel`]),
       `Name: ${senderDisplay}`,
       `Phone: ${customerPhone.trim()}`,
-      `Email: ${customerEmail.trim()}`,
+      ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
       ...(uploadedPhotos.length > 0 ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded`] : []),
       ``,
-      `Please verify my payment and send my personalized website link to my number/email!`,
+      `Please verify my payment screenshot in AB Admin and send my personalized website link!`,
     ];
 
     const notifyUrl = `https://wa.me/917055859219?text=${encodeURIComponent(notifyLines.join("\n"))}`;
@@ -1018,22 +1110,22 @@ export function TemplateOrderModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button
                   type="button"
-                  disabled={isUploading}
+                  disabled={isUploading || isSavingOrder}
                   onClick={() => handleOrderViaWhatsApp()}
                   className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/[0.12] transition-colors duration-150 cursor-pointer disabled:opacity-50"
                 >
                   <MessageCircle className="h-4 w-4 text-emerald-400" />
-                  <span>Order via WhatsApp • {template.currency}{finalPrice}</span>
+                  <span>{isSavingOrder ? "Saving Order..." : `Order via WhatsApp • ${template.currency}${finalPrice}`}</span>
                 </button>
 
                 <button
                   type="button"
-                  disabled={isUploading}
+                  disabled={isUploading || isSavingOrder}
                   onClick={handleProceedToUpi}
                   className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#E44C1F] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer disabled:opacity-50"
                 >
                   <QrCode className="h-4 w-4" />
-                  <span>Order via UPI • {template.currency}{finalPrice}</span>
+                  <span>{isSavingOrder ? "Saving Order..." : `Order via UPI • ${template.currency}${finalPrice}`}</span>
                 </button>
               </div>
 
@@ -1084,14 +1176,14 @@ export function TemplateOrderModal({
                     Paytm / All UPI Apps Accepted
                   </span>
                   <p className="text-2xl font-bold text-white tabular-nums">
-                    {template.currency}{template.price}
+                    {template.currency}{finalPrice}
                   </p>
                   <p className="text-xs text-neutral-400 leading-relaxed">
                     Template: <strong className="text-neutral-200">{template.name}</strong>
                   </p>
                   <div className="rounded-lg bg-black/40 border border-white/10 px-2.5 py-1.5 text-[11px] text-neutral-300 space-y-0.5">
                     <p>Send link to: <strong className="text-white">{customerPhone}</strong></p>
-                    <p>Email: <strong className="text-white">{customerEmail}</strong></p>
+                    {customerEmail && <p>Email: <strong className="text-white">{customerEmail}</strong></p>}
                   </div>
                 </div>
               </div>
@@ -1210,7 +1302,7 @@ export function TemplateOrderModal({
               {template.customizationFields?.photoChange && (
                 <p>• <strong>Photos Uploaded:</strong> <span className="text-emerald-400 font-semibold">{uploadedPhotos.length} photo(s) saved</span></p>
               )}
-              <p>• <strong>Total Price:</strong> {template.currency}{template.price}</p>
+              <p>• <strong>Total Price:</strong> {template.currency}{finalPrice}</p>
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center">

@@ -18,7 +18,7 @@ export function FinalCTA() {
   return (
     <section
       id="cta"
-      className="relative scroll-mt-24 bg-[#0c0d0f] py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.08]"
+      className="relative scroll-mt-24 bg-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-t border-neutral-200"
       aria-labelledby="final-cta-heading"
     >
       <div className="mx-auto max-w-5xl relative">
@@ -28,14 +28,14 @@ export function FinalCTA() {
             onMouseMove={handleMouseMove}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="group relative z-10 rounded-3xl bg-[#141518] border border-white/[0.08] p-8 sm:p-14 md:p-16 text-center text-white overflow-hidden transition-colors duration-300 hover:border-white/20"
+            className="group relative z-10 rounded-3xl bg-[#FAFAFA] border border-neutral-200 p-8 sm:p-14 md:p-16 text-center text-neutral-950 overflow-hidden transition-colors duration-300 hover:border-neutral-300"
           >
             {/* Subtle cursor spotlight */}
             <div
               className="pointer-events-none absolute inset-0 transition-opacity duration-500"
               style={{
-                opacity: isHovered ? 1 : 0.35,
-                background: `radial-gradient(500px circle at ${mousePos.x}% ${mousePos.y}%, rgba(255, 255, 255, 0.06), rgba(228, 76, 31, 0.04) 40%, transparent 75%)`,
+                opacity: isHovered ? 1 : 0.4,
+                background: `radial-gradient(500px circle at ${mousePos.x}% ${mousePos.y}%, rgba(228, 76, 31, 0.06), rgba(0, 0, 0, 0.02) 45%, transparent 75%)`,
               }}
               aria-hidden="true"
             />
@@ -44,7 +44,7 @@ export function FinalCTA() {
               {/* Section Headline */}
               <h2
                 id="final-cta-heading"
-                className="font-display text-[clamp(2rem,4.8vw,3.8rem)] font-bold tracking-tight text-white leading-[1.08] select-none"
+                className="font-display text-[clamp(2rem,4.8vw,3.8rem)] font-bold tracking-tight text-neutral-950 leading-[1.08] select-none"
               >
                 <span>Ready to get your site</span>
                 <br />
@@ -59,19 +59,19 @@ export function FinalCTA() {
               </h2>
 
               {/* Supporting text */}
-              <p className="mt-6 text-sm sm:text-base text-neutral-400 font-normal leading-relaxed max-w-lg">
+              <p className="mt-6 text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-lg">
                 Tell us what you're building and when you need it. Direct founder collaboration with Syed Abbas Ali—clear scope, transparent pricing, and fast turnaround.
               </p>
 
               {/* Calm Single Founder Attribution Pill */}
-              <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] pl-1.5 pr-4 py-1.5">
+              <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white pl-1.5 pr-4 py-1.5">
                 <img
                   src="/images/portrait.jpg"
                   alt="Syed Abbas Ali"
                   className="h-8 w-8 rounded-full object-cover"
                 />
-                <span className="text-xs text-neutral-300">
-                  <strong className="font-medium text-white">Syed Abbas Ali</strong> · Founder &amp; Lead Engineer
+                <span className="text-xs text-neutral-700">
+                  <strong className="font-medium text-neutral-950">Syed Abbas Ali</strong> · Founder &amp; Lead Engineer
                 </span>
               </div>
 
@@ -79,7 +79,7 @@ export function FinalCTA() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <Link
                   to="/contact"
-                  className="group relative inline-flex items-center gap-2.5 rounded-full bg-[#E44C1F] px-8 py-3.5 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#eb5a2f]"
+                  className="group relative inline-flex items-center gap-2.5 rounded-full bg-[#E44C1F] px-8 py-3.5 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#d64218]"
                 >
                   <span>Start a project</span>
                   <span className="btn-arr transition-transform duration-200 group-hover:translate-x-1">
@@ -91,10 +91,10 @@ export function FinalCTA() {
                   href="https://wa.me/917055859219"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.04] px-7 py-3.5 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-black"
+                  className="group relative inline-flex items-center gap-2.5 rounded-full border border-neutral-300 bg-white px-7 py-3.5 text-xs sm:text-sm font-semibold text-neutral-900 transition-colors duration-150 hover:bg-neutral-950 hover:text-white hover:border-neutral-950"
                 >
                   <span>Chat on WhatsApp</span>
-                  <span className="btn-arr text-emerald-400 group-hover:text-black transition-colors duration-150 font-bold">
+                  <span className="btn-arr text-emerald-600 group-hover:text-emerald-400 transition-colors duration-150 font-bold">
                     ↗
                   </span>
                 </a>

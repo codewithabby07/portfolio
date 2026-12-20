@@ -32,7 +32,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative scroll-mt-24 overflow-hidden bg-[#0c0d0f] text-white py-16 md:py-24 border-t border-white/[0.08]"
+      className="relative scroll-mt-24 overflow-hidden bg-black text-white py-16 md:py-24 border-t border-white/10"
       aria-labelledby="process-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">

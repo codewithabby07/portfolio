@@ -39,7 +39,7 @@ export function WhatWeDo() {
       image: "/images/templates/cute-apology.png",
       href: "/templates",
       cta: "Browse templates",
-      highlight: "₹49 – ₹299",
+      highlight: "Instant delivery",
     },
   ];
 
@@ -65,7 +65,7 @@ export function WhatWeDo() {
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-neutral-400 leading-relaxed font-sans">
-            Choose your track: custom websites for growing businesses, commission-free café QR menus, or instant ₹49–₹299 personalized gift websites.
+            Choose your track: custom websites for growing businesses, commission-free café QR menus, or instant personalized gift &amp; celebration websites.
           </p>
         </Reveal>
 
@@ -129,30 +129,50 @@ export function WhatWeDo() {
           })}
         </div>
 
-        {/* Compact Engineering Capabilities Strip (Replaces redundant 8-row Services wall on /) */}
-        <div className="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#141518] px-6 py-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 mr-2">
-              Capabilities:
+        {/* Structured Studio Capabilities Strip */}
+        <div className="mt-10 rounded-2xl border border-white/[0.08] bg-[#141518] p-5 sm:px-6 sm:py-5">
+          <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/[0.06] lg:hidden">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+              Core Capabilities
             </span>
-            {studioCapabilities.slice(0, 6).map((cap) => (
-              <Link
-                key={cap.slug}
-                to="/services/$slug"
-                params={{ slug: cap.slug }}
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-neutral-300 hover:border-white/25 hover:text-white transition-colors"
-              >
-                {cap.title}
-              </Link>
-            ))}
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#E44C1F] hover:underline shrink-0"
+            >
+              <span>All capabilities</span>
+              <span>→</span>
+            </Link>
           </div>
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E44C1F] hover:underline shrink-0"
-          >
-            <span>All capabilities</span>
-            <span>→</span>
-          </Link>
+
+          <div className="mt-3.5 lg:mt-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center gap-2">
+              <span className="hidden lg:inline-block text-xs font-mono uppercase tracking-wider text-neutral-400 mr-2">
+                Capabilities:
+              </span>
+              {studioCapabilities.slice(0, 6).map((cap) => (
+                <Link
+                  key={cap.slug}
+                  to="/services/$slug"
+                  params={{ slug: cap.slug }}
+                  className="group/cap flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-2.5 lg:px-3 lg:py-1.5 text-[11.5px] lg:text-xs text-neutral-300 hover:border-white/25 hover:bg-white/[0.06] hover:text-white transition-colors min-w-0"
+                >
+                  <span className="font-mono text-[10px] text-[#E44C1F] shrink-0">
+                    {cap.number}
+                  </span>
+                  <span className="font-medium leading-snug">
+                    {cap.shortTitle}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <Link
+              to="/services"
+              className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-[#E44C1F] hover:underline shrink-0"
+            >
+              <span>All capabilities</span>
+              <span>→</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

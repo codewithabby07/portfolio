@@ -146,7 +146,7 @@ export function Hero() {
             to="/templates"
             className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
           >
-            Gift &amp; Birthday Templates (₹49+)
+            Gift &amp; Birthday Templates
           </Link>
           <span className="text-white/25" aria-hidden="true">·</span>
           <Link
