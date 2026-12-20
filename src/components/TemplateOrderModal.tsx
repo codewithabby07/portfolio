@@ -498,7 +498,6 @@ export function TemplateOrderModal({
       ...(uploadedPhotos.length > 0
         ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded on the website`]
         : []),
-      ...(bouquetLinks ? [``, `Bouquet Link: ${bouquetLinks.codwithabbyUrl}`] : []),
       ``,
       `All order details have been submitted to your Admin Panel.`,
       `Please confirm my order and send my personalized link!`,
@@ -710,7 +709,6 @@ export function TemplateOrderModal({
       `Phone: ${customerPhone.trim()}`,
       ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
       ...(uploadedPhotos.length > 0 ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded`] : []),
-      ...(bouquetLinks ? [`Bouquet Link: ${bouquetLinks.codwithabbyUrl}`] : []),
       ``,
       `Please verify my payment screenshot in AB Admin and send my personalized website link!`,
     ];
