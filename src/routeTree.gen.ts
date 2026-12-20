@@ -19,6 +19,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as IndustriesIndexRouteImport } from './routes/industries/index'
 import { Route as IndustriesSlugRouteImport } from './routes/industries/$slug'
+import { Route as PSlugRouteImport } from './routes/p/$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services/index'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
 import { Route as TemplatesIndexRouteImport } from './routes/templates/index'
@@ -76,6 +77,11 @@ const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
   path: '/industries/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PSlugRoute = PSlugRouteImport.update({
+  id: '/p/$slug',
+  path: '/p/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/templates/preview': typeof TemplatesPreviewRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/templates/preview': typeof TemplatesPreviewRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
+  '/p/$slug': typeof PSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/templates/preview': typeof TemplatesPreviewRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/website-development'
     | '/blog/$slug'
     | '/industries/$slug'
+    | '/p/$slug'
     | '/services/$slug'
     | '/templates/preview'
     | '/work/$slug'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/website-development'
     | '/blog/$slug'
     | '/industries/$slug'
+    | '/p/$slug'
     | '/services/$slug'
     | '/templates/preview'
     | '/work/$slug'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/website-development'
     | '/blog/$slug'
     | '/industries/$slug'
+    | '/p/$slug'
     | '/services/$slug'
     | '/templates/preview'
     | '/work/$slug'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   WebsiteDevelopmentRoute: typeof WebsiteDevelopmentRoute
   BlogSlugRoute: typeof BlogSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
+  PSlugRoute: typeof PSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   TemplatesPreviewRoute: typeof TemplatesPreviewRoute
   WorkSlugRoute: typeof WorkSlugRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/p/$slug': {
+      id: '/p/$slug'
+      path: '/p/$slug'
+      fullPath: '/p/$slug'
+      preLoaderRoute: typeof PSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   WebsiteDevelopmentRoute: WebsiteDevelopmentRoute,
   BlogSlugRoute: BlogSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
+  PSlugRoute: PSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   TemplatesPreviewRoute: TemplatesPreviewRoute,
   WorkSlugRoute: WorkSlugRoute,

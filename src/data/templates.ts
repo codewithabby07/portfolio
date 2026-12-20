@@ -370,18 +370,16 @@ export const templates: WebsiteTemplate[] = [
     previewImage: "/images/templates/digital-bouquet.png",
     badge: "New • ₹49 Gift",
     demoUrl: "https://codewithabby07.github.io/moonlit-sakura/",
-    demoNotice: "Preview Mode — Watch the Moonlit Sakura bouquet bloom live. When you order, your recipient name, sender signature, and dedication note are personalized.",
+    demoNotice: "Preview Mode — Watch the Moonlit Sakura bouquet bloom live. Personalized with your name and your recipient's name.",
     editableFields: [
-      { key: "receiverName", label: "Recipient's Name (For whom?)", placeholder: "e.g. Ananya", defaultValue: "Ananya", required: true },
-      { key: "senderName", label: "Your Name (From)", placeholder: "e.g. Abby", defaultValue: "Abby", required: true },
-      { key: "occasion", label: "Occasion / Header Line", placeholder: "e.g. A Digital Bouquet For You", defaultValue: "A Moonlit Bouquet For You" },
-      { key: "bouquetNote", label: "Personal Dedication Note", placeholder: "Write a short heartfelt note to pair with your bouquet...", defaultValue: "Sending you cherry blossoms that never fade. Hope this brings a quiet smile to your day.", type: "textarea" },
+      { key: "senderName", label: "Your Name", placeholder: "e.g. Abby", defaultValue: "Abby", required: true },
+      { key: "receiverName", label: "For Whom? (Recipient Name)", placeholder: "e.g. Ananya", defaultValue: "Ananya", required: true },
     ],
     customizationFields: {
       senderName: true,
       receiverName: true,
       photoChange: false,
-      customMessage: true,
+      customMessage: false,
     },
   },
 ];

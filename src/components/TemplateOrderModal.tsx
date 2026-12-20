@@ -203,14 +203,35 @@ export function TemplateOrderModal({
   const vipAddonPrice = vipPack ? 50 : 0;
   const finalPrice = Math.max(1, template.price + vipAddonPrice - (appliedPromo?.discountAmount || 0));
 
+  const isBouquetTemplate = template.id === "moonlit-sakura-bouquet";
+
+  const getBouquetShareUrl = (cleanSlug: string, receiverDisplay: string, senderDisplay: string) => {
+    const params = new URLSearchParams({
+      to: receiverDisplay,
+      from: senderDisplay,
+      slug: cleanSlug,
+    });
+    return {
+      codwithabbyUrl: `https://codwithabby.vercel.app/p/${cleanSlug}`,
+      githubPagesUrl: `https://codewithabby07.github.io/moonlit-sakura/?${params.toString()}`,
+    };
+  };
+
   const buildOrderCustomData = (
     currentOrderId: string,
     cleanSlug: string,
     method: "whatsapp" | "upi",
     paymentStatus: string,
-    extraData?: Record<string, unknown>
+    extraData?: Record<string, unknown>,
+    orderPhotosOverride?: UploadedPhoto[]
   ) => {
     const senderDisplay = customerName.trim() || formData.senderName || formData.directorName || "Customer";
+    const receiverDisplay = formData.receiverName || formData.starName || formData.birthdayPersonName || "Recipient";
+    const photosForOrder = orderPhotosOverride ?? uploadedPhotos;
+    const bouquetLinks = isBouquetTemplate
+      ? getBouquetShareUrl(cleanSlug, receiverDisplay, senderDisplay)
+      : null;
+
     return {
       is_order: true,
       orderId: currentOrderId,
@@ -229,9 +250,18 @@ export function TemplateOrderModal({
       vipPack,
       vipAddonPrice,
       ...(appliedPromo ? { referralCode: appliedPromo.code, discountAmount: appliedPromo.discountAmount } : {}),
-      customization: formData,
-      photos: uploadedPhotos,
-      photosCount: uploadedPhotos.length,
+      customization: {
+        ...formData,
+        ...(bouquetLinks
+          ? {
+              bouquetShareLink: bouquetLinks.codwithabbyUrl,
+              directBouquetLink: bouquetLinks.githubPagesUrl,
+            }
+          : {}),
+      },
+      ...(bouquetLinks ? { bouquetUrl: bouquetLinks.codwithabbyUrl, directBouquetUrl: bouquetLinks.githubPagesUrl } : {}),
+      photos: photosForOrder,
+      photosCount: photosForOrder.length,
       status: "pending",
       createdAt: new Date().toISOString(),
       ...extraData,
@@ -314,6 +344,10 @@ export function TemplateOrderModal({
       mappedPhotos[key] = uploadedPhotos[i]?.dataUrl || formData[key] || "";
     }
 
+    const bouquetLinks = isBouquetTemplate
+      ? getBouquetShareUrl(cleanSlug, receiverDisplay, senderDisplay)
+      : null;
+
     const liveLinkPayload = {
       slug: cleanSlug,
       template_id: template.id,
@@ -328,6 +362,7 @@ export function TemplateOrderModal({
         photo: uploadedPhotos[0]?.dataUrl || formData.photo || "",
         photo2: uploadedPhotos[1]?.dataUrl || formData.photo2 || "",
         photo3: uploadedPhotos[2]?.dataUrl || formData.photo3 || "",
+        ...(bouquetLinks ? { bouquetUrl: bouquetLinks.githubPagesUrl, shareUrl: bouquetLinks.codwithabbyUrl } : {}),
       },
     };
 
@@ -444,12 +479,17 @@ export function TemplateOrderModal({
     await persistOrderToCloud(generatedOrderId, cleanSlug, "whatsapp", "pending_whatsapp");
     setIsSavingOrder(false);
 
+    const bouquetLinks = isBouquetTemplate
+      ? getBouquetShareUrl(cleanSlug, receiverDisplay, senderDisplay)
+      : null;
+
     const messageLines = [
       `Hello Abby! I have placed a new template order on your website:`,
       ``,
       `Template: ${template.name}`,
       `Order ID: #${generatedOrderId}`,
-      `Name: ${senderDisplay}`,
+      `Your Name: ${senderDisplay}`,
+      `For Whom: ${receiverDisplay}`,
       ...(customerPhone.trim() ? [`Phone / WhatsApp: ${customerPhone.trim()}`] : []),
       ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
       ...(vipPack ? [`VIP Surprise Pack: Yes (+₹50)`] : []),
@@ -458,9 +498,10 @@ export function TemplateOrderModal({
       ...(uploadedPhotos.length > 0
         ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded on the website`]
         : []),
+      ...(bouquetLinks ? [``, `Bouquet Link: ${bouquetLinks.codwithabbyUrl}`] : []),
       ``,
-      `All my customization details have been submitted to your Admin Panel.`,
-      `Please review my order and share my personalized website link!`,
+      `All order details have been submitted to your Admin Panel.`,
+      `Please confirm my order and send my personalized link!`,
     ];
 
     const whatsappUrl = `https://wa.me/917055859219?text=${encodeURIComponent(messageLines.join("\n"))}`;
@@ -529,6 +570,13 @@ export function TemplateOrderModal({
     const cleanSlug = generatedSlug || `${cleanRec || "surprise"}-${currentOrderId.slice(-4).toLowerCase()}`;
     const submittedAt = new Date().toISOString();
 
+    const paymentPhotoEntry: UploadedPhoto = {
+      name: `UPI-Payment-${paymentScreenshot.name || "screenshot.jpg"}`,
+      dataUrl: paymentScreenshot.dataUrl,
+      size: paymentScreenshot.size,
+    };
+    const adminOrderPhotos = [...uploadedPhotos, paymentPhotoEntry];
+
     const paymentDetails = {
       is_payment_verification: true,
       amountPaid: `${template.currency}${finalPrice}`,
@@ -544,12 +592,40 @@ export function TemplateOrderModal({
       cleanSlug,
       "upi",
       "verification_submitted",
-      paymentDetails
+      paymentDetails,
+      adminOrderPhotos
     );
+
+    const paymentRecordPayload = {
+      slug: `pay-${currentOrderId.toLowerCase()}`,
+      template_id: template.id,
+      sender_name: senderDisplay,
+      receiver_name: receiverDisplay,
+      is_active: false,
+      custom_data: {
+        is_payment_verification: true,
+        orderId: currentOrderId,
+        generatedSlug: cleanSlug,
+        templateId: template.id,
+        templateName: template.name,
+        customerName: senderDisplay,
+        customerPhone: customerPhone.trim(),
+        customerWhatsapp: customerPhone.trim(),
+        customerEmail: customerEmail.trim(),
+        amountPaid: `${template.currency}${finalPrice}`,
+        price: `${template.currency}${finalPrice}`,
+        utrNumber: cleanedUtr || "Screenshot Uploaded",
+        paymentScreenshot: paymentScreenshot.dataUrl,
+        paymentScreenshotName: paymentScreenshot.name,
+        paymentStatus: "verification_submitted",
+        status: "pending",
+        submittedAt,
+      },
+    };
 
     let syncedToCloud = false;
     try {
-      // 1. Update the existing order-ord-... record in Supabase with paymentScreenshot + verification flags
+      // 1. Update order-ord-... with paymentScreenshot + adminOrderPhotos (shows inside Client Orders Photos & CRM)
       const patchResp = await fetch(`${SUPABASE_URL}?slug=eq.${encodeURIComponent(orderSlug)}`, {
         method: "PATCH",
         headers: supabaseHeaders,
@@ -567,7 +643,7 @@ export function TemplateOrderModal({
         }
       }
 
-      // 2. If the order record did not exist yet (e.g., transient network failure earlier), insert it now with screenshot included
+      // 2. Fallback: insert order-ord-... if it didn't exist yet
       if (!syncedToCloud) {
         const postOrderResp = await fetch(SUPABASE_URL, {
           method: "POST",
@@ -582,6 +658,16 @@ export function TemplateOrderModal({
           }),
         });
         syncedToCloud = postOrderResp.ok;
+      }
+
+      // 3. Also INSERT pay-ord-... so AB Admin Realtime INSERT listener + UPI Screenshots tab receives it instantly
+      const payResp = await fetch(SUPABASE_URL, {
+        method: "POST",
+        headers: supabaseHeaders,
+        body: JSON.stringify(paymentRecordPayload),
+      });
+      if (payResp.ok) {
+        syncedToCloud = true;
       }
     } catch (err) {
       console.warn("Could not submit payment verification to cloud:", err);
@@ -608,6 +694,10 @@ export function TemplateOrderModal({
       localStorage.setItem("codewithabby_placed_orders", JSON.stringify(existing));
     } catch {}
 
+    const bouquetLinks = isBouquetTemplate
+      ? getBouquetShareUrl(cleanSlug, receiverDisplay, senderDisplay)
+      : null;
+
     const notifyLines = [
       `Hello Abby! I have completed the UPI payment for my template order:`,
       ``,
@@ -615,10 +705,12 @@ export function TemplateOrderModal({
       `Template: ${template.name}`,
       `Amount Paid: ${template.currency}${finalPrice}`,
       ...(cleanedUtr ? [`UPI Ref / UTR: ${cleanedUtr}`] : [`Payment Proof: Screenshot uploaded to Admin Panel`]),
-      `Name: ${senderDisplay}`,
+      `Your Name: ${senderDisplay}`,
+      `For Whom: ${receiverDisplay}`,
       `Phone: ${customerPhone.trim()}`,
       ...(customerEmail.trim() ? [`Email: ${customerEmail.trim()}`] : []),
       ...(uploadedPhotos.length > 0 ? [`Photos: ${uploadedPhotos.length} photo(s) uploaded`] : []),
+      ...(bouquetLinks ? [`Bouquet Link: ${bouquetLinks.codwithabbyUrl}`] : []),
       ``,
       `Please verify my payment screenshot in AB Admin and send my personalized website link!`,
     ];
@@ -687,14 +779,24 @@ export function TemplateOrderModal({
             </h3>
 
             <p className="mt-1 text-xs text-neutral-400">
-              Customize everything below. Every field marked with <span className="text-[#E44C1F] font-bold">*</span> is editable and will be custom-built into your private website link!
+              {isBouquetTemplate
+                ? "Just enter your name, who this Moonlit Sakura bouquet is for, and your WhatsApp number."
+                : "Customize everything below. Every field marked with * is editable and will be custom-built into your private website link!"}
             </p>
 
             {/* Editable Fields Section Callout */}
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-2 text-xs text-neutral-300">
               <Sliders className="h-4 w-4 text-[#EE95BB] shrink-0" />
               <span>
-                <strong className="text-white">All Editable Elements:</strong> Names, letters, dates, questions & custom stats can be customized here.
+                {isBouquetTemplate ? (
+                  <>
+                    <strong className="text-white">Quick Bouquet Order:</strong> Personalized with your name &amp; recipient&apos;s name on the Moonlit Sakura bouquet.
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-white">All Editable Elements:</strong> Names, letters, dates, questions &amp; custom stats can be customized here.
+                  </>
+                )}
               </span>
             </div>
 
@@ -702,18 +804,20 @@ export function TemplateOrderModal({
             <form ref={formRef} onSubmit={handleOrderViaWhatsApp} className="mt-5 space-y-3.5 max-h-[60vh] overflow-y-auto pr-1">
               {/* Contact Inputs (Phone & Email for delivery) */}
               <div className="space-y-2.5 p-3 rounded-2xl bg-white/[0.02] border border-white/10">
-                <div>
-                  <label className="block text-xs font-medium text-neutral-300 mb-1">
-                    Your Name <span className="text-neutral-500">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Rahul"
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
-                  />
-                </div>
+                {!isBouquetTemplate && (
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-300 mb-1">
+                      Your Name <span className="text-neutral-500">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="e.g. Rahul"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder-neutral-500 outline-none focus:border-[#E44C1F]"
+                    />
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
