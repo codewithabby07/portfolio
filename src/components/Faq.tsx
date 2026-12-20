@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Reveal, SectionLabel, HandwrittenWord } from "@/components/ui";
+import { Reveal, SectionLabel } from "@/components/ui";
 
 const faqs = [
   {
@@ -44,14 +44,14 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 bg-white text-neutral-900 py-20 md:py-28 border-t border-neutral-200"
+      className="relative scroll-mt-24 bg-[#F7F6F2] text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="border-b border-neutral-200 pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <SectionLabel className="text-[#E44C1F] font-mono text-xs font-bold uppercase tracking-wider">
+              <SectionLabel className="text-neutral-500">
                 Questions
               </SectionLabel>
               <h2
@@ -59,9 +59,7 @@ export function Faq() {
                 className="font-display mt-2 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950"
               >
                 Questions{" "}
-                <HandwrittenWord variant="swoosh" color="#E44C1F">
-                  <span className="text-[#E44C1F]">people ask.</span>
-                </HandwrittenWord>
+                <span className="text-[#E44C1F]">people ask</span>
               </h2>
             </div>
             <p className="max-w-xs text-sm text-neutral-600">
@@ -71,16 +69,16 @@ export function Faq() {
         </Reveal>
 
         {/* Accordion List */}
-        <div className="mt-12 max-w-4xl space-y-4">
+        <div className="mt-10 max-w-4xl space-y-3">
           {faqs.map((faq, i) => {
             const isOpen = activeId === faq.id;
             return (
-              <Reveal key={faq.id} delay={i * 0.05}>
+              <Reveal key={faq.id} delay={i * 0.04}>
                 <div
-                  className={`rounded-2xl border transition-all duration-300 ${
+                  className={`rounded-2xl border transition-colors duration-200 ${
                     isOpen
-                      ? "border-[#E44C1F]/40 bg-neutral-50 shadow-md ring-1 ring-[#E44C1F]/10"
-                      : "border-neutral-200 bg-neutral-50/70 hover:border-neutral-300 hover:bg-neutral-100/60 shadow-sm"
+                      ? "border-[#E44C1F]/40 bg-white"
+                      : "border-neutral-200 bg-white/70 hover:border-neutral-300 hover:bg-white"
                   } p-6`}
                 >
                   <button
@@ -91,10 +89,10 @@ export function Faq() {
                   >
                     <span>{faq.question}</span>
                     <span
-                      className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-all duration-300 ${
+                      className={`ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors duration-200 ${
                         isOpen
-                          ? "border-[#E44C1F] bg-[#E44C1F] text-white shadow-sm"
-                          : "border-neutral-300 bg-white text-neutral-700"
+                          ? "border-[#E44C1F] bg-[#E44C1F] text-white"
+                          : "border-neutral-300 bg-neutral-50 text-neutral-700"
                       }`}
                     >
                       {isOpen ? "−" : "+"}

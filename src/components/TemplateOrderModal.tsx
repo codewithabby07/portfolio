@@ -999,7 +999,7 @@ export function TemplateOrderModal({
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20 block">
-                    80% off • Direct UPI
+                    {Math.round(((template.originalPrice - template.price) / template.originalPrice) * 100)}% off • Direct UPI
                   </span>
                   <span className="text-[10px] text-neutral-400 mt-0.5 block">
                     {template.ordersCount.toLocaleString()}+ customized
@@ -1188,13 +1188,15 @@ export function TemplateOrderModal({
             </div>
 
             <h3 className="font-display text-2xl font-bold text-white">
-              {paymentMethod === "upi" ? "Payment Verification Submitted!" : "Order Received & Photos Saved!"}
+              {paymentMethod === "upi" ? "Payment Verification Submitted!" : "Order Received!"}
             </h3>
 
             <p className="text-xs sm:text-sm text-neutral-300 max-w-sm mx-auto leading-relaxed">
               {paymentMethod === "upi"
                 ? "Your UPI payment details and customization have been saved. Abby has been notified and will send your website link to your phone number and email shortly."
-                : `Your order brief and ${uploadedPhotos.length} photo(s) have been submitted directly to Abby's platform.`}
+                : template.customizationFields?.photoChange && uploadedPhotos.length > 0
+                ? `Your order brief and ${uploadedPhotos.length} photo(s) have been submitted directly to Abby's platform.`
+                : "Your order customization details have been submitted directly to Abby's platform."}
             </p>
 
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-4 text-left text-xs text-neutral-400 space-y-1.5 max-w-sm mx-auto">
@@ -1205,7 +1207,9 @@ export function TemplateOrderModal({
               )}
               {customerPhone && <p>• <strong>Phone:</strong> {customerPhone}</p>}
               {customerEmail && <p>• <strong>Email:</strong> {customerEmail}</p>}
-              <p>• <strong>Photos Uploaded:</strong> <span className="text-emerald-400 font-semibold">{uploadedPhotos.length} photo(s) saved</span></p>
+              {template.customizationFields?.photoChange && (
+                <p>• <strong>Photos Uploaded:</strong> <span className="text-emerald-400 font-semibold">{uploadedPhotos.length} photo(s) saved</span></p>
+              )}
               <p>• <strong>Total Price:</strong> {template.currency}{template.price}</p>
             </div>
 

@@ -49,7 +49,7 @@ export const site = {
   about: {
     label: "About the Studio.",
     headline: ["HIGH-CRAFT CODE.", "EDITORIAL PRECISION.", "ZERO AGENCY BLOAT."],
-    body: "CodeWithAbby is an independent web development studio founded by Syed Abbas Ali in Delhi, India. We bridge the gap between refined visual design and senior-level software engineering. We don't use generic templates or outsource work to juniors—every line of code is purpose-built to give your business an authoritative digital presence that loads instantly and converts visitors.",
+    body: "CodeWithAbby is an independent web development studio founded by Syed Abbas Ali in Delhi, India. We bridge the gap between refined visual design and senior-level software engineering. We never build client business websites on generic templates or outsource work to juniors—every line of code is purpose-built to give your business an authoritative digital presence that loads instantly and converts visitors.",
     still: {
       src: "/images/about-still.jpg",
       alt: "Architectural shadow on dark minimalist stone.",

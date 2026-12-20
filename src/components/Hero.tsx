@@ -111,20 +111,20 @@ export function Hero() {
         </p>
 
         {/* Action Buttons */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Link
-            to="/work"
+            to="/contact"
             className="luxury-btn-primary cursor-pointer"
           >
-            <span>View Selected Work</span>
+            <span>Start a Project</span>
             <span className="btn-arr">→</span>
           </Link>
 
           <Link
-            to="/contact"
+            to="/work"
             className="luxury-btn-secondary cursor-pointer"
           >
-            <span>Start a Project</span>
+            <span>View Selected Work</span>
             <span className="btn-arr">→</span>
           </Link>
 
@@ -132,34 +132,36 @@ export function Hero() {
             href={site.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-black/70 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-emerald-400 backdrop-blur-md hover:bg-emerald-500 hover:text-black hover:border-emerald-400 transition-all active:scale-95 shadow-[0_4px_20px_rgba(0,0,0,0.6)] cursor-pointer"
+            className="group inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-black/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 backdrop-blur-md hover:bg-emerald-500 hover:text-black hover:border-emerald-400 transition-all active:scale-95 cursor-pointer"
           >
-            <span>WhatsApp Direct</span>
+            <span>WhatsApp Studio</span>
             <span className="text-sm transition-transform group-hover:translate-x-0.5">↗</span>
           </a>
         </div>
+
+        {/* Clean Editorial Quick Links (Zero pill/dot clutter) */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-white/60">
+          <span>Also available:</span>
+          <Link
+            to="/templates"
+            className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
+          >
+            Gift &amp; Birthday Templates (₹49+)
+          </Link>
+          <span className="text-white/25" aria-hidden="true">·</span>
+          <Link
+            to="/digital-qr-menus"
+            className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
+          >
+            Café QR Menus
+          </Link>
+        </div>
       </div>
 
-      {/* Bottom Navigation Bar */}
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 w-full flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs font-mono tracking-wider uppercase text-white/80">
-        <div>
-          <span>©{site.hero.year} {site.brand} STUDIO</span>
-        </div>
-
-        <div className="flex items-center gap-6">
-          <Link to="/work" className="hover:text-[#E44C1F] transition-colors font-medium">
-            Work →
-          </Link>
-          <Link to="/services" className="hover:text-[#E44C1F] transition-colors font-medium">
-            Services →
-          </Link>
-          <Link to="/about" className="hover:text-[#E44C1F] transition-colors font-medium">
-            About →
-          </Link>
-          <Link to="/contact" className="hover:text-[#E44C1F] transition-colors font-medium">
-            Contact →
-          </Link>
-        </div>
+      {/* Bottom Studio Mark */}
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 w-full flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs font-mono tracking-wider uppercase text-white/70">
+        <span>©{site.hero.year} {site.brand} STUDIO</span>
+        <span>Delhi, India · Direct Founder Engineering</span>
       </div>
     </section>
   );

@@ -4,9 +4,6 @@ import { Hero } from "@/components/Hero";
 import { WhatWeDo } from "@/components/WhatWeDo";
 import { About } from "@/components/About";
 import { Work } from "@/components/Work";
-import { ProjectShelf3D } from "@/components/ProjectShelf3D";
-import { Services } from "@/components/Services";
-import { IndustrySection } from "@/components/IndustrySection";
 import { Process } from "@/components/Process";
 import { Faq } from "@/components/Faq";
 import { FinalCTA } from "@/components/FinalCTA";
@@ -44,25 +41,19 @@ function Home() {
       </a>
       <Navigation />
       <main id="main">
-        {/* 1. Cinematic Studio Hero with Sylva 3D Living World Backdrop */}
+        {/* 1. Studio Hero with 3D Living World Backdrop */}
         <Hero />
-        {/* 2. Visual "What We Do" Core Capabilities Showcase */}
+        {/* 2. What We Build & Engineering Capabilities */}
         <WhatWeDo />
-        {/* 3. Interactive 3D Studio Shelf Archive */}
-        <ProjectShelf3D />
-        {/* 3. Selected Agency Work */}
+        {/* 3. Selected Agency Work (Grid & Optional 3D Archive) */}
         <Work />
-        {/* 4. Studio Capabilities & Services */}
-        <Services />
-        {/* 5. Industry Verticals Showcase */}
-        <IndustrySection />
-        {/* 6. The Studio Methodology */}
+        {/* 4. Studio Methodology */}
         <Process />
-        {/* 7. Frequently Asked Questions */}
-        <Faq />
-        {/* 8. Studio Positioning & Manifesto (Above Footer) */}
+        {/* 5. Direct Founder Studio Positioning */}
         <About />
-        {/* 9. Final CTA Card Section */}
+        {/* 6. Frequently Asked Questions */}
+        <Faq />
+        {/* 7. Final CTA Section */}
         <FinalCTA />
       </main>
       <Footer />

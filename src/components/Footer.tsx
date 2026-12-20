@@ -67,13 +67,14 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {[
                 { label: "Home", href: "/" },
-                { label: "Website Templates (₹99)", href: "/templates" },
+                { label: "Website Templates (₹49+)", href: "/templates" },
                 { label: "Digital QR Menus", href: "/digital-qr-menus" },
                 { label: "Website Development", href: "/website-development" },
                 { label: "Work", href: "/work" },
                 { label: "Services", href: "/services" },
                 { label: "Industries", href: "/industries" },
                 { label: "About", href: "/about" },
+                { label: "Team", href: "/team" },
                 { label: "Blog", href: "/blog" },
                 { label: "FAQ", href: "/#faq" },
                 { label: "Contact", href: "/contact" },

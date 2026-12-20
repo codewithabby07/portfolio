@@ -15,6 +15,7 @@ import {
   Star,
   Cake,
   HeartHandshake,
+  Flower2,
   ArrowRight,
 } from "lucide-react";
 
@@ -22,22 +23,22 @@ export const Route = createFileRoute("/templates/")({
   component: TemplatesGallery,
   head: () => ({
     meta: [
-      { title: "CodeWithAbby Website Templates — Birthday, Apology & Love Sites (₹99)" },
+      { title: "CodeWithAbby Website Templates — Bouquets, Birthday & Apology Sites (₹49+)" },
       {
         name: "description",
         content:
-          "Explore CodeWithAbby website templates starting at ₹99. Interactive Birthday Wish websites, 3D Birthday Scrapbook, Cute Apology websites, and love letters personalized with your names, photos, and music.",
+          "Explore CodeWithAbby website templates starting at ₹49. Animated Moonlit Sakura digital bouquets, Interactive Birthday Wish websites, 3D Birthday Scrapbook, and Cute Apology websites personalized with your names, photos, and music.",
       },
       {
         name: "keywords",
         content:
-          "CodeWithAbby templates, CodeWithAbby website templates, interactive birthday wish website, cute apology website template, 3D birthday scrapbook, personalized birthday website India",
+          "CodeWithAbby templates, digital bouquet website, moonlit sakura bouquet, CodeWithAbby website templates, interactive birthday wish website, cute apology website template, 3D birthday scrapbook",
       },
-      { property: "og:title", content: "CodeWithAbby Website Templates — Birthday, Apology & Love Sites (₹99)" },
+      { property: "og:title", content: "CodeWithAbby Website Templates — Bouquets, Birthday & Apology Sites (₹49+)" },
       {
         property: "og:description",
         content:
-          "Browse viral aesthetic CodeWithAbby website templates starting at just ₹99. Personalized with your names, photos, and music within minutes.",
+          "Browse viral aesthetic CodeWithAbby website templates & digital bouquets starting at just ₹49. Personalized within minutes.",
       },
       { property: "og:url", content: "https://codwithabby.vercel.app/templates" },
       { property: "og:image", content: "https://codwithabby.vercel.app/images/templates/cute-apology.png" },
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/templates/")({
   }),
 });
 
-type CategoryFilter = "all" | "birthday" | "apology";
+type CategoryFilter = "all" | "birthday" | "apology" | "bouquet";
 
 function TemplatesGallery() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("all");
@@ -63,6 +64,13 @@ function TemplatesGallery() {
     if (selectedCategory === "birthday") {
       return templates.filter((t) => t.category.toLowerCase().includes("birthday"));
     }
+    if (selectedCategory === "bouquet") {
+      return templates.filter(
+        (t) =>
+          t.category.toLowerCase().includes("bouquet") ||
+          t.slug.includes("bouquet")
+      );
+    }
     if (selectedCategory === "apology") {
       return templates.filter(
         (t) =>
@@ -77,6 +85,9 @@ function TemplatesGallery() {
   }, [selectedCategory]);
 
   const birthdayCount = templates.filter((t) => t.category.toLowerCase().includes("birthday")).length;
+  const bouquetCount = templates.filter(
+    (t) => t.category.toLowerCase().includes("bouquet") || t.slug.includes("bouquet")
+  ).length;
   const apologyCount = templates.filter(
     (t) =>
       t.category.toLowerCase().includes("love") ||
@@ -148,7 +159,7 @@ function TemplatesGallery() {
             </h1>
 
             <p className="mt-4 max-w-2xl text-base sm:text-lg text-neutral-400 leading-relaxed font-sans">
-              Interactive, animated websites starting at <strong className="text-white font-medium">₹99</strong>. Test the live demo, customize names and message, and receive your personalized link in minutes.
+              Interactive, animated websites &amp; digital bouquets starting at <strong className="text-white font-medium">₹49</strong>. Test the live demo, customize names and message, and receive your personalized link in minutes.
             </p>
 
             {/* Value Badges */}
@@ -183,7 +194,7 @@ function TemplatesGallery() {
               >
                 <span>All templates</span>
                 <span
-                  className={`text-[11px] rounded px-1.5 py-0.2 font-mono ${
+                  className={`text-[11px] rounded px-1.5 py-0.5 font-mono ${
                     selectedCategory === "all" ? "bg-black/10 text-black" : "bg-white/10 text-neutral-400"
                   }`}
                 >
@@ -204,7 +215,7 @@ function TemplatesGallery() {
                 <Cake className="h-3.5 w-3.5" />
                 <span>Birthday</span>
                 <span
-                  className={`text-[11px] rounded px-1.5 py-0.2 font-mono ${
+                  className={`text-[11px] rounded px-1.5 py-0.5 font-mono ${
                     selectedCategory === "birthday" ? "bg-black/20 text-white" : "bg-white/10 text-neutral-400"
                   }`}
                 >
@@ -223,13 +234,34 @@ function TemplatesGallery() {
                 }`}
               >
                 <HeartHandshake className="h-3.5 w-3.5" />
-                <span>Apology & Love</span>
+                <span>Apology &amp; Love</span>
                 <span
-                  className={`text-[11px] rounded px-1.5 py-0.2 font-mono ${
+                  className={`text-[11px] rounded px-1.5 py-0.5 font-mono ${
                     selectedCategory === "apology" ? "bg-black/20 text-white" : "bg-white/10 text-neutral-400"
                   }`}
                 >
                   {apologyCount}
+                </span>
+              </button>
+
+              {/* Bouquets & Gifts Category */}
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("bouquet")}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  selectedCategory === "bouquet"
+                    ? "bg-[#E44C1F] text-white"
+                    : "bg-white/[0.04] text-neutral-300 border border-white/[0.08] hover:bg-white/[0.08] hover:text-white"
+                }`}
+              >
+                <Flower2 className="h-3.5 w-3.5" />
+                <span>Bouquets</span>
+                <span
+                  className={`text-[11px] rounded px-1.5 py-0.5 font-mono ${
+                    selectedCategory === "bouquet" ? "bg-black/20 text-white" : "bg-white/10 text-neutral-400"
+                  }`}
+                >
+                  {bouquetCount}
                 </span>
               </button>
             </div>
@@ -240,120 +272,113 @@ function TemplatesGallery() {
             </span>
           </div>
 
-          {/* Templates Grid */}
-          <div className="mt-10 space-y-10">
-            {filteredTemplates.map((tpl) => (
-              <Reveal key={tpl.id}>
-                <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141518] p-6 sm:p-8 lg:p-10 transition-colors duration-150 hover:border-white/20">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    {/* Left: Preview Card */}
-                    <div className="lg:col-span-5 relative group">
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-neutral-900">
+          {/* Templates Comparison Grid (2 cols tablet, 4 cols desktop for exact 4+4 balance) */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {filteredTemplates.map((tpl) => {
+              const discountPct = Math.round(((tpl.originalPrice - tpl.price) / tpl.originalPrice) * 100);
+              return (
+                <Reveal key={tpl.id} className="h-full">
+                  <div className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#141518] p-5 transition-colors duration-150 hover:border-white/20">
+                    <div>
+                      {/* Preview Image Card (Directly clickable on mobile & desktop) */}
+                      <Link
+                        to="/templates/preview"
+                        search={{ template: tpl.slug }}
+                        className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-neutral-900"
+                      >
                         <img
                           src={tpl.previewImage}
                           alt={tpl.name}
-                          className="h-full w-full object-cover object-top"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-50" />
 
-                        {/* Top Badge */}
-                        <div className="absolute top-3.5 left-3.5">
-                          <span className="inline-flex items-center rounded-md bg-black/70 border border-white/15 px-2.5 py-0.5 text-[11px] font-mono text-neutral-300 backdrop-blur-md">
+                        {/* Top Left Badge */}
+                        <div className="absolute top-3 left-3">
+                          <span className="inline-flex items-center rounded-md bg-black/75 border border-white/15 px-2.5 py-0.5 text-[11px] font-mono text-neutral-200 backdrop-blur-md">
                             <span>{tpl.badge || "Trending"}</span>
                           </span>
                         </div>
 
-                        {/* Overlay View Demo on Hover */}
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/50 backdrop-blur-xs">
-                          <Link
-                            to="/templates/preview"
-                            search={{ template: tpl.slug }}
-                            className="inline-flex items-center gap-2 rounded-lg bg-white text-neutral-950 px-4 py-2 text-xs font-semibold"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span>Open demo</span>
-                          </Link>
+                        {/* Mobile-visible + Desktop hover Live Demo pill */}
+                        <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-white/95 text-neutral-950 px-3 py-1.5 text-[11px] font-semibold shadow-sm md:opacity-90 md:group-hover:opacity-100 transition-opacity">
+                          <Eye className="h-3 w-3" />
+                          <span>Live demo</span>
                         </div>
-                      </div>
+                      </Link>
 
-                      {/* Demo Watermark Notice */}
-                      <p className="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-neutral-400 font-mono">
-                        <Music className="h-3 w-3 text-neutral-400" />
-                        <span>Includes audio, animations and interactive controls</span>
-                      </p>
-                    </div>
-
-                    {/* Right: Details & Order CTA */}
-                    <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-6">
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-xs font-mono text-[#EE95BB]">
+                      {/* Category + Price Stack (Zero text truncation) */}
+                      <div className="mt-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-mono text-[#EE95BB]">
                             {tpl.category}
                           </span>
-
-                          {/* Pricing Badge */}
-                          <div className="flex items-baseline gap-2">
-                            <span className="font-display text-3xl sm:text-4xl font-bold tabular-nums text-white">
-                              {tpl.currency}{tpl.price}
-                            </span>
-                            <span className="text-sm text-neutral-500 tabular-nums line-through">
-                              {tpl.currency}{tpl.originalPrice}
-                            </span>
-                            <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20">
-                              80% off
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Social Proof: Sold Count & Rating */}
-                        <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-xs text-neutral-400 font-mono">
-                          <span className="inline-flex items-center gap-1.5 text-neutral-300">
-                            <ShoppingBag className="h-3.5 w-3.5 text-neutral-400" />
-                            <span className="tabular-nums">{tpl.ordersCount.toLocaleString()}+ customized</span>
-                          </span>
-                          <span>•</span>
-                          <span className="inline-flex items-center gap-1 text-neutral-300">
-                            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                            <span className="tabular-nums">{tpl.rating} ({tpl.reviewsCount} reviews)</span>
+                          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded border border-emerald-400/20 shrink-0">
+                            {discountPct}% off
                           </span>
                         </div>
-
-                        <h2 className="font-display mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                          {tpl.name}
-                        </h2>
-
-                        <p className="mt-3 text-sm text-neutral-400 leading-relaxed font-sans">
-                          {tpl.description}
-                        </p>
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-display text-2xl font-bold tabular-nums text-white">
+                            {tpl.currency}{tpl.price}
+                          </span>
+                          <span className="text-xs text-neutral-500 tabular-nums line-through">
+                            {tpl.currency}{tpl.originalPrice}
+                          </span>
+                        </div>
                       </div>
 
-                      {/* Actions */}
-                      <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        {/* View Demo Button */}
-                        <Link
-                          to="/templates/preview"
-                          search={{ template: tpl.slug }}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.04] px-5 py-2.5 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors duration-150 text-center"
-                        >
-                          <Eye className="h-3.5 w-3.5 text-neutral-400" />
-                          <span>View demo</span>
-                        </Link>
+                      <h2 className="font-display mt-2 text-lg font-bold tracking-tight text-white">
+                        {tpl.name}
+                      </h2>
 
-                        {/* Customize / Order Button */}
-                        <button
-                          type="button"
-                          onClick={() => handleOpenOrder(tpl)}
-                          className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E44C1F] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer text-center"
-                        >
-                          <span>Customize and order • {tpl.currency}{tpl.price}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
+                      <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed line-clamp-2">
+                        {tpl.tagline}
+                      </p>
+
+                      {/* Key Specs: Photo Capacity + Social Proof */}
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[11px] font-mono text-neutral-300">
+                        <span className="rounded-md bg-white/[0.04] border border-white/[0.08] px-2 py-0.5">
+                          {tpl.maxPhotos === 0
+                            ? "Animated ASCII"
+                            : tpl.maxPhotos === 1
+                            ? "1 Photo"
+                            : `Up to ${tpl.maxPhotos} Photos`}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.04] border border-white/[0.08] px-2 py-0.5">
+                          <ShoppingBag className="h-3 w-3 text-neutral-400" />
+                          <span>{tpl.ordersCount.toLocaleString()}+</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-white/[0.04] border border-white/[0.08] px-2 py-0.5">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                          <span>{tpl.rating}</span>
+                        </span>
                       </div>
                     </div>
+
+                    {/* Actions */}
+                    <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center gap-2.5">
+                      <Link
+                        to="/templates/preview"
+                        search={{ template: tpl.slug }}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-neutral-200 hover:bg-white/[0.08] hover:text-white transition-colors duration-150"
+                      >
+                        <Eye className="h-3.5 w-3.5 text-neutral-400" />
+                        <span>Demo</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenOrder(tpl)}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#E44C1F] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#eb5a2f] transition-colors duration-150 cursor-pointer"
+                      >
+                        <span>Customize • {tpl.currency}{tpl.price}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
 
           {/* 3-Step Process */}
@@ -377,7 +402,7 @@ function TemplatesGallery() {
                 </span>
                 <h4 className="font-medium text-base text-white">Fill editable details</h4>
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  Click 'Customize and order' and enter names, dates, message, and optional photo requests.
+                  Click 'Customize' and enter names, dates, message, and optional personal photos.
                 </p>
               </div>
 
@@ -385,9 +410,9 @@ function TemplatesGallery() {
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/[0.08] text-white font-mono text-xs font-semibold">
                   2
                 </span>
-                <h4 className="font-medium text-base text-white">Confirm via WhatsApp</h4>
+                <h4 className="font-medium text-base text-white">Pay via UPI or WhatsApp</h4>
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  WhatsApp opens with your prefilled details. Confirm with Abby and complete the ₹99 payment.
+                  Scan our Paytm UPI QR code and verify UTR instantly, or confirm your order directly on WhatsApp.
                 </p>
               </div>
 
@@ -397,7 +422,7 @@ function TemplatesGallery() {
                 </span>
                 <h4 className="font-medium text-base text-white">Receive your private link</h4>
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  We generate your live personalized link ready to share directly on WhatsApp or Instagram.
+                  Receive your live personalized website link on WhatsApp and email ready to share.
                 </p>
               </div>
             </div>

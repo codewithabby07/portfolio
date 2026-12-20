@@ -9,11 +9,7 @@ const navLinks = [
   { label: "Templates", href: "/templates" },
   { label: "QR Menus", href: "/digital-qr-menus" },
   { label: "Services", href: "/services" },
-  { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
-  { label: "Team", href: "/team" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export function Navigation() {
@@ -178,10 +174,14 @@ export function Navigation() {
           </div>
 
           {/* Navigation Links */}
-          <nav className="my-auto flex flex-col gap-2 py-4" aria-label="Mobile Navigation Links">
+          <nav className="my-auto flex flex-1 flex-col gap-1.5 overflow-y-auto py-4" aria-label="Mobile Navigation Links">
             {[
               { label: "Home", href: "/" },
               ...navLinks,
+              { label: "Industries", href: "/industries" },
+              { label: "Team", href: "/team" },
+              { label: "Blog", href: "/blog" },
+              { label: "Contact", href: "/contact" },
             ].map((link, idx) => {
               const isActive =
                 pathname === link.href ||

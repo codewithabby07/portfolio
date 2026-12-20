@@ -1,32 +1,29 @@
 import { Link } from "@tanstack/react-router";
 import { Reveal, SectionLabel, HandwrittenWord } from "@/components/ui";
+import { services as studioCapabilities } from "@/data/services";
 import { LayoutTemplate, UtensilsCrossed, Code2, ArrowUpRight } from "lucide-react";
 
 export function WhatWeDo() {
-  const services = [
+  const disciplines = [
     {
       id: "website-development",
       title: "Website Development",
-      badge: "",
-      badgeColor: "",
       icon: Code2,
       iconColor: "text-[#E44C1F]",
       description:
-        "Custom React and Next.js digital platforms engineered for brand authority, high conversion, and sub-second edge response times.",
+        "Custom React and Next.js business platforms engineered for trust, Google rankings, and qualified client leads.",
       image: "/images/projects/alp-buildcon.jpg",
       href: "/website-development",
       cta: "Explore custom websites",
-      highlight: "15+ builds",
+      highlight: "6–14 day delivery",
     },
     {
       id: "digital-qr-menus",
       title: "Digital QR Menus",
-      badge: "",
-      badgeColor: "",
       icon: UtensilsCrossed,
       iconColor: "text-amber-400",
       description:
-        "Sub-second interactive mobile menus with live table carts, dietary filters, and direct WhatsApp ordering without commissions.",
+        "Sub-second interactive café and restaurant menus with live table carts and zero-commission WhatsApp ordering.",
       image: "/images/projects/antilia-menu.png",
       href: "/digital-qr-menus",
       cta: "Explore QR menus",
@@ -35,16 +32,14 @@ export function WhatWeDo() {
     {
       id: "templates",
       title: "Website Templates",
-      badge: "From ₹99",
-      badgeColor: "bg-rose-500/10 text-rose-300 border-rose-500/20",
       icon: LayoutTemplate,
-      iconColor: "text-rose-400",
+      iconColor: "text-[#EE95BB]",
       description:
-        "Interactive websites for celebrations, apologies, and love letters with background audio, animations, and customized copy.",
+        "Interactive personalized websites for birthdays, apologies, and celebrations with custom photos, music, and instant delivery.",
       image: "/images/templates/cute-apology.png",
       href: "/templates",
-      cta: "Explore templates",
-      highlight: "₹99 only",
+      cta: "Browse templates",
+      highlight: "₹49 – ₹299",
     },
   ];
 
@@ -56,7 +51,7 @@ export function WhatWeDo() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-        <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-white/[0.08] pb-10">
+        <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-white/[0.08] pb-8">
           <div>
             <SectionLabel>Studio disciplines</SectionLabel>
             <h2
@@ -70,13 +65,13 @@ export function WhatWeDo() {
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-neutral-400 leading-relaxed font-sans">
-            From high-conversion enterprise platforms to lightning-fast cafe menus and viral ₹99 interactive templates. Click any service to explore.
+            Choose your track: custom websites for growing businesses, commission-free café QR menus, or instant ₹49–₹299 personalized gift websites.
           </p>
         </Reveal>
 
         {/* 3 Service Cards */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {services.map((item) => {
+          {disciplines.map((item) => {
             const Icon = item.icon;
             return (
               <div key={item.id} className="h-full">
@@ -92,20 +87,11 @@ export function WhatWeDo() {
                         alt={item.title}
                         className="h-full w-full object-cover object-top"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141518] via-transparent to-transparent opacity-60" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#141518]/80 via-transparent to-transparent opacity-60" />
 
-                      {/* Top Badges */}
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                        {item.badge ? (
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md ${item.badgeColor}`}
-                          >
-                            <span>{item.badge}</span>
-                          </span>
-                        ) : (
-                          <span />
-                        )}
-                        <span className="inline-flex items-center rounded-md bg-black/70 border border-white/10 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono text-neutral-300">
+                      {/* Single Quiet Meta Pill */}
+                      <div className="absolute top-3.5 right-3.5">
+                        <span className="inline-flex items-center rounded-md bg-black/75 border border-white/10 backdrop-blur-md px-2.5 py-0.5 text-[11px] font-mono text-neutral-200">
                           {item.highlight}
                         </span>
                       </div>
@@ -141,6 +127,32 @@ export function WhatWeDo() {
               </div>
             );
           })}
+        </div>
+
+        {/* Compact Engineering Capabilities Strip (Replaces redundant 8-row Services wall on /) */}
+        <div className="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#141518] px-6 py-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 mr-2">
+              Capabilities:
+            </span>
+            {studioCapabilities.slice(0, 6).map((cap) => (
+              <Link
+                key={cap.slug}
+                to="/services/$slug"
+                params={{ slug: cap.slug }}
+                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-neutral-300 hover:border-white/25 hover:text-white transition-colors"
+              >
+                {cap.title}
+              </Link>
+            ))}
+          </div>
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E44C1F] hover:underline shrink-0"
+          >
+            <span>All capabilities</span>
+            <span>→</span>
+          </Link>
         </div>
       </div>
     </section>

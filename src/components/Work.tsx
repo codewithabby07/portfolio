@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Link } from "@tanstack/react-router";
 import { projects, isFilled, type Project } from "@/data/projects";
-import { Reveal, SectionLabel, HandwrittenWord } from "@/components/ui";
+import { Reveal, SectionLabel } from "@/components/ui";
 import { ProjectModal } from "@/components/ProjectModal";
 import { cn } from "@/lib/cn";
+
+const LazyProjectShelf3D = lazy(() =>
+  import("@/components/ProjectShelf3D").then((m) => ({ default: m.ProjectShelf3D }))
+);
 
 function getProjectTags(project: Project): string[] {
   const customTags: Record<string, string[]> = {
@@ -56,13 +60,7 @@ function renderStyledTitle(project: Project) {
   if (item) {
     return (
       <span>
-        {item.main}{" "}
-        <em
-          className="font-editorial-serif italic font-normal text-[#E44C1F] not-italic ml-0.5"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-        >
-          {item.accent}
-        </em>
+        {item.main} <span className="text-[#E44C1F]">{item.accent}</span>
       </span>
     );
   }
@@ -71,13 +69,7 @@ function renderStyledTitle(project: Project) {
   if (parts.length === 1) {
     return (
       <span className="capitalize">
-        {project.title.toLowerCase()}{" "}
-        <em
-          className="font-editorial-serif italic font-normal text-[#E44C1F] not-italic ml-1"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-        >
-          Studio
-        </em>
+        {project.title.toLowerCase()} <span className="text-[#E44C1F]">Studio</span>
       </span>
     );
   }
@@ -86,13 +78,7 @@ function renderStyledTitle(project: Project) {
 
   return (
     <span className="capitalize">
-      {mainPart.toLowerCase()}{" "}
-      <em
-        className="font-editorial-serif italic font-normal text-[#E44C1F] not-italic ml-0.5"
-        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-      >
-        {lastPart.toLowerCase()}
-      </em>
+      {mainPart.toLowerCase()} <span className="text-[#E44C1F]">{lastPart.toLowerCase()}</span>
     </span>
   );
 }
@@ -109,11 +95,11 @@ function WorkCard({
   const isContain = project.id === "alp-buildcon" || project.id === "creavo";
 
   return (
-    <article className="group/card relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-[#EFECE6] bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#E44C1F]/60 hover:shadow-[0_16px_40px_-14px_rgba(0,0,0,0.09)]">
+    <article className="group/card relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E44C1F]/40">
       {/* Top Image Thumbnail Container */}
       <div
         className="relative h-[200px] sm:h-[240px] md:h-[260px] w-full overflow-hidden bg-[#F4F1EC] cursor-pointer"
-        onClick={() => (live ? window.open(project.liveUrl, "_blank") : onOpenModal(project))}
+        onClick={() => onOpenModal(project)}
       >
         <img
           src={project.image}
@@ -122,27 +108,21 @@ function WorkCard({
           height={750}
           loading="lazy"
           className={cn(
-            "h-full w-full object-top transition-transform duration-700 ease-out group-hover/card:scale-105 group-hover/card:brightness-[1.03]",
+            "h-full w-full object-top transition-transform duration-500 ease-out group-hover/card:scale-[1.03]",
             isContain ? "object-contain p-3 bg-[#0A0A0E]" : "object-cover"
           )}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
       </div>
 
       {/* Card Content Body */}
-      <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-5 md:p-6 gap-3">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 gap-3">
         <div>
-          {/* Tags */}
+          {/* Primary Category Tag */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            {tags.map((tag, idx) => (
+            {tags.slice(0, 1).map((tag) => (
               <span
                 key={tag}
-                className={cn(
-                  "rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
-                  idx === 0
-                    ? "bg-[#E44C1F]/10 text-[#E44C1F] group-hover/card:bg-[#E44C1F]/15"
-                    : "bg-neutral-100 text-neutral-600 group-hover/card:bg-neutral-200"
-                )}
+                className="rounded-md bg-[#E44C1F]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E44C1F]"
               >
                 {tag}
               </span>
@@ -162,58 +142,35 @@ function WorkCard({
 
         {/* Footer Actions / Links */}
         <div className="mt-2 pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-          {/* Left: Visit Site with Founder/Studio Icon */}
           {live ? (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E44C1F] transition-all hover:text-neutral-950"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E44C1F] transition-colors hover:text-neutral-950"
             >
-              <img
-                src="/favicon.svg"
-                alt="CodeWithAbby"
-                className="h-5 w-5 rounded-full border border-neutral-200 bg-[#0A0A0C] p-0.5 object-contain"
-              />
               <span>Visit live site</span>
-              <span className="text-sm font-bold transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5">
-                ↗
-              </span>
+              <span>↗</span>
             </a>
           ) : (
             <button
               type="button"
               onClick={() => onOpenModal(project)}
-              className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#E44C1F]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E44C1F] cursor-pointer"
             >
-              <img
-                src="/favicon.svg"
-                alt="CodeWithAbby"
-                className="h-5 w-5 rounded-full border border-neutral-200 bg-[#0A0A0C] p-0.5 object-contain"
-              />
               <span>View specs</span>
               <span>→</span>
             </button>
           )}
 
-          {/* Right: Case Study & Quick Preview */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenModal(project)}
-              className="text-[11px] sm:text-xs font-medium text-neutral-500 hover:text-neutral-950 transition-colors cursor-pointer hidden sm:inline-block"
-            >
-              Preview
-            </button>
-            <Link
-              to="/work/$slug"
-              params={{ slug: project.slug }}
-              className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-neutral-800 transition-all hover:border-[#E44C1F] hover:bg-[#E44C1F] hover:text-white"
-            >
-              <span>Case Study</span>
-              <span className="font-bold">→</span>
-            </Link>
-          </div>
+          <Link
+            to="/work/$slug"
+            params={{ slug: project.slug }}
+            className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs font-medium text-neutral-800 transition-colors hover:border-[#E44C1F] hover:bg-[#E44C1F] hover:text-white"
+          >
+            <span>Case study</span>
+            <span>→</span>
+          </Link>
         </div>
       </div>
     </article>
@@ -223,29 +180,24 @@ function WorkCard({
 export function Work() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState<string>("featured");
+  const [viewMode, setViewMode] = useState<"grid" | "shelf">("grid");
 
   const tabs = [
-    { id: "featured", label: "Featured Showcase" },
+    { id: "featured", label: "Featured" },
     { id: "all", label: "All Projects" },
     { id: "restaurants-cafes", label: "Digital QR Menus" },
-    { id: "creative-agencies", label: "Video & Studios" },
     { id: "construction-real-estate", label: "Real Estate" },
     { id: "healthcare-clinics", label: "Healthcare" },
   ];
 
-  // Homepage Featured list: Includes top agency projects + newest digital QR menus
+  // Top 6 flagship projects for clean homepage scannability (full catalog on /work)
   const FEATURED_SLUGS = [
     "alp-buildcon",
     "creavo",
-    "quick-eat",
     "nt-cafe",
-    "antilia-menu",
-    "zainca",
+    "quick-eat",
     "dentiva",
-    "property-broker",
-    "santha-editing",
-    "silvane-estates",
-    "kevin-vfx",
+    "zainca",
   ];
 
   const displayedProjects = (() => {
@@ -261,7 +213,7 @@ export function Work() {
   return (
     <section
       id="work"
-      className="relative scroll-mt-32 bg-white text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
+      className="relative scroll-mt-24 bg-[#F7F6F2] text-neutral-900 py-16 md:py-24 border-t border-neutral-200"
       aria-labelledby="work-heading"
     >
       <ProjectModal
@@ -273,89 +225,109 @@ export function Work() {
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-neutral-200 pb-8">
             <div>
-              <SectionLabel className="text-[#E44C1F] font-mono text-xs font-bold uppercase tracking-wider">
-                Selected Work
+              <SectionLabel className="text-neutral-500">
+                Selected work
               </SectionLabel>
               <h2
                 id="work-heading"
                 className="font-display mt-2 text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950"
               >
                 Built different,{" "}
-                <HandwrittenWord variant="swoosh">
-                  <span className="text-[#E44C1F]">shipped live.</span>
-                </HandwrittenWord>
+                <span className="text-[#E44C1F]">shipped live</span>
               </h2>
               <p className="mt-2 text-sm sm:text-base text-neutral-600 max-w-xl leading-relaxed">
                 Each project with its own voice, structure, and conversion path. All running in production right now.
               </p>
             </div>
 
-            {/* View All Projects Option */}
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-neutral-100 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-neutral-900 hover:border-[#E44C1F] hover:bg-[#E44C1F] hover:text-white transition-all shadow-sm shrink-0"
-            >
-              <span>Explore All {projects.length} Projects</span>
-              <span>→</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {/* Optional 3D Shelf View Toggle */}
+              <div className="hidden md:inline-flex items-center rounded-lg border border-neutral-300 bg-white p-1">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    viewMode === "grid"
+                      ? "bg-neutral-950 text-white"
+                      : "text-neutral-600 hover:text-neutral-950"
+                  )}
+                >
+                  Grid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("shelf")}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    viewMode === "shelf"
+                      ? "bg-neutral-950 text-white"
+                      : "text-neutral-600 hover:text-neutral-950"
+                  )}
+                >
+                  3D Archive
+                </button>
+              </div>
+
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-xs font-semibold text-neutral-900 hover:border-[#E44C1F] hover:bg-[#E44C1F] hover:text-white transition-colors shrink-0"
+              >
+                <span>All {projects.length} projects</span>
+                <span>→</span>
+              </Link>
+            </div>
           </div>
         </Reveal>
 
-        {/* Filter Tabs on Homepage */}
-        <div className="mt-8 flex flex-wrap items-center gap-2 pb-2">
-          {tabs.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer",
-                  active
-                    ? "bg-[#E44C1F] text-white shadow-[0_0_20px_rgba(228,76,31,0.3)]"
-                    : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900 border border-neutral-200"
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Project Cards Grid (1 column on mobile, 2 columns on desktop) */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {displayedProjects.map((project) => (
-            <WorkCard
-              key={project.id}
-              project={project}
-              onOpenModal={setSelectedProject}
-            />
-          ))}
-        </div>
-
-        {/* Prominent View All Projects Option at the Bottom */}
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-8 sm:p-10 shadow-sm">
-          <div>
-            <span className="text-xs font-mono text-[#E44C1F] font-semibold uppercase tracking-wider">
-              Complete Portfolio Archive
-            </span>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-neutral-950 mt-1">
-              Want to see all case studies & performance specs?
-            </h3>
-            <p className="text-xs sm:text-sm text-neutral-600 mt-1">
-              Explore all live deployments across Real Estate, Healthcare, SaaS, Video Production, and Creative Studios.
-            </p>
+        {viewMode === "shelf" ? (
+          <div className="mt-8 rounded-2xl overflow-hidden border border-neutral-200">
+            <Suspense
+              fallback={
+                <div className="flex h-[520px] items-center justify-center bg-[#08090c] text-xs font-mono text-neutral-400">
+                  Loading 3D studio shelf...
+                </div>
+              }
+            >
+              <LazyProjectShelf3D />
+            </Suspense>
           </div>
+        ) : (
+          <>
+            {/* Filter Tabs */}
+            <div className="mt-8 flex flex-wrap items-center gap-2 pb-2">
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={cn(
+                      "rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-150 cursor-pointer",
+                      active
+                        ? "bg-neutral-950 text-white"
+                        : "bg-white text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 border border-neutral-200"
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
 
-          <Link
-            to="/work"
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#E44C1F] px-8 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#ff5d2e] shadow-[0_0_25px_rgba(228,76,31,0.25)] transition-all shrink-0"
-          >
-            <span>View All Projects Catalog</span>
-            <span>→</span>
-          </Link>
-        </div>
+            {/* Project Cards Grid */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {displayedProjects.map((project) => (
+                <WorkCard
+                  key={project.id}
+                  project={project}
+                  onOpenModal={setSelectedProject}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

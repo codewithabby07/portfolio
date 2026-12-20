@@ -345,6 +345,45 @@ export const templates: WebsiteTemplate[] = [
       customMessage: true,
     },
   },
+  {
+    id: "moonlit-sakura-bouquet",
+    slug: "moonlit-sakura-bouquet",
+    name: "Moonlit Sakura Digital Bouquet",
+    category: "Bouquets & Gifts",
+    price: 49,
+    originalPrice: 199,
+    currency: "₹",
+    ordersCount: 640,
+    rating: 4.9,
+    reviewsCount: 142,
+    maxPhotos: 0,
+    tagline: "Animated ASCII cherry blossom bouquet under a glowing moon with a personal dedication note.",
+    description:
+      "A poetic digital flower gift crafted with 450 animated ASCII art frames of glowing cherry blossoms, falling petals, and a silk purple ribbon under moonlight. Ideal for a sweet surprise, apology, birthday wish, or 'just because' moment.",
+    features: [
+      "450-Frame Smooth 30fps Moonlit Sakura ASCII Bouquet Animation",
+      "Interactive Pause & Replay Controls for Desktop & Mobile",
+      "Personalized Sender Name, Recipient Name & Custom Note",
+      "Custom Title & Dedication Link Shareable on WhatsApp",
+      "Instant Sub-Second Load with Lightweight WebP Frames",
+    ],
+    previewImage: "/images/templates/digital-bouquet.png",
+    badge: "New • ₹49 Gift",
+    demoUrl: "https://codewithabby07.github.io/moonlit-sakura/",
+    demoNotice: "Preview Mode — Watch the Moonlit Sakura bouquet bloom live. When you order, your recipient name, sender signature, and dedication note are personalized.",
+    editableFields: [
+      { key: "receiverName", label: "Recipient's Name (For whom?)", placeholder: "e.g. Ananya", defaultValue: "Ananya", required: true },
+      { key: "senderName", label: "Your Name (From)", placeholder: "e.g. Abby", defaultValue: "Abby", required: true },
+      { key: "occasion", label: "Occasion / Header Line", placeholder: "e.g. A Digital Bouquet For You", defaultValue: "A Moonlit Bouquet For You" },
+      { key: "bouquetNote", label: "Personal Dedication Note", placeholder: "Write a short heartfelt note to pair with your bouquet...", defaultValue: "Sending you cherry blossoms that never fade. Hope this brings a quiet smile to your day.", type: "textarea" },
+    ],
+    customizationFields: {
+      senderName: true,
+      receiverName: true,
+      photoChange: false,
+      customMessage: true,
+    },
+  },
 ];
 
 export function getTemplateBySlug(slug: string): WebsiteTemplate | undefined {
