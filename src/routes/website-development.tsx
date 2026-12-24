@@ -38,7 +38,7 @@ function WebsiteDevelopmentPage() {
     "Hi Abby! I want to discuss a custom website development project for my business."
   )}`;
 
-  // All bespoke website development projects (excluding QR menus and templates)
+  // All bespoke website development projects (excluding QR menus)
   const websiteProjects = projects.filter(
     (p) =>
       !["nt-cafe", "antilia-menu", "quick-eat"].includes(p.slug) &&

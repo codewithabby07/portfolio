@@ -66,9 +66,8 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {[
                 { label: "Home", href: "/" },
-                { label: "Website Templates", href: "/templates" },
-                { label: "Digital QR Menus", href: "/digital-qr-menus" },
                 { label: "Website Development", href: "/website-development" },
+                { label: "Digital QR Menus", href: "/digital-qr-menus" },
                 { label: "Work", href: "/work" },
                 { label: "Services", href: "/services" },
                 { label: "Industries", href: "/industries" },

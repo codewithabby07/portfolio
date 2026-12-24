@@ -127,84 +127,84 @@ function WorkIndex() {
             </div>
           </div>
 
-          {/* Projects Grid */}
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => {
+          {/* Masonry Pinboard Projects Grid */}
+          <div className="mt-12 columns-1 md:columns-2 lg:columns-3 gap-7 space-y-7">
+            {filteredProjects.map((project, index) => {
               const isContain =
                 project.id === "alp-buildcon" || project.id === "creavo";
+              const aspects = [
+                "aspect-[4/3]",
+                "aspect-[16/10]",
+                "aspect-[5/4]",
+              ];
+              const frameAspect = isContain
+                ? "aspect-[16/10]"
+                : aspects[index % aspects.length];
 
               return (
-                <div
+                <article
                   key={project.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c0c10]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-white/25 hover:shadow-[0_15px_40px_-10px_rgba(228,76,31,0.2)] hover:-translate-y-1"
+                  className="group break-inside-avoid relative flex flex-col overflow-hidden rounded-[26px] border border-white/[0.09] bg-[#101115] p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)]"
                 >
-                  <div>
-                    {/* Top Meta Bar */}
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#E44C1F]">
-                        PROJECT {project.number}
+                  {/* Visual Pin Frame */}
+                  <div
+                    onClick={() => setSelectedProject(project)}
+                    className={cn(
+                      "relative w-full overflow-hidden rounded-[18px] border border-white/[0.08] cursor-pointer",
+                      frameAspect,
+                      isContain ? "bg-[#090a10]" : "bg-neutral-900"
+                    )}
+                    title="Click for quick preview"
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.title} live screenshot`}
+                      className={cn(
+                        "h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.035]",
+                        isContain
+                          ? "object-contain p-3"
+                          : "object-cover object-top"
+                      )}
+                      loading="lazy"
+                    />
+                    <div className="pointer-events-none absolute top-3 right-3">
+                      <span className="opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-neutral-950 shadow-sm">
+                        Preview ↗
                       </span>
-                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-neutral-300">
+                    </div>
+                  </div>
+
+                  {/* Editorial Meta & Description */}
+                  <div className="px-2 pt-4 pb-1">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="rounded-full bg-white/[0.08] border border-white/[0.12] px-2.5 py-0.5 text-[10.5px] font-medium text-neutral-200">
                         {project.category}
                       </span>
-                    </div>
-
-                    {/* Thumbnail Frame (Fully visible, no awkward cropping) */}
-                    <div
-                      onClick={() => setSelectedProject(project)}
-                      className={cn(
-                        "relative mt-5 aspect-[16/10] overflow-hidden rounded-xl border border-white/10 transition-all duration-300 group-hover:border-[#E44C1F]/50 cursor-pointer",
-                        isContain ? "bg-[#090a10]" : "bg-neutral-900"
-                      )}
-                      title="Click for quick preview"
-                    >
-                      <img
-                        src={project.image}
-                        alt={`${project.title} live screenshot`}
-                        className={cn(
-                          "h-full w-full transition-transform duration-500 group-hover:scale-[1.03]",
-                          isContain
-                            ? "object-contain p-2.5 sm:p-3"
-                            : "object-cover object-top"
-                        )}
-                        loading="lazy"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-30 rounded-xl" />
-                      <span className="pointer-events-none absolute right-3 bottom-2 text-3xl font-mono font-bold text-white/15">
-                        {project.number}
-                      </span>
-                    </div>
-
-                    {/* Title & Description */}
-                    <h2 className="mt-5 font-agency-headline text-xl font-bold tracking-tight text-white group-hover:text-[#E44C1F] transition-colors">
-                      {project.title}
-                    </h2>
-                    <p className="mt-2 text-xs text-neutral-400 line-clamp-2 leading-relaxed">
-                      {project.description}
-                    </p>
-
-
-
-                    {/* Tech Stack Pills */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 4).map((tech) => (
+                      {project.technologies.slice(0, 2).map((tech) => (
                         <span
                           key={tech}
-                          className="rounded bg-white/[0.04] border border-white/5 px-2 py-0.5 font-mono text-[10px] text-neutral-400"
+                          className="rounded-full bg-white/[0.04] border border-white/[0.07] px-2.5 py-0.5 text-[10.5px] font-medium text-neutral-400"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
+
+                    <h2 className="mt-3 font-display text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-[#E44C1F] transition-colors">
+                      {project.title}
+                    </h2>
+                    <p className="mt-1.5 text-xs text-neutral-400 line-clamp-2 leading-relaxed">
+                      {project.description}
+                    </p>
                   </div>
 
                   {/* Bottom Interactive Actions */}
-                  <div className="mt-6 flex items-center gap-2.5 border-t border-white/[0.08] pt-4">
+                  <div className="mt-4 mx-2 flex items-center gap-2 border-t border-white/[0.08] pt-3.5 pb-1">
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#E44C1F] py-2.5 px-3 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#eb5a2f]"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E44C1F] py-2 px-3 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#eb5a2f]"
                     >
                       <span>Live site</span>
                       <span className="text-sm">↗</span>
@@ -213,7 +213,7 @@ function WorkIndex() {
                     <Link
                       to="/work/$slug"
                       params={{ slug: project.slug }}
-                      className="inline-flex items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-neutral-200 transition-colors duration-150 hover:border-white/30 hover:text-white"
+                      className="inline-flex items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-neutral-200 transition-colors duration-150 hover:border-white/30 hover:text-white"
                       title="View Case Study"
                     >
                       <span>Case study</span>
@@ -223,7 +223,7 @@ function WorkIndex() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.02] p-2.5 text-neutral-400 hover:text-white hover:border-white/20 transition-colors duration-150 cursor-pointer"
+                      className="inline-flex items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] p-2 text-neutral-400 hover:text-white hover:border-white/20 transition-colors duration-150 cursor-pointer"
                       title="Quick Preview"
                     >
                       <svg
@@ -241,7 +241,7 @@ function WorkIndex() {
                       </svg>
                     </button>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>

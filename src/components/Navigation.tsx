@@ -6,7 +6,7 @@ import { useReducedMotion } from "@/lib/motion";
 
 const navLinks = [
   { label: "Work", href: "/work" },
-  { label: "Templates", href: "/templates" },
+  { label: "Websites", href: "/website-development" },
   { label: "QR Menus", href: "/digital-qr-menus" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
@@ -64,11 +64,18 @@ export function Navigation() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           scrolled || !isHome
-            ? "border-b border-white/15 bg-black/85 backdrop-blur-2xl py-3.5 shadow-2xl"
-            : "bg-black/35 backdrop-blur-md border-b border-white/10 py-4 sm:py-5"
+            ? "px-3 sm:px-6 pt-3"
+            : "bg-black/35 backdrop-blur-md border-b border-white/[0.08] py-4 sm:py-5"
         )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div
+          className={cn(
+            "mx-auto flex max-w-7xl items-center justify-between transition-all duration-300",
+            scrolled || !isHome
+              ? "rounded-full border border-white/[0.14] bg-[#0b0b0e]/90 backdrop-blur-2xl px-4 sm:px-6 py-2.5 shadow-[0_14px_40px_-14px_rgba(0,0,0,0.8)]"
+              : "px-4 sm:px-6 lg:px-8"
+          )}
+        >
           {/* Logo & Studio Badge */}
           <Link
             to="/"

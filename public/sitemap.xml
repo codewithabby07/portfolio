@@ -8,12 +8,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://codwithabby.vercel.app/templates</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
     <loc>https://codwithabby.vercel.app/digital-qr-menus</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
