@@ -298,6 +298,59 @@ export const industries: Industry[] = [
     projectSlugs: ["quick-eat", "nt-cafe", "antilia-menu"],
     relatedServices: ["web-development", "digital-qr-menus", "ui-ux-implementation"],
   },
+  {
+    slug: "ngo-nonprofits",
+    number: "07",
+    title: "NGOs, Trusts & Social Impact",
+    shortTitle: "NGOs & Non-Profits",
+    headline: "Credibility-first digital platforms for NGOs, trusts, foundations, and community initiatives.",
+    description:
+      "Donors, grant committees, and volunteers judge an organization's transparency within seconds. We build lightweight, accessible NGO platforms with impact storytelling, UPI & Razorpay donation flows, 80G-ready transparency pages, and easy content updates.",
+    challenges: [
+      {
+        title: "Low Donor & Grant Credibility",
+        description:
+          "Outdated templates or broken mobile pages cause corporate CSR partners and institutional donors to hesitate.",
+      },
+      {
+        title: "Clunky Donation & Volunteer Flows",
+        description:
+          "High-friction forms with too many steps drop mobile donations and volunteer signups across Tier-2 and Tier-3 India.",
+      },
+      {
+        title: "Expensive Monthly Agency Retainers",
+        description:
+          "Many non-profits get locked into bloated CMS subscriptions instead of owning a fast, low-cost platform.",
+      },
+    ],
+    solutions: [
+      {
+        title: "Transparent Impact & Annual Report Hub",
+        description:
+          "Dedicated sections for audited impact metrics, team verification, registration credentials, and downloadable PDFs.",
+      },
+      {
+        title: "UPI & Razorpay Donation Integration",
+        description:
+          "One-tap mobile donation and WhatsApp volunteer registration designed for low-bandwidth 4G connections.",
+      },
+      {
+        title: "WCAG Accessibility & Zero Lock-In",
+        description:
+          "High-contrast, screen-reader friendly interfaces with full GitHub code ownership and zero recurring studio fees.",
+      },
+    ],
+    deliverables: [
+      "Donation & Grant Transparency Architecture",
+      "Volunteer & Beneficiary Intake Forms",
+      "Annual Report & Impact Case Study Library",
+      "Accessible, Low-Bandwidth Mobile Experience",
+      "Search & AI-Ready Organization Schema",
+    ],
+    techFocus: ["React", "TypeScript", "Tailwind CSS", "Razorpay / UPI", "Technical SEO"],
+    projectSlugs: ["alp-buildcon", "dentiva"],
+    relatedServices: ["web-development", "technical-seo", "performance-optimization"],
+  },
 ];
 
 export function getIndustryBySlug(slug: string) {

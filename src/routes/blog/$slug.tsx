@@ -299,12 +299,12 @@ function BlogPostPage() {
                     💬 Chat on WhatsApp
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/abby-undefined-436951433/"
+                    href="https://www.instagram.com/codewithabby07/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-bold text-accent hover:underline"
                   >
-                    LinkedIn ↗
+                    Instagram ↗
                   </a>
                   <a
                     href="https://github.com/codewithabby07"

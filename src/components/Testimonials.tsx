@@ -1,107 +1,110 @@
-import { Reveal, HandwrittenWord } from "@/components/ui";
+import { Reveal, SectionLabel } from "@/components/ui";
 
 const testimonials = [
   {
     id: 1,
     quote:
-      "Abby delivered our website in record time without compromising on quality. The attention to detail was exceptional, every pixel was perfect. Our clients noticed the difference immediately.",
+      "Abby delivered our corporate platform in record time without compromising on quality. Every detail was sharp, and clients noticed the difference immediately.",
     name: "Syed Mujahid Ali",
-    title: "CEO",
+    title: "Founder & CEO",
     company: "ALP Buildcon",
+    href: "https://alpbuildcon.com/",
     initial: "S",
   },
   {
     id: 2,
     quote:
-      "Working with Abby was seamless. He understood our brand identity from the first call and translated it into a website that perfectly represents who we are. Highly recommended.",
-    name: "Mr Zain",
-    title: "Client",
-    company: "Creavo",
+      "Working directly with Abby was seamless. He understood our product line from day one and built an ecommerce storefront that actually represents our brand.",
+    name: "Zain",
+    title: "Director",
+    company: "Zainca Enterprises",
+    href: "https://zaincaenterprises.in/",
     initial: "Z",
   },
   {
     id: 3,
     quote:
-      "The appointment booking system Abby built for us has streamlined our entire patient intake process. Clean, fast, and our patients love it. Worth every rupee.",
-    name: "Miss Leona",
-    title: "CEO",
-    company: "Dentiva",
-    initial: "L",
+      "Our table QR menu loads instantly even on busy evening crowds, and customers order straight on WhatsApp with zero commission cuts.",
+    name: "NT Café Management",
+    title: "Hospitality Client",
+    company: "NT Café Food Hub",
+    href: "https://nt-cafe-menu.vercel.app/",
+    initial: "N",
   },
 ];
 
-export function Testimonials() {
-  return (
-    <section
-      id="testimonials"
-      className="relative scroll-mt-24 overflow-hidden bg-[#f8f7f4] py-24 md:py-32"
-      aria-labelledby="testimonials-heading"
-    >
-      <div className="page-shell">
-        {/* Header */}
-        <Reveal>
-          <div className="mt-4 flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
-            <h2
+export function Testimonials({ embedded = false }: { embedded?: boolean }) {
+  const inner = (
+    <div className={embedded ? "mt-16 pt-14 border-t border-neutral-200" : "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"}>
+      <Reveal>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <SectionLabel className="text-neutral-500">Client feedback</SectionLabel>
+            <h3
               id="testimonials-heading"
-              className="display text-5xl leading-none text-dark md:text-7xl"
+              className="font-display mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-neutral-950"
             >
-              WHAT CLIENTS{" "}
-              <HandwrittenWord variant="swoosh" color="#E44C1F">
-                <em
-                  className="not-italic text-accent"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
-                >
-                  Say.
-                </em>
-              </HandwrittenWord>
-            </h2>
+              Trusted by <span className="text-[#E44C1F]">real founders &amp; venues</span>
+            </h3>
           </div>
-        </Reveal>
+          <p className="max-w-sm text-xs sm:text-sm text-neutral-600">
+            Direct collaboration from initial scope to live production launch.
+          </p>
+        </div>
+      </Reveal>
 
-        {/* Testimonials grid */}
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.id} delay={i * 0.12}>
-              <div className="group relative flex h-full flex-col gap-6 border border-dark/10 bg-white p-8 shadow-sm transition-shadow duration-300 hover:shadow-md">
-                {/* Quote mark */}
-                <span
-                  className="font-serif text-7xl leading-none text-accent/20 select-none"
-                  aria-hidden
-                >
-                  "
+      <div className="mt-8 grid gap-5 md:grid-cols-3">
+        {testimonials.map((t, i) => (
+          <Reveal key={t.id} delay={i * 0.06}>
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-neutral-200 bg-[#FAFAFA] p-6 transition-colors duration-150 hover:border-neutral-300">
+              <div>
+                <span className="font-serif text-4xl leading-none text-[#E44C1F]/40 select-none" aria-hidden>
+                  &ldquo;
                 </span>
-
-                {/* Quote */}
-                <blockquote className="-mt-4 flex-1 text-[15px] leading-relaxed text-dark/75 italic">
-                  "{t.quote}"
+                <blockquote className="mt-2 text-sm leading-relaxed text-neutral-700">
+                  {t.quote}
                 </blockquote>
+              </div>
 
-                {/* Divider */}
-                <div className="h-px w-12 bg-accent/40" />
-
-                {/* Attribution */}
-                <div className="flex items-center gap-4">
-                  {/* Avatar */}
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-sm font-bold text-white uppercase">
+              <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-950 font-display text-xs font-bold text-white uppercase">
                     {t.initial}
                   </div>
-                  <div>
-                    <p className="font-display text-sm font-bold tracking-wide text-dark">
+                  <div className="min-w-0">
+                    <p className="font-display text-xs font-bold text-neutral-950 truncate">
                       {t.name}
                     </p>
-                    <p className="text-xs text-dark/50">
+                    <p className="text-[11px] text-neutral-500 truncate">
                       {t.title} · {t.company}
                     </p>
                   </div>
                 </div>
-
-                {/* Hover accent */}
-                <div className="absolute top-0 left-0 h-[2px] w-0 bg-accent transition-all duration-500 group-hover:w-full" />
+                <a
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-semibold text-[#E44C1F] hover:underline shrink-0"
+                >
+                  Live site ↗
+                </a>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            </div>
+          </Reveal>
+        ))}
       </div>
+    </div>
+  );
+
+  if (embedded) return inner;
+
+  return (
+    <section
+      id="testimonials"
+      className="relative scroll-mt-24 bg-white py-16 md:py-24 border-t border-neutral-200"
+      aria-labelledby="testimonials-heading"
+    >
+      {inner}
     </section>
   );
 }

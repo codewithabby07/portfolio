@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { projects, isFilled, type Project } from "@/data/projects";
 import { Reveal, SectionLabel } from "@/components/ui";
 import { ProjectModal } from "@/components/ProjectModal";
+import { Testimonials } from "@/components/Testimonials";
 import { cn } from "@/lib/cn";
 
 const LazyProjectShelf3D = lazy(() =>
@@ -83,6 +84,15 @@ function renderStyledTitle(project: Project) {
   );
 }
 
+const VERIFIED_CLIENT_SLUGS = new Set([
+  "alp-buildcon",
+  "zainca",
+  "nt-cafe",
+  "quick-eat",
+  "antilia-menu",
+  "kevin-vfx",
+]);
+
 function WorkCard({
   project,
   onOpenModal,
@@ -92,6 +102,7 @@ function WorkCard({
 }) {
   const tags = getProjectTags(project);
   const live = isFilled(project.liveUrl);
+  const isVerifiedClient = VERIFIED_CLIENT_SLUGS.has(project.slug);
   const isContain = project.id === "alp-buildcon" || project.id === "creavo";
 
   return (
@@ -117,16 +128,28 @@ function WorkCard({
       {/* Card Content Body */}
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 gap-3">
         <div>
-          {/* Primary Category Tag */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {tags.slice(0, 1).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md bg-[#E44C1F]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E44C1F]"
-              >
-                {tag}
-              </span>
-            ))}
+          {/* Primary Category Tag & Client Status */}
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {tags.slice(0, 1).map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-md bg-[#E44C1F]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#E44C1F]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <span
+              className={cn(
+                "rounded-md px-2 py-0.5 text-[10px] font-mono",
+                isVerifiedClient
+                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  : "bg-neutral-100 text-neutral-600 border border-neutral-200"
+              )}
+            >
+              {isVerifiedClient ? "Client Live" : "Studio Build"}
+            </span>
           </div>
 
           {/* Title */}
@@ -193,11 +216,11 @@ export function Work() {
   // Top 6 flagship projects for clean homepage scannability (full catalog on /work)
   const FEATURED_SLUGS = [
     "alp-buildcon",
-    "creavo",
+    "zainca",
     "nt-cafe",
     "quick-eat",
-    "dentiva",
-    "zainca",
+    "antilia-menu",
+    "creavo",
   ];
 
   const displayedProjects = (() => {
@@ -328,6 +351,8 @@ export function Work() {
             </div>
           </>
         )}
+
+        <Testimonials embedded />
       </div>
     </section>
   );

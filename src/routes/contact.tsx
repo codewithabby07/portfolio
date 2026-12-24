@@ -35,11 +35,12 @@ export const Route = createFileRoute("/contact")({
 });
 
 const PROJECT_TYPES = [
-  { id: "custom-website", label: "Custom Website", icon: "🌐", turn: "1–2 Weeks" },
+  { id: "custom-website", label: "Custom Website", icon: "🌐", turn: "5–14 Days" },
+  { id: "qr-menu", label: "Café / Restaurant QR Menu", icon: "🍽️", turn: "3–5 Days" },
+  { id: "ngo-portal", label: "NGO / Clinic / Trust Site", icon: "🤝", turn: "1–2 Weeks" },
   { id: "web-app", label: "Web Application", icon: "⚡", turn: "2–4 Weeks" },
-  { id: "3d-webgl", label: "3D / WebGL Experience", icon: "✨", turn: "2–3 Weeks" },
-  { id: "ecommerce", label: "E-Commerce Flagship", icon: "🛍️", turn: "2–3 Weeks" },
-  { id: "redesign", label: "Website Redesign & Speed", icon: "🚀", turn: "1–2 Weeks" },
+  { id: "ecommerce", label: "E-Commerce Storefront", icon: "🛍️", turn: "2–3 Weeks" },
+  { id: "redesign", label: "Website Redesign & SEO", icon: "🚀", turn: "1–2 Weeks" },
 ];
 
 const TIMELINES = [
@@ -186,27 +187,25 @@ function ContactPage() {
             </div>
           </Reveal>
 
-          {/* ── AGREEMENT-FIRST POLICY BANNER (Pure English) ── */}
+          {/* ── LOW-FRICTION DISCOVERY + PROTECTION BANNER ── */}
           <Reveal delay={0.05}>
-            <div className="rounded-[28px] sm:rounded-[36px] border-2 border-[#E44C1F]/30 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 p-6 sm:p-10 shadow-lg relative overflow-hidden">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#E44C1F]/10 blur-2xl" />
-
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#E44C1F]/15 pb-6">
+            <div className="rounded-[28px] sm:rounded-[36px] border border-neutral-200 bg-[#FAFAFA] p-6 sm:p-10 relative overflow-hidden">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-neutral-200 pb-6">
                 <div>
                   <span className="text-xs font-mono font-bold tracking-widest text-[#E44C1F] uppercase">
-                    OUR WORKING POLICY
+                    ZERO-RISK PROCESS
                   </span>
                   <h2 className="font-agency-headline mt-1 text-2xl sm:text-3xl font-extrabold text-neutral-950">
-                    Agreement First, Then We Build.
+                    Free Audit &amp; Preview First. Pay Only When Aligned.
                   </h2>
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#E44C1F] px-4 py-1.5 text-xs font-mono font-bold text-white shadow-sm shrink-0">
-                  <span>🛡️ 100% Protected & Guaranteed</span>
+                <div className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-4 py-1.5 text-xs font-mono font-bold text-white shrink-0">
+                  <span>15-Min Call · Free Plan</span>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm text-neutral-700 leading-relaxed max-w-3xl">
-                We value clarity and transparency. <strong className="text-neutral-950 font-bold">We execute a formal mutual service agreement</strong> with locked deliverables and milestones before any coding begins. Payment is strictly structured as <strong className="text-neutral-950 font-bold">25% advance deposit</strong> and <strong className="text-neutral-950 font-bold">75% after handover</strong>.
+              <p className="mt-4 text-sm text-neutral-600 leading-relaxed max-w-3xl">
+                Sharing your idea costs zero commitment. First we align on scope, fixed pricing, and show you an initial concept—only when you decide to build do we lock milestones with a written <strong className="text-neutral-950 font-semibold">25% start / 75% handover</strong> agreement.
               </p>
 
               {/* 5-Step Progress Timeline */}
@@ -422,7 +421,7 @@ function ContactPage() {
                         </>
                       ) : (
                         <>
-                          <span>Send Brief & Start with Agreement Lock</span>
+                          <span>Send Project Brief — Get Free Plan in 24h</span>
                           <span>→</span>
                         </>
                       )}

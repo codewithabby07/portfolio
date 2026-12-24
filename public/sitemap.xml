@@ -3,25 +3,25 @@
   <!-- Core Top-Level Routes -->
   <url>
     <loc>https://codwithabby.vercel.app/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://codwithabby.vercel.app/templates</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://codwithabby.vercel.app/digital-qr-menus</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://codwithabby.vercel.app/website-development</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -133,9 +133,21 @@
   </url>
   <url>
     <loc>https://codwithabby.vercel.app/industries/saas-growth-tools</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codwithabby.vercel.app/industries/restaurants-cafes</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://codwithabby.vercel.app/industries/ngo-nonprofits</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 
   <!-- Case Studies -->

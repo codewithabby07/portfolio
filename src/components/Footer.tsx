@@ -6,7 +6,6 @@ export function Footer() {
   const socials = [
     { label: "GitHub", href: "https://github.com/codewithabby07" },
     { label: "WhatsApp", href: "https://wa.me/917055859219" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/abby-undefined-436951433/" },
     { label: "Instagram", href: "https://www.instagram.com/codewithabby07/" },
     { label: "X", href: "https://x.com/codewithabby07" },
   ];

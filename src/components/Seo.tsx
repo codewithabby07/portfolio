@@ -8,9 +8,9 @@ export function Seo() {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: "Syed Abbas Ali",
-    alternateName: ["CodeWithAbby", "Abby", "wzzz_abby"],
+    alternateName: ["CodeWithAbby", "Abby"],
     description:
-      "Syed Abbas Ali (Abby) is a web developer and founder of CodeWithAbby, a boutique custom web development studio based in Delhi, India. He engineers high-performance React and Next.js business websites for clients in India and worldwide.",
+      "Syed Abbas Ali (Abby) is a web developer and founder of CodeWithAbby, a boutique custom web development studio based in Delhi, India. He engineers high-performance React and Next.js business websites, café QR menus, and NGO digital platforms for clients in India and worldwide.",
     jobTitle: "Founder & Lead Web Developer",
     worksFor: {
       "@type": "Organization",
@@ -31,6 +31,7 @@ export function Seo() {
     knowsAbout: [
       "Custom Web Development",
       "Business Website Development",
+      "NGO & Non-Profit Website Development",
       "React",
       "Next.js",
       "TypeScript",
@@ -52,10 +53,8 @@ export function Seo() {
     },
     sameAs: [
       `${site.url}/`,
-      "https://www.instagram.com/wzzz_abby/",
       "https://www.instagram.com/codewithabby07/",
       "https://wa.me/917055859219",
-      "https://www.linkedin.com/in/abby-undefined-436951433/",
       "https://github.com/codewithabby07",
       "https://x.com/codewithabby07",
     ],

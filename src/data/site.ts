@@ -71,7 +71,6 @@ export const site = {
   },
   socials: [
     { label: "WhatsApp", href: "https://wa.me/917055859219" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/abby-undefined-436951433/" },
     { label: "GitHub", href: "https://github.com/codewithabby07" },
     { label: "Instagram", href: "https://www.instagram.com/codewithabby07/" },
     { label: "X", href: "https://x.com/codewithabby07" },
@@ -89,7 +88,7 @@ export const site = {
     "Worldwide",
   ],
   footerNote: "Web Developer in Delhi, India · Serving Businesses in Delhi NCR, Across India & Worldwide",
-  availabilityStatus: "Available for Q2 2026 Studio Projects",
+  availabilityStatus: "Booking Studio & NGO Projects · 24h Response",
   googleVerification: "google06b6930185313ea1",
   bingVerification: "",
 } as const;
