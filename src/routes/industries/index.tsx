@@ -12,13 +12,13 @@ export const Route = createFileRoute("/industries/")({
       {
         name: "description",
         content:
-          "Tailored custom websites engineered for Construction & Real Estate, Healthcare & Dental Clinics, Creative Studios, E-Commerce Brands, and SaaS Platforms.",
+          "Custom websites built for Construction & Real Estate, Healthcare & Dental Clinics, Creative Studios, E-Commerce Brands, and SaaS Platforms.",
       },
       { property: "og:title", content: "Industry-Specific Web Solutions | CodeWithAbby" },
       {
         property: "og:description",
         content:
-          "Tailored custom websites engineered for Construction & Real Estate, Healthcare & Dental Clinics, Creative Studios, E-Commerce Brands, and SaaS Platforms.",
+          "Custom websites built for Construction & Real Estate, Healthcare & Dental Clinics, Creative Studios, E-Commerce Brands, and SaaS Platforms.",
       },
       { property: "og:url", content: `${site.url}/industries` },
       { property: "og:image", content: `${site.url}/images/og.jpg` },

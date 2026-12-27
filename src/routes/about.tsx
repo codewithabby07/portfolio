@@ -85,7 +85,7 @@ const CAROUSEL_SLIDES = [
     tag: "Aesthetics",
     title: "Editorial & Modern Visual Craft",
     description:
-      "We design bespoke interfaces with high-contrast typography, tactile micro-animations, and smooth motion physics that captivate visitors.",
+      "We design custom interfaces with sharp typography, clean animations, and smooth scrolling that hold visitor attention.",
     highlight: "Stand out from competitors with an authentic, luxury digital presence.",
     icon: "✨",
   },
@@ -233,7 +233,7 @@ const ONBOARDING_STEPS = [
   {
     step: "04",
     phase: "Design & Development",
-    title: "4. Bespoke Code & Staging Previews",
+    title: "4. Custom Code & Staging Previews",
     desc: "Syed Abbas Ali builds your platform in clean React, Next.js, and Tailwind CSS. You receive live staging preview links to review real-time progress.",
     highlight: "Live staging links & regular updates",
   },
@@ -346,9 +346,9 @@ function AboutPage() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Performance Score", value: "99+", desc: "Mobile Core Web Vitals benchmark" },
-                { label: "Typical Turnaround", value: "1–2 Weeks", desc: "Fast milestone-driven sprints" },
+                { label: "Typical Turnaround", value: "1 to 2 Weeks", desc: "Fast milestone sprints" },
                 { label: "Engineering Model", value: "100%", desc: "Direct founder collaboration" },
-                { label: "Template Bloat", value: "0%", desc: "Bespoke React & Tailwind code" },
+                { label: "Template Bloat", value: "0%", desc: "Custom React & Tailwind code" },
               ].map((stat, idx) => (
                 <div
                   key={idx}
@@ -419,10 +419,10 @@ function AboutPage() {
                       Why Direct Founder Engineering Wins
                     </h3>
                     <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-sans">
-                      Most web projects stall because of agency bloat—endless layers of account managers, miscommunicated feedback, and template clutter that degrades performance over time.
+                      Most web projects stall because of agency bloat, endless layers of account managers, miscommunicated feedback, and heavy theme clutter that slows performance over time.
                     </p>
                     <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-sans">
-                      CodeWithAbby operates on a direct, human model: <strong className="text-white font-medium">direct founder-led engineering</strong>. You work directly with Syed Abbas Ali, the engineer crafting your codebase. Every platform we deliver is written in clean, modern React, Next.js, and Tailwind CSS—giving your business speed, security, and long-term scalability.
+                      CodeWithAbby operates on a direct, human model: <strong className="text-white font-medium">direct founder-led development</strong>. You work directly with Syed Abbas Ali, the developer writing your codebase. Every website we deliver is written in clean, modern React, Next.js, and Tailwind CSS, giving your business speed, security, and long-term flexibility.
                     </p>
                   </div>
                 )}

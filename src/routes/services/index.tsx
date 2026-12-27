@@ -12,13 +12,13 @@ export const Route = createFileRoute("/services/")({
       {
         name: "description",
         content:
-          "Bespoke business website development, custom React/Next.js engineering, website design, UI/UX implementation, technical SEO, and performance optimization by CodeWithAbby in Delhi, India.",
+          "Custom business website development, React/Next.js frontend builds, website design, UI/UX implementation, technical SEO, and speed optimization by CodeWithAbby in Delhi, India.",
       },
       { property: "og:title", content: "Business Website Development & Custom Web Services | CodeWithAbby" },
       {
         property: "og:description",
         content:
-          "Bespoke business website development, custom React/Next.js engineering, website design, UI/UX implementation, technical SEO, and performance optimization by CodeWithAbby.",
+          "Custom business website development, React/Next.js frontend builds, website design, UI/UX implementation, technical SEO, and speed optimization by CodeWithAbby.",
       },
       { property: "og:url", content: `${site.url}/services` },
       { property: "og:image", content: `${site.url}/images/og.jpg` },

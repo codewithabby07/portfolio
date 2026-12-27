@@ -60,7 +60,7 @@ export function FinalCTA() {
 
               {/* Supporting text */}
               <p className="mt-6 text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-lg">
-                Tell us what you're building and when you need it. Direct founder collaboration with Syed Abbas Ali—clear scope, transparent pricing, and fast turnaround.
+                Tell us what you're building and when you need it. Direct founder collaboration with Syed Abbas Ali with clear scope, transparent pricing, and fast turnaround.
               </p>
 
               {/* Calm Single Founder Attribution Pill */}
@@ -71,7 +71,7 @@ export function FinalCTA() {
                   className="h-8 w-8 rounded-full object-cover"
                 />
                 <span className="text-xs text-neutral-700">
-                  <strong className="font-medium text-neutral-950">Syed Abbas Ali</strong> · Founder &amp; Lead Engineer
+                  <strong className="font-medium text-neutral-950">Syed Abbas Ali</strong>, Founder &amp; Lead Developer
                 </span>
               </div>
 

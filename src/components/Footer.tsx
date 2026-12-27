@@ -54,7 +54,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex items-center gap-2 text-xs tracking-wider text-white/40 uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#E44C1F]" />
-              <span>Web Developer in Delhi, India · Global Client Deliveries</span>
+              <span>Web Developer in Delhi, India (Global Client Deliveries)</span>
             </div>
           </div>
 

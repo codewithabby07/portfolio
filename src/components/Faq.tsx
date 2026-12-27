@@ -12,7 +12,7 @@ const faqs = [
     id: 2,
     question: "Do you use templates or custom code?",
     answer:
-      "Every project built by CodeWithAbby is engineered with bespoke, clean code using React, Next.js, TypeScript, and Tailwind CSS. We never use bloated page builders or off-the-shelf WordPress templates.",
+      "Every project at CodeWithAbby is built from scratch with clean React, Next.js, TypeScript, and Tailwind CSS code. We never use bloated page builders or off-the-shelf WordPress templates.",
   },
   {
     id: 3,

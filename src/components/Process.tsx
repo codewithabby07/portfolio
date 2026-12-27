@@ -18,7 +18,7 @@ const steps = [
     number: "03",
     title: "Clean Engineering",
     description:
-      "Custom development using React, Next.js, and Tailwind CSS. Zero bloat, mobile-first, and optimized for sub-second speeds.",
+      "Custom development using React, Next.js, and Tailwind CSS. Zero bloat, mobile-first, and optimized for fast speeds.",
   },
   {
     number: "04",
@@ -80,7 +80,7 @@ export function Process() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#141518] px-6 py-4">
           <p className="text-xs sm:text-sm text-neutral-400">
             Average studio project velocity:{" "}
-            <span className="font-semibold text-white">6 – 14 Business Days</span>
+            <span className="font-semibold text-white">6 to 14 Business Days</span>
           </p>
           <Link
             to="/contact"

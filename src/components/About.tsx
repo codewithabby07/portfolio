@@ -19,7 +19,7 @@ export function About() {
             id="about-heading"
             className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.1]"
           >
-            Crafted with precision.{" "}
+            Direct work.{" "}
             <span className="font-editorial-serif italic font-normal text-[#E44C1F]">
               Built to perform
             </span>
@@ -31,10 +31,10 @@ export function About() {
           {/* Left Narrative */}
           <div className="lg:col-span-7 space-y-5">
             <p className="text-base sm:text-lg leading-relaxed text-neutral-600">
-              Most web projects stall because of agency bloat—endless meetings, layers of intermediaries, and long delays waiting for junior teams to adjust generic themes.
+              Most web projects stall because of agency bloat, endless meetings, layers of middlemen, and long delays waiting for junior teams to adjust generic themes.
             </p>
             <p className="text-base sm:text-lg leading-relaxed text-neutral-600">
-              CodeWithAbby operates on a simpler model: <strong className="text-neutral-950 font-semibold">direct founder engineering</strong>. You collaborate directly with Syed Abbas Ali—from layout typography and QR ordering logic right through live Vercel deployment.
+              CodeWithAbby operates on a simpler model: <strong className="text-neutral-950 font-semibold">direct founder work</strong>. You collaborate directly with Syed Abbas Ali, from layout typography and QR ordering logic right through live launch.
             </p>
 
             <div className="pt-3 flex flex-wrap items-center gap-3">
@@ -86,8 +86,8 @@ export function About() {
                 <div className="flex items-start gap-4">
                   <span className="font-mono text-xs text-[#E44C1F] font-semibold mt-0.5">02</span>
                   <div>
-                    <h3 className="font-semibold text-neutral-950">Custom architecture</h3>
-                    <p className="text-neutral-600 text-xs leading-relaxed mt-1">Bespoke, maintainable codebases with 100% intellectual property ownership.</p>
+                    <h3 className="font-semibold text-neutral-950">Custom codebase</h3>
+                    <p className="text-neutral-600 text-xs leading-relaxed mt-1">Clean, custom-written codebases with 100% ownership and repository access.</p>
                   </div>
                 </div>
 
@@ -102,7 +102,7 @@ export function About() {
                 <div className="flex items-start gap-4">
                   <span className="font-mono text-xs text-[#E44C1F] font-semibold mt-0.5">04</span>
                   <div>
-                    <h3 className="font-semibold text-neutral-950">Sub-second performance</h3>
+                    <h3 className="font-semibold text-neutral-950">Fast loading speed</h3>
                     <p className="text-neutral-600 text-xs leading-relaxed mt-1">Fast page loads and smooth interactions across mobile and desktop devices.</p>
                   </div>
                 </div>

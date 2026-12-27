@@ -35,15 +35,6 @@ function getProjectTags(project: Project): string[] {
   return customTags[project.id] || project.technologies.slice(0, 2);
 }
 
-const VERIFIED_CLIENT_SLUGS = new Set([
-  "alp-buildcon",
-  "zainca",
-  "nt-cafe",
-  "quick-eat",
-  "antilia-menu",
-  "kevin-vfx",
-]);
-
 const PIN_ASPECTS = [
   "aspect-[4/3]",
   "aspect-[16/10]",
@@ -62,7 +53,6 @@ function WorkCard({
 }) {
   const tags = getProjectTags(project);
   const live = isFilled(project.liveUrl);
-  const isVerifiedClient = VERIFIED_CLIENT_SLUGS.has(project.slug);
   const isContain = project.id === "alp-buildcon" || project.id === "creavo";
   const aspectClass = isContain
     ? "aspect-[16/10]"
@@ -84,7 +74,8 @@ function WorkCard({
           alt={`${project.title} live screenshot`}
           width={1200}
           height={750}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           className={cn(
             "h-full w-full object-top transition-transform duration-500 ease-out group-hover/card:scale-[1.035]",
             isContain ? "object-contain p-3.5" : "object-cover"
@@ -103,12 +94,6 @@ function WorkCard({
       {/* Pin Metadata & Copy */}
       <div className="px-2 pt-4 pb-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
-          {isVerifiedClient ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Live client
-            </span>
-          ) : null}
           {tags.map((tag) => (
             <span
               key={tag}
@@ -184,7 +169,7 @@ export function Work() {
   ];
 
   const tabs = [
-    { id: "featured", label: "Curated Showcase" },
+    { id: "featured", label: "Featured Work" },
     { id: "restaurants-cafes", label: "Café QR Menus" },
     { id: "construction-real-estate", label: "Business & Real Estate" },
     { id: "healthcare-clinics", label: "Healthcare & Services" },
@@ -223,13 +208,13 @@ export function Work() {
               id="work-heading"
               className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.08]"
             >
-              Curated{" "}
+              Selected{" "}
               <span className="font-editorial-serif italic font-normal text-[#E44C1F]">
-                client boards
+                client projects
               </span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-              Live websites and café QR menus crafted for real founders—clean code, sharp typography, and sub-second mobile performance.
+              Fast websites and digital QR menus built for real businesses. Clean code, sharp typography, and smooth mobile speed.
             </p>
           </div>
 

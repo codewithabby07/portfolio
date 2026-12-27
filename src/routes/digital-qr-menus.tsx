@@ -64,7 +64,7 @@ function DigitalQrMenusPage() {
       title: "NT CAFÉ (FOOD HUB)",
       subtitle: "Civil Lines, Sir Syed Nagar, Aligarh",
       description:
-        "Engineered for high-volume cafe crowds. Features instant keyword dish search across momos, pizzas, shakes, and burgers, with clear Pure Veg / Non-Veg toggles and zero-wait tabletop QR access.",
+        "Built for busy cafe crowds. Features instant keyword dish search across momos, pizzas, shakes, and burgers, with clear Pure Veg / Non-Veg toggles and zero-wait tabletop QR access.",
       image: "/images/projects/nt-cafe.png",
       liveUrl: "https://nt-cafe-menu.vercel.app/",
       tech: ["React", "Vite", "Tailwind CSS", "Vercel Edge"],
@@ -149,7 +149,7 @@ function DigitalQrMenusPage() {
                 Proven in production
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
-                Live client deployments
+                Café &amp; restaurant QR menus
               </h2>
               <p className="text-xs sm:text-sm text-neutral-400 mt-2">
                 Click any live demo to interact with real food categories, search dishes, and test the cart flow.
@@ -355,7 +355,7 @@ function DigitalQrMenusPage() {
               See it before you pay ₹1
             </span>
             <h3 className="font-display text-2xl sm:text-4xl font-bold text-white mt-2">
-              Send your menu photo — get a live preview in 24h
+              Send your menu photo, get a live preview in 24h
             </h3>
             <p className="mt-3 text-sm text-neutral-400 max-w-xl mx-auto leading-relaxed">
               Share your current paper menu or Zomato link on WhatsApp. We&apos;ll build a working sample for your café so you can test it on your own phone first.

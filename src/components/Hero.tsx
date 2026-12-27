@@ -139,8 +139,8 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Clean Editorial Quick Links (Zero pill/dot clutter) */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-white/60">
+        {/* Clean Editorial Quick Links (Zero symbol clutter) */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/60">
           <span>Specialties:</span>
           <Link
             to="/website-development"
@@ -148,7 +148,6 @@ export function Hero() {
           >
             Custom Business Websites
           </Link>
-          <span className="text-white/25" aria-hidden="true">·</span>
           <Link
             to="/digital-qr-menus"
             className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
@@ -160,8 +159,8 @@ export function Hero() {
 
       {/* Bottom Studio Mark */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 w-full flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-xs font-mono tracking-wider uppercase text-white/70">
-        <span>©{site.hero.year} {site.brand} STUDIO</span>
-        <span>Delhi, India · Direct Founder Engineering</span>
+        <span>&copy;2026 {site.brand} STUDIO</span>
+        <span>Delhi, India</span>
       </div>
     </section>
   );

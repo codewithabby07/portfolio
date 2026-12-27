@@ -12,11 +12,11 @@ export function WhatWeDo() {
       icon: Code2,
       iconColor: "text-[#E44C1F]",
       description:
-        "Bespoke React and Next.js platforms engineered for authority, Google search visibility, and consistent client inquiries.",
+        "Custom React and Next.js websites built for trust, Google search visibility, and real client inquiries.",
       image: "/images/projects/alp-buildcon.jpg",
       href: "/website-development",
       cta: "Explore custom websites",
-      highlight: "6–14 day delivery",
+      highlight: "6 to 14 day delivery",
     },
     {
       id: "digital-qr-menus",
@@ -25,7 +25,7 @@ export function WhatWeDo() {
       icon: UtensilsCrossed,
       iconColor: "text-amber-400",
       description:
-        "Sub-second tabletop QR menus with instant dish filtering, live table carts, and zero-commission WhatsApp ordering.",
+        "Fast tabletop QR menus with instant dish filtering, live table carts, and zero-commission WhatsApp ordering.",
       image: "/images/projects/antilia-menu.png",
       href: "/digital-qr-menus",
       cta: "Explore QR menus",
@@ -54,7 +54,7 @@ export function WhatWeDo() {
             Two things,{" "}
             <HandwrittenWord variant="swoosh" color="#E44C1F">
               <span className="font-editorial-serif italic font-normal text-[#E44C1F]">
-                crafted
+                built
               </span>
             </HandwrittenWord>{" "}
             deeply

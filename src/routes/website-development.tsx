@@ -18,13 +18,13 @@ export const Route = createFileRoute("/website-development")({
       {
         name: "description",
         content:
-          "Bespoke React, Next.js, and TypeScript web development engineered for speed, authority, and conversion. Founded by Syed Abbas Ali in Delhi, India.",
+          "Custom React, Next.js, and TypeScript web development built for speed, trust, and conversions. Founded by Syed Abbas Ali in Delhi, India.",
       },
       { property: "og:title", content: "Custom Website Development | CodeWithAbby" },
       {
         property: "og:description",
         content:
-          "Bespoke React, Next.js, and TypeScript web development engineered for speed, authority, and conversion.",
+          "Custom React, Next.js, and TypeScript web development built for speed, trust, and conversions.",
       },
       { property: "og:url", content: `${site.url}/website-development` },
       { property: "og:image", content: `${site.url}/images/og.jpg` },

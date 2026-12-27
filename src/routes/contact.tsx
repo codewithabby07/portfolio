@@ -205,7 +205,7 @@ function ContactPage() {
               </div>
 
               <p className="mt-4 text-sm text-neutral-600 leading-relaxed max-w-3xl">
-                Sharing your idea costs zero commitment. First we align on scope, fixed pricing, and show you an initial concept—only when you decide to build do we lock milestones with a written <strong className="text-neutral-950 font-semibold">25% start / 75% handover</strong> agreement.
+                Sharing your idea costs zero commitment. First we align on scope, fixed pricing, and show you an initial concept. Only when you decide to build do we lock milestones with a written <strong className="text-neutral-950 font-semibold">25% start / 75% handover</strong> agreement.
               </p>
 
               {/* 5-Step Progress Timeline */}
@@ -421,7 +421,7 @@ function ContactPage() {
                         </>
                       ) : (
                         <>
-                          <span>Send Project Brief — Get Free Plan in 24h</span>
+                          <span>Send Project Brief &amp; Get Free Plan in 24h</span>
                           <span>→</span>
                         </>
                       )}

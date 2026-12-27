@@ -1078,7 +1078,7 @@ export function ProjectShelf3D() {
             </span>
             <span className="text-white/25">•</span>
             <span className="text-white/50 text-[12px]">
-              {totalProjects} Live Client Websites
+              {totalProjects} Projects Built
             </span>
           </div>
           <div className="text-[12px] text-white/50">

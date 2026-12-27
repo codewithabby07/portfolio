@@ -271,7 +271,7 @@ export function Seo() {
         "@type": "HowToStep",
         position: 3,
         name: "Engineering & Live Staging",
-        text: "Our studio builds your website with bespoke React & Next.js code, sharing live preview staging links for transparent progress review.",
+        text: "Our studio builds your website with custom React & Next.js code, sharing live preview staging links for clear progress review.",
       },
       {
         "@type": "HowToStep",

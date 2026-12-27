@@ -14,7 +14,7 @@ const testimonials = [
   {
     id: 2,
     quote:
-      "Working directly with Abby was seamless. He understood our product line from day one and built an ecommerce storefront that actually represents our brand.",
+      "Working directly with Abby was smooth and easy. He understood our product line from day one and built an ecommerce storefront that actually represents our brand.",
     name: "Zain",
     title: "Director",
     company: "Zainca Enterprises",
@@ -76,7 +76,7 @@ export function Testimonials({ embedded = false }: { embedded?: boolean }) {
                       {t.name}
                     </p>
                     <p className="text-[11px] text-neutral-500 truncate">
-                      {t.title} · {t.company}
+                      {t.title}, {t.company}
                     </p>
                   </div>
                 </div>
