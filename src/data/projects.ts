@@ -184,7 +184,7 @@ export const projects: Project[] = [
     category: "Healthcare & Dental",
     industrySlug: "healthcare-clinics",
     serviceSlugs: ["web-development", "frontend-engineering", "technical-seo"],
-    tagline: "Modern patient scheduling engine and clinical authority platform.",
+    tagline: "Modern patient booking system and trusted clinic website.",
     description:
       "Full-featured dental clinic digital platform with an integrated online appointment booking system, doctor profiles, patient-facing treatment guides, and automated confirmation workflows.",
     impact: "300+ Monthly Online Bookings",
@@ -233,9 +233,9 @@ export const projects: Project[] = [
     category: "SaaS & Growth Tools",
     industrySlug: "saas-growth-tools",
     serviceSlugs: ["web-development", "frontend-engineering", "performance-optimization"],
-    tagline: "Automated reputation routing system directing 5-star reviews to Google while intercepting complaints.",
+    tagline: "Automated review system sending happy customers to Google while catching issues privately.",
     description:
-      "A conversion-engineered SaaS platform that routes satisfied customers directly to public Google Business profiles while capturing negative feedback privately for internal resolution.",
+      "A SaaS tool that sends happy customers straight to your Google Business profile while capturing complaints privately for internal follow-up.",
     impact: "94% 5-Star Public Routing Rate",
     technologies: ["React", "Node.js", "JavaScript", "Vercel", "Tailwind CSS"],
     role: "Full Stack Product Developer",
@@ -282,7 +282,7 @@ export const projects: Project[] = [
     category: "Real Estate & PropTech",
     industrySlug: "construction-real-estate",
     serviceSlugs: ["web-development", "ui-ux-implementation", "frontend-engineering"],
-    tagline: "Bespoke property brokerage platform built for luxury property dealers and high-net-worth investors.",
+    tagline: "Custom property brokerage website built for real estate dealers and property investors.",
     description:
       "A premium property listing and brokerage platform built for real estate agents and luxury dealers. Features interactive search, buy/rent filters, property spec sheets, and direct broker consultation flows.",
     impact: "Instant Consultation Booking",
@@ -376,7 +376,7 @@ export const projects: Project[] = [
     category: "Creator & Video Production",
     industrySlug: "creative-agencies",
     serviceSlugs: ["creative-web-experiences", "ui-ux-implementation", "web-development"],
-    tagline: "Freelance video editor portfolio featuring curated project galleries and automated booking.",
+    tagline: "Freelance video editor portfolio with clean project galleries and automated booking.",
     description:
       "A freelance video editor portfolio featuring project galleries, service tier breakdowns, and a clean path to book commercial projects.",
     impact: "+210% Client Booking Conversion",
@@ -601,9 +601,9 @@ export const projects: Project[] = [
     category: "Interior Design & Architecture",
     industrySlug: "construction-real-estate",
     serviceSlugs: ["web-development", "ui-ux-implementation", "creative-web-experiences"],
-    tagline: "Editorial, warm-luxury digital flagship for a bespoke residential interior design studio.",
+    tagline: "Website for residential architecture and interior design studios.",
     description:
-      "A bespoke digital flagship for Aureline Interiors, crafted with warm earth tones, large-format spatial photography, and an intuitive design consultation booking workflow.",
+      "A custom website for Aureline Interiors, built with warm earth tones, large photography, and a simple design consultation booking flow.",
     impact: "+185% Design Consultation Inquiries",
     technologies: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
     role: "Lead Web Designer & Frontend Engineer",
