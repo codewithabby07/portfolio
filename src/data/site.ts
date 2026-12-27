@@ -13,7 +13,7 @@ export const site = {
   locale: "en_US",
   title: "CodeWithAbby — Web Developer in Delhi | Custom Business Websites",
   description:
-    "Custom web development studio in Delhi by Syed Abbas Ali. Engineering high-performance React & Next.js business websites and bespoke web applications.",
+    "Custom web development studio in Delhi by Syed Abbas Ali. Building fast React & Next.js business websites and web applications.",
   portrait: {
     src: "/images/portrait.jpg",
     alt: "Portrait of Syed Abbas Ali (Abby), Founder & Lead Web Developer at CodeWithAbby, Delhi, India.",
@@ -33,7 +33,7 @@ export const site = {
   hero: {
     year: "2026",
     eyebrow: "WEB DEVELOPER & DIGITAL STUDIO • DELHI, INDIA",
-    tagline: "High-craft business websites & digital platforms engineered for speed, authority, and conversion.",
+    tagline: "Fast business websites and digital menus built for speed, trust, and inquiries.",
     founderBadge: "FOUNDED BY SYED ABBAS ALI • DELHI, INDIA",
     featuredLabel: "Selected Work",
   },
