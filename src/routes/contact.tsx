@@ -35,9 +35,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 const PROJECT_TYPES = [
-  { id: "custom-website", label: "Custom Website", icon: "🌐", turn: "5–14 Days" },
-  { id: "qr-menu", label: "Café / Restaurant QR Menu", icon: "🍽️", turn: "3–5 Days" },
-  { id: "ngo-portal", label: "NGO / Clinic / Trust Site", icon: "🤝", turn: "1–2 Weeks" },
+  { id: "custom-website", label: "Custom Website", icon: "🌐", turn: "5 to 14 Days" },
+  { id: "medical-site", label: "Medical / Pharmacy / Clinic Website", icon: "🩺", turn: "5 to 12 Days" },
+  { id: "qr-menu", label: "Café / Restaurant QR Menu", icon: "🍽️", turn: "3 to 5 Days" },
+  { id: "ngo-portal", label: "NGO / Trust Website", icon: "🤝", turn: "1 to 2 Weeks" },
   { id: "web-app", label: "Web Application", icon: "⚡", turn: "2–4 Weeks" },
   { id: "ecommerce", label: "E-Commerce Storefront", icon: "🛍️", turn: "2–3 Weeks" },
   { id: "redesign", label: "Website Redesign & SEO", icon: "🚀", turn: "1–2 Weeks" },

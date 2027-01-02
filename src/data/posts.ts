@@ -900,6 +900,55 @@ export const posts: BlogPost[] = [
         "By verifying every item on this checklist before kicking off your project, you eliminate 99% of common web development risks and ensure your new website is delivered on time, within budget, and built to drive commercial growth. If you are looking for a transparent, agreement-first development studio with guaranteed code ownership, [explore our custom web development services](/services/web-development) or [reach out to Syed Abbas Ali directly](/contact).",
     },
   },
+  {
+    slug: "medical-website-development-guide-india",
+    title: "Medical Website Development in India: Guide for Pharmacies, Clinics & Doctors",
+    excerpt:
+      "What a medical store, pharmacy, or clinic website actually needs in 2027 to rank on Google and build patient trust: licence records, online slot booking, bilingual English/Hindi support, and counter QR notices.",
+    date: "January 2, 2027",
+    readTime: "6 min read",
+    category: "Medical & Healthcare",
+    tags: [
+      "Medical Website Development",
+      "Pharmacy Website",
+      "Clinic Website",
+      "Medical SEO",
+    ],
+    coverImage: {
+      src: "/images/projects/pharmacy-portal.png",
+      alt: "Arogya Seva Medical Store website built by CodeWithAbby",
+      caption:
+        "Live Pharmacy & Medical Store Portal built with Next.js and Supabase by CodeWithAbby.",
+    },
+    content: {
+      intro:
+        "When patients in Delhi NCR, Lucknow, or anywhere in India search for a nearby medical store, pharmacy, dental clinic, or doctor on Google, the first thing they check is credibility. A slow or outdated website immediately loses trust.\n\nWhether you run a retail medical store or a multi-doctor clinic, your website should work like a clear digital reception desk available 24 hours a day.",
+      sections: [
+        {
+          heading: "1. What Retail Medical Stores & Pharmacies Need Online",
+          body: [
+            "Patients and healthcare visitors often want to confirm opening hours, location, valid drug licence details, and whether a store has a registered pharmacist on duty.",
+            "In our live Arogya Seva Medical Store portal, we built public sections for Form 20/21 licence information, registered pharmacist verification, searchable stock disclosure with Excel/CSV upload, and printable A4 counter QR notices.",
+          ],
+        },
+        {
+          heading: "2. What Clinics, Doctors & Diagnostic Labs Need",
+          body: [
+            "For dental practices, clinics, and pathlabs, phone-only booking leads to missed after-hours patients. A clean 3-step appointment booking flow paired with one-tap WhatsApp confirmation lets patients reserve slots anytime.",
+            "Adding bilingual English and Hindi switching also makes local patients far more comfortable browsing consultation hours, preparation instructions, and clinic addresses.",
+          ],
+        },
+        {
+          heading: "3. Technical SEO That Helps Medical Websites Rank on Google",
+          body: [
+            "Ranking for medical searches requires fast mobile loading, clean semantic headings, Google Maps entity alignment, and structured JSON-LD schema describing your medical services, operating hours, and location.",
+          ],
+        },
+      ],
+      conclusion:
+        "Ready to launch a fast medical store portal or clinic website? Explore our [Medical Website Development page](/medical-website-development) or [message Syed Abbas Ali directly](/contact) for a free demo plan.",
+    },
+  },
 ];
 
 export function getPostBySlug(slug: string): BlogPost | undefined {

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DigitalQrMenusRouteImport } from './routes/digital-qr-menus'
+import { Route as MedicalWebsiteDevelopmentRouteImport } from './routes/medical-website-development'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WebsiteDevelopmentRouteImport } from './routes/website-development'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -44,6 +45,12 @@ const DigitalQrMenusRoute = DigitalQrMenusRouteImport.update({
   path: '/digital-qr-menus',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MedicalWebsiteDevelopmentRoute =
+  MedicalWebsiteDevelopmentRouteImport.update({
+    id: '/medical-website-development',
+    path: '/medical-website-development',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/digital-qr-menus': typeof DigitalQrMenusRoute
+  '/medical-website-development': typeof MedicalWebsiteDevelopmentRoute
   '/team': typeof TeamRoute
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -116,6 +124,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/digital-qr-menus': typeof DigitalQrMenusRoute
+  '/medical-website-development': typeof MedicalWebsiteDevelopmentRoute
   '/team': typeof TeamRoute
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -133,6 +142,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/digital-qr-menus': typeof DigitalQrMenusRoute
+  '/medical-website-development': typeof MedicalWebsiteDevelopmentRoute
   '/team': typeof TeamRoute
   '/website-development': typeof WebsiteDevelopmentRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/digital-qr-menus'
+    | '/medical-website-development'
     | '/team'
     | '/website-development'
     | '/blog/$slug'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/digital-qr-menus'
+    | '/medical-website-development'
     | '/team'
     | '/website-development'
     | '/blog/$slug'
@@ -183,6 +195,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/digital-qr-menus'
+    | '/medical-website-development'
     | '/team'
     | '/website-development'
     | '/blog/$slug'
@@ -200,6 +213,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DigitalQrMenusRoute: typeof DigitalQrMenusRoute
+  MedicalWebsiteDevelopmentRoute: typeof MedicalWebsiteDevelopmentRoute
   TeamRoute: typeof TeamRoute
   WebsiteDevelopmentRoute: typeof WebsiteDevelopmentRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -240,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/digital-qr-menus'
       fullPath: '/digital-qr-menus'
       preLoaderRoute: typeof DigitalQrMenusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-website-development': {
+      id: '/medical-website-development'
+      path: '/medical-website-development'
+      fullPath: '/medical-website-development'
+      preLoaderRoute: typeof MedicalWebsiteDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -320,6 +341,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DigitalQrMenusRoute: DigitalQrMenusRoute,
+  MedicalWebsiteDevelopmentRoute: MedicalWebsiteDevelopmentRoute,
   TeamRoute: TeamRoute,
   WebsiteDevelopmentRoute: WebsiteDevelopmentRoute,
   BlogSlugRoute: BlogSlugRoute,

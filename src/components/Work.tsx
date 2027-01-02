@@ -15,6 +15,7 @@ const LazyProjectShelf3D = lazy(() =>
 
 function getProjectTags(project: Project): string[] {
   const customTags: Record<string, string[]> = {
+    "arogya-seva-medical": ["Medical Store", "Pharmacy Portal"],
     "sample-video": ["Video", "Streaming"],
     "santha-editing": ["Editing", "Creator"],
     "aqua-plumbing": ["Business", "Lead-Gen"],
@@ -160,6 +161,7 @@ export function Work() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const FEATURED_SLUGS = [
+    "arogya-seva-medical",
     "alp-buildcon",
     "zainca",
     "nt-cafe",
@@ -170,9 +172,9 @@ export function Work() {
 
   const tabs = [
     { id: "featured", label: "Featured Work" },
+    { id: "healthcare-clinics", label: "Medical & Clinics" },
     { id: "restaurants-cafes", label: "Café QR Menus" },
     { id: "construction-real-estate", label: "Business & Real Estate" },
-    { id: "healthcare-clinics", label: "Healthcare & Services" },
     { id: "all", label: "All Projects" },
   ];
 

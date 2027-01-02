@@ -11,9 +11,9 @@ export const site = {
   whatsapp: "https://wa.me/917055859219",
   jobTitle: "Founder & Lead Web Developer | CodeWithAbby (Delhi, India)",
   locale: "en_US",
-  title: "CodeWithAbby — Web Developer in Delhi | Custom Business Websites",
+  title: "CodeWithAbby | Medical, Business & QR Menu Website Developer in Delhi",
   description:
-    "Custom web development studio in Delhi by Syed Abbas Ali. Building fast React & Next.js business websites and web applications.",
+    "Custom medical websites for pharmacies, clinics & doctors, business websites, and digital QR menus in Delhi & India by Syed Abbas Ali.",
   portrait: {
     src: "/images/portrait.jpg",
     alt: "Portrait of Syed Abbas Ali (Abby), Founder & Lead Web Developer at CodeWithAbby, Delhi, India.",

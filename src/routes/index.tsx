@@ -18,6 +18,11 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: site.title },
       { name: "description", content: site.description },
+      {
+        name: "keywords",
+        content:
+          "medical website development, medical store website, pharmacy website design, clinic website developer, hospital website design India, business website development, digital QR menu, CodeWithAbby",
+      },
       { property: "og:title", content: site.title },
       { property: "og:description", content: site.description },
       { property: "og:url", content: `${site.url}/` },

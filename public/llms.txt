@@ -10,6 +10,7 @@ The studio serves clients across Delhi NCR, Mumbai, Bangalore, across India, as 
 
 ## Core Services
 
+- **Medical, Pharmacy & Clinic Website Development** (`https://codwithabby.vercel.app/medical-website-development`) — Custom websites for retail medical stores, pharmacies, clinics, doctors, and diagnostic centers with online appointment booking, drug licence display (Form 20/21), stock lookup, printable QR counter notices, and bilingual English/Hindi support.
 - **Business Website Development** — High-converting, authoritative business websites engineered with React and Next.js.
 - **Custom Web Development** — Bespoke full-stack web architectures, APIs, and database-backed web applications.
 - **Website Design & UI/UX Architecture** — Editorial-grade, high-contrast digital interfaces that build brand trust and drive inquiries.
@@ -42,12 +43,14 @@ The studio serves clients across Delhi NCR, Mumbai, Bangalore, across India, as 
 
 ## Real Client Case Studies & Proof of Work
 
-1. **ALP Buildcon** (`https://alpbuildcon.com/`) — PropTech & Infrastructure website. Next.js platform with lead pipeline routing, mobile speed improved from 8.0s to 1.3s, resulting in +140% qualified project inquiries.
-2. **Zainca Luxury Store** — Headless E-Commerce storefront. Custom Next.js product catalog and checkout replacing bloated WooCommerce, delivering 0.9s load times and 3.2x sales lift.
-3. **Mainframe Studio** — B2B SaaS & Analytics platform. Dark luxury interface with interactive 3D WebGL preview and 99/100 Lighthouse performance.
-4. **Dentiva Clinic** — Healthcare & Dental platform with streamlined appointment booking and responsive mobile design.
+1. **Arogya Seva Medical Store** (`https://pharmacy-compliance-portal.vercel.app/`) — Retail Pharmacy Information & Compliance Portal built in Next.js and Supabase with Form 20/21 drug licence display, pharmacist details, CSV/XLSX stock disclosure, printable A4 QR notices, and bilingual English/Hindi toggle.
+2. **ALP Buildcon** (`https://alpbuildcon.com/`) — PropTech & Infrastructure website. Next.js platform with lead pipeline routing, mobile speed improved from 8.0s to 1.3s, resulting in +140% qualified project inquiries.
+3. **Zainca Luxury Store** — Headless E-Commerce storefront. Custom Next.js product catalog and checkout replacing bloated WooCommerce, delivering 0.9s load times and 3.2x sales lift.
+4. **Dentiva Clinic** (`https://dentiva-team-appointment-final-upda.vercel.app/`) — Healthcare & Dental platform with streamlined appointment booking and responsive mobile design.
 
 ## Key Guides & Articles
+
+- **Medical Website Development in India (Pharmacies, Clinics & Doctors):** `https://codwithabby.vercel.app/blog/medical-website-development-guide-india`
 
 - **How to Choose a Website Developer for Your Business: A Practical Guide:** `https://codwithabby.vercel.app/blog/how-to-choose-a-website-developer-for-your-business`
 - **Business Website Development in Delhi: A Practical Guide for Businesses:** `https://codwithabby.vercel.app/blog/business-website-development-delhi-guide`

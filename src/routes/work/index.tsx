@@ -45,7 +45,7 @@ function WorkIndex() {
     { id: "construction-real-estate", label: "Real Estate & Construction" },
     { id: "creative-agencies", label: "Creative & Studios" },
     { id: "ecommerce-retail", label: "E-Commerce" },
-    { id: "healthcare-clinics", label: "Healthcare" },
+    { id: "healthcare-clinics", label: "Medical & Clinics" },
     { id: "saas-growth-tools", label: "SaaS & Tools" },
   ];
 

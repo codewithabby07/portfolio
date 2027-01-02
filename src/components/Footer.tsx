@@ -67,6 +67,7 @@ export function Footer() {
               {[
                 { label: "Home", href: "/" },
                 { label: "Website Development", href: "/website-development" },
+                { label: "Medical Websites", href: "/medical-website-development" },
                 { label: "Digital QR Menus", href: "/digital-qr-menus" },
                 { label: "Work", href: "/work" },
                 { label: "Services", href: "/services" },

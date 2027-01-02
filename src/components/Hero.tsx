@@ -149,6 +149,12 @@ export function Hero() {
             Custom Business Websites
           </Link>
           <Link
+            to="/medical-website-development"
+            className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
+          >
+            Medical &amp; Pharmacy Websites
+          </Link>
+          <Link
             to="/digital-qr-menus"
             className="text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-[#E44C1F] transition-colors"
           >

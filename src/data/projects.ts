@@ -28,6 +28,60 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "arogya-seva-medical",
+    slug: "arogya-seva-medical",
+    number: "00",
+    title: "AROGYA SEVA MEDICAL STORE",
+    client: "Arogya Seva Medical Store & Retail Pharmacy",
+    category: "Medical Store & Pharmacy",
+    industrySlug: "healthcare-clinics",
+    serviceSlugs: ["web-development", "frontend-engineering", "technical-seo"],
+    tagline:
+      "Public pharmacy information and compliance portal with drug licence records, pharmacist info, stock lookup, and English/Hindi support.",
+    description:
+      "A complete medical store and retail pharmacy portal built in Next.js and Supabase featuring Form 20/21 licence display, registered pharmacist verification, CSV/XLSX stock import, printable A4 QR notices, and bilingual English and Hindi pages.",
+    impact: "Public Compliance & Bilingual Portal",
+    technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "QR Code"],
+    role: "Full Stack Developer",
+    year: "2027",
+    image: "/images/projects/pharmacy-portal.png",
+    liveUrl: "https://pharmacy-compliance-portal.vercel.app/",
+    featured: true,
+    challenge:
+      "Retail pharmacies and medical stores need a clear public website where patients and inspectors can verify valid drug licences, registered pharmacist details, opening hours, and stock disclosures without calling the shop desk.",
+    solution:
+      "We built a full-stack medical pharmacy portal using Next.js and Supabase with a clean bilingual English and Hindi interface, instant medicine stock upload via CSV/XLSX, printable A4 QR notices for the counter, and an admin panel for live updates.",
+    deliverables: [
+      "Public Pharmacy Information & Opening Hours Portal",
+      "Retail Drug Licence (Form 20/21) & Pharmacist Display",
+      "Configurable Stock Disclosure with CSV & Excel Upload",
+      "Printable A4 Counter Notice & Shareable Store QR Code",
+      "Bilingual English & Hindi Interface with Admin Dashboard",
+    ],
+    keyFeatures: [
+      {
+        title: "Licence & Pharmacist Verification",
+        description:
+          "Clear display of drug licence numbers, validity dates, issuing authority, and registered pharmacist registration details.",
+      },
+      {
+        title: "Stock Disclosure & CSV/XLSX Import",
+        description:
+          "Pharmacy admins can search, filter, and bulk-upload stock disclosure records cleanly from Excel or CSV sheets.",
+      },
+      {
+        title: "Printable Counter Notice & QR Access",
+        description:
+          "Built-in A4 print view and unique store QR codes so walk-in customers can scan and view timings, contact info, and compliance details.",
+      },
+    ],
+    architecture: [
+      "Frontend: Next.js App Router + TypeScript + Tailwind CSS with bilingual EN/HI switch.",
+      "Backend & Auth: Supabase PostgreSQL, Row-Level Security, and protected Admin Portal.",
+      "Utilities: Automated QR code generation and CSV/Excel sheet parsing.",
+    ],
+  },
+  {
     id: "alp-buildcon",
     slug: "alp-buildcon",
     number: "01",
@@ -419,7 +473,7 @@ export const projects: Project[] = [
     title: "AQUA PLUMBING",
     client: "Aqua Plumbing & Heating Solutions",
     category: "Local Services & Lead-Gen",
-    industrySlug: "healthcare-clinics",
+    industrySlug: "construction-real-estate",
     serviceSlugs: ["web-development", "technical-seo", "performance-optimization"],
     tagline: "Local business lead-generation engine designed to get the phone ringing.",
     description:

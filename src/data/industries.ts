@@ -76,44 +76,44 @@ export const industries: Industry[] = [
   {
     slug: "healthcare-clinics",
     number: "02",
-    title: "Healthcare & Dental Practices",
-    shortTitle: "Healthcare & Clinics",
-    headline: "Frictionless patient scheduling and pristine clinic presentation.",
+    title: "Medical Stores, Pharmacies & Clinics",
+    shortTitle: "Medical & Healthcare",
+    headline: "Fast medical websites for pharmacies, clinics, doctors, and diagnostic centers.",
     description:
-      "Modern patients evaluate medical clinics online before booking. We build clinical platforms that balance clinical authority, empathetic patient communication, and seamless appointment booking systems.",
+      "Patients search Google before visiting a clinic, medical store, or diagnostic center. We build fast medical websites with online appointment booking, pharmacy compliance and stock portals, doctor profiles, bilingual Hindi/English support, and local medical SEO.",
     challenges: [
       {
-        title: "Chaotic Phone-Only Booking Systems",
+        title: "Missed Patients & Phone-Only Scheduling",
         description:
-          "Clinics lose 30-40% of potential after-hours patients due to lack of real-time online appointment scheduling.",
+          "Clinics and medical centers lose 30 to 40% of after-hours patients when visitors cannot book appointments or verify timings online.",
       },
       {
-        title: "Patient Anxiety & Outdated Interfaces",
+        title: "Missing Pharmacy Licence & Public Information",
         description:
-          "Cluttered or dated clinic websites create hesitation around clinical hygiene and doctor expertise.",
+          "Modern retail medical stores and pharmacies need a reliable online portal for opening hours, registered pharmacist credentials, stock info, and scannable counter QR codes.",
       },
     ],
     solutions: [
       {
-        title: "Multi-Step Appointment Booking System",
+        title: "Online Appointment & Pharmacy Portals",
         description:
-          "Intuitive doctor, treatment, and slot selection with automatic SMS/email confirmations and schedule management.",
+          "Interactive doctor slot booking, WhatsApp consultation links, retail pharmacy licence displays, CSV/Excel stock lookup, and printable counter QR notices.",
       },
       {
-        title: "Calm, Modern Aesthetic & Trust Signals",
+        title: "Local Medical SEO & Bilingual Support",
         description:
-          "Clean visual hierarchy, verified credentials, clear treatment overviews, and transparent pricing/procedure guides.",
+          "Clean Google Maps local schema, treatment & service guides, fast mobile speed, and optional English + Hindi switching for Indian patients.",
       },
     ],
     deliverables: [
-      "Interactive Appointment Booking Engine",
-      "Doctor Profiles & Specialty Breakdowns",
-      "Patient Preparation Guides & FAQs",
-      "Local SEO & Google Maps Synchronization",
-      "Mobile-Optimized Booking Flow",
+      "Medical Store & Pharmacy Compliance Portals",
+      "Clinic & Doctor Appointment Booking Systems",
+      "Doctor Profiles, Treatments & Diagnostic Guides",
+      "Local Medical SEO & Google Maps Schema Setup",
+      "Bilingual English/Hindi & Mobile QR Counter Notices",
     ],
-    techFocus: ["React", "Node.js", "Tailwind CSS", "REST API", "Email Automation"],
-    projectSlugs: ["dentiva"],
+    techFocus: ["Next.js", "React", "Supabase", "Tailwind CSS", "Medical SEO Schema"],
+    projectSlugs: ["arogya-seva-medical", "dentiva"],
     relatedServices: ["web-development", "frontend-engineering", "technical-seo"],
   },
   {

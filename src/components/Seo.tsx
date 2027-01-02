@@ -10,7 +10,7 @@ export function Seo() {
     name: "Syed Abbas Ali",
     alternateName: ["CodeWithAbby", "Abby"],
     description:
-      "Syed Abbas Ali (Abby) is a web developer and founder of CodeWithAbby, a boutique custom web development studio based in Delhi, India. He engineers high-performance React and Next.js business websites, café QR menus, and NGO digital platforms for clients in India and worldwide.",
+      "Syed Abbas Ali (Abby) is a web developer and founder of CodeWithAbby in Delhi, India. He builds fast React and Next.js websites for medical stores, pharmacies, clinics, doctors, local businesses, cafes, and NGOs in India and worldwide.",
     jobTitle: "Founder & Lead Web Developer",
     worksFor: {
       "@type": "Organization",
@@ -29,6 +29,11 @@ export function Seo() {
       height: 1376,
     },
     knowsAbout: [
+      "Medical Website Development",
+      "Pharmacy Website Design",
+      "Medical Store Compliance Portal",
+      "Clinic & Doctor Appointment Websites",
+      "Hospital Website Development",
       "Custom Web Development",
       "Business Website Development",
       "NGO & Non-Profit Website Development",
@@ -111,16 +116,28 @@ export function Seo() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Website Development & Engineering Services",
-      itemListElement: services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: s.title,
-          description: s.summary,
-          url: `${site.url}/services/${s.slug}`,
+      name: "Website Development Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Medical, Pharmacy & Clinic Website Development",
+            description:
+              "Custom websites for medical stores, retail pharmacies, clinics, doctors, and diagnostic centers with online appointment booking, drug licence display, stock lookup, bilingual EN/Hindi pages, and local SEO.",
+            url: `${site.url}/medical-website-development`,
+          },
         },
-      })),
+        ...services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.title,
+            description: s.summary,
+            url: `${site.url}/services/${s.slug}`,
+          },
+        })),
+      ],
     },
   };
 
@@ -179,10 +196,18 @@ export function Seo() {
       },
       {
         "@type": "Question",
+        name: "Do you build websites for medical stores, pharmacies, clinics, and hospitals?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. CodeWithAbby builds custom medical websites for retail pharmacies, medical stores, dental and general clinics, diagnostic labs, and hospitals. Features include Form 20/21 drug licence display, pharmacist details, searchable medicine stock with Excel/CSV upload, online doctor appointment booking, printable QR notices, and bilingual English and Hindi support.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "What services does CodeWithAbby offer?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "CodeWithAbby provides Business Website Development, Custom Web Development, Interactive Digital QR Menus & Food Hub Platforms, Website Design & UI/UX Implementation, E-commerce Store Development, Website Redesign, Technical SEO, and Sub-Second Performance Optimization.",
+          text: "CodeWithAbby provides Medical & Pharmacy Website Development, Business Website Development, Interactive Digital QR Menus for Cafes, Website Design, E-commerce Store Development, Technical SEO, and Speed Optimization.",
         },
       },
       {

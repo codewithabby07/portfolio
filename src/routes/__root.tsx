@@ -18,6 +18,11 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: site.title },
       { name: "description", content: site.description },
+      {
+        name: "keywords",
+        content:
+          "medical website development, medical store website, pharmacy website design, clinic website developer India, doctor appointment website, custom business websites, digital QR menu, CodeWithAbby",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: site.brand },
       { property: "og:title", content: site.title },
